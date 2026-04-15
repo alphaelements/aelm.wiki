@@ -17,13 +17,13 @@ By expressing circuits as structured text rather than GUI operations, Aelm enabl
 
 The Aelm logo is available in several variants. All source files are in the [`logo/`](https://github.com/alphaelements/aelm/tree/main/logo) directory of the repository.
 
-| Variant | File | Usage |
-|---------|------|-------|
-| **Icon** | `logo_icon.svg` / `.png` | Favicon, app icon, small contexts (32px+) |
-| **Logo** | `logo.svg` / `.png` | Standard logo mark |
-| **Logo + Text** | `logo_full.svg` / `.png` | Logo with "Aelm" text |
-| **Full Name** | `fullname.svg` / `.png` | Full expansion: "Agent-native Electronic Layout Markup" |
-| **Dancing** | `aelm_dancing.svg` / `.png` | Animated/stylized variant |
+| Variant | Preview | File | Usage |
+|---------|---------|------|-------|
+| **Icon** | <img src="images/logo_icon.svg" width="48"> | `logo_icon.svg` / `.png` | Favicon, app icon, small contexts (32px+) |
+| **Logo** | <img src="images/logo.svg" width="64"> | `logo.svg` / `.png` | Standard logo mark |
+| **Logo + Text** | <img src="images/logo_full.svg" width="160"> | `logo_full.svg` / `.png` | Logo with "Aelm" text |
+| **Full Name** | <img src="images/fullname.svg" width="240"> | `fullname.svg` / `.png` | Full expansion: "Agent-native Electronic Layout Markup" |
+| **Dancing** | <img src="images/aelm_dancing.svg" width="64"> | `aelm_dancing.svg` / `.png` | Animated/stylized variant |
 
 ## 3. Usage Guidelines
 

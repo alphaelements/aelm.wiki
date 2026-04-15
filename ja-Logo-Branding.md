@@ -17,13 +17,13 @@ Aelm は、AI エージェントがコードで電子回路図を設計できる
 
 Aelm ロゴは複数のバリエーションで提供されています。全ソースファイルはリポジトリの [`logo/`](https://github.com/alphaelements/aelm/tree/main/logo) ディレクトリにあります。
 
-| バリエーション | ファイル | 用途 |
-|--------------|---------|------|
-| **アイコン** | `logo_icon.svg` / `.png` | ファビコン、アプリアイコン、小サイズ表示（32px以上） |
-| **ロゴ** | `logo.svg` / `.png` | 標準ロゴマーク |
-| **ロゴ＋テキスト** | `logo_full.svg` / `.png` | "Aelm" テキスト付きロゴ |
-| **フルネーム** | `fullname.svg` / `.png` | 正式名展開: "Agent-native Electronic Layout Markup" |
-| **ダンシング** | `aelm_dancing.svg` / `.png` | アニメーション/スタイライズドバリエーション |
+| バリエーション | プレビュー | ファイル | 用途 |
+|--------------|-----------|---------|------|
+| **アイコン** | <img src="images/logo_icon.svg" width="48"> | `logo_icon.svg` / `.png` | ファビコン、アプリアイコン、小サイズ表示（32px以上） |
+| **ロゴ** | <img src="images/logo.svg" width="64"> | `logo.svg` / `.png` | 標準ロゴマーク |
+| **ロゴ＋テキスト** | <img src="images/logo_full.svg" width="160"> | `logo_full.svg` / `.png` | "Aelm" テキスト付きロゴ |
+| **フルネーム** | <img src="images/fullname.svg" width="240"> | `fullname.svg` / `.png` | 正式名展開: "Agent-native Electronic Layout Markup" |
+| **ダンシング** | <img src="images/aelm_dancing.svg" width="64"> | `aelm_dancing.svg` / `.png` | アニメーション/スタイライズドバリエーション |
 
 ## 3. 使用ガイドライン
 

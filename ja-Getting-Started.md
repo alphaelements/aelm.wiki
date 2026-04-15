@@ -3,6 +3,8 @@
 
 # Aelm をはじめよう
 
+<img src="images/logo_full.svg" alt="Aelm Logo" width="200">
+
 ## 1. Aelm とは？
 
 Aelm（**A**gent-native **E**lectronic **L**ayout **M**arkup）は**テキストベースの電子回路図エディタ**です。グラフィカルツールでコンポーネントをドラッグ＆ドロップする代わりに、`.aelm` ファイルにコードとして回路を記述すると、Aelm がプロフェッショナル品質の回路図としてレンダリングします。

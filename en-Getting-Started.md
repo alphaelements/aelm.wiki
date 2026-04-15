@@ -3,6 +3,8 @@
 
 # Getting Started with Aelm
 
+<img src="images/logo_full.svg" alt="Aelm Logo" width="200">
+
 ## 1. What is Aelm?
 
 Aelm (**A**gent-native **E**lectronic **L**ayout **M**arkup) is a **text-based electronic circuit schematic editor**. Instead of dragging and dropping components in a graphical tool, you write your circuits as code in `.aelm` files and Aelm renders them as professional-quality schematic diagrams.

@@ -2,6 +2,8 @@
 
 <div align="center">
 
+<img src="images/logo_full.svg" alt="Aelm Logo" width="240">
+
 **Design circuits with code, not clicks.**
 
 コードで回路を設計しよう。
