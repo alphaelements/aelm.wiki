@@ -1,0 +1,225 @@
+# DRC ルール
+
+> :book: [English version](../en/DRC-Rules)
+
+デザインルールチェック（DRC）システムは、Aelm の回路の正しさを自動的に検証します。DRC はパース時および保存のたびに実行され、VSCode エディタ内でインライン診断として即座にフィードバックを提供します。ルールは**エラー**（修正必須）と**警告**（アドバイザリー）に分類されます。
+
+## 概要
+
+DRC はパーサーが生成したネットリストを分析し、電気的な違反、命名の競合、設定の不足をチェックします。各ルールには一意のコード（例：`DRC-E001`）があり、診断パネルに表示されるため、原因と解決方法を簡単に検索できます。
+
+- **エラールール（E コード）** は回路が有効と見なされることを阻止します。レンダリングやエクスポートの前に解決する必要があります。
+- **警告ルール（W コード）** は意図的である可能性のある潜在的な問題をフラグします。レンダリングをブロックしませんが、確認が必要です。
+
+## エラールール（E コード）
+
+エラールールは修正が必要な明確な問題を示します。
+
+| コード | 重大度 | 説明 | トリガー |
+|------|----------|-------------|---------|
+| DRC-E001 | エラー | 未接続ピン | ピンが接続されておらず、`no_connect` にもマークされていない |
+| DRC-E002 | エラー | 電源ピンが電源ネットにない | 電源タイプのピンが電源ネットに接続されていない |
+| DRC-E003 | エラー | GND ピンが GND ネットにない | グランドタイプのピンがグランドネットに接続されていない |
+| DRC-E004 | エラー | 出力同士の競合 | 2つの出力ピンが同じネットに接続されている |
+| DRC-E005 | エラー | ドライブされていない入力 | 入力ピンがどの出力からもドライブされていない |
+| DRC-E006 | エラー | プルアップなしのオープンコレクタ | オープンコレクタピンにプルアップ抵抗がない |
+| DRC-E007 | エラー | インスタンス名の重複 | 同じインスタンス名がモジュール内で2回使用されている |
+
+## 警告ルール（W コード）
+
+警告ルールは意図的である可能性があるが確認が必要な状態をフラグします。
+
+| コード | 重大度 | 説明 | トリガー |
+|------|----------|-------------|---------|
+| DRC-W001 | 警告 | フローティング双方向ピン | 双方向ピンが接続されているがドライブされていない |
+| DRC-W002 | 警告 | ソースのない電源ネット | 電源ネットが宣言されているが電源ソースが接続されていない |
+| DRC-W003 | 警告 | オープンコレクタ注意 | 明示的なプルアップ構成のないオープンコレクタ |
+| DRC-W004 | 警告 | NoConnect ピンに接続あり | `no_connect` とマークされたピンに配線がある |
+| DRC-W005 | 警告 | 大文字小文字が類似したラベル | ラベルが大文字小文字のみ異なる（例：`vcc` と `VCC`） |
+| DRC-W006 | 警告 | パラメータ値の欠落 | 必須パラメータに値もデフォルトもない |
+
+## DRC の抑制
+
+特定の DRC ルールは、`drc-ignore` コメントを使用してインスタンス単位で抑制できます。診断をトリガーするインスタンスまたは接続の直前にコメントを配置します：
+
+```aelm
+// 特定のルールをこのインスタンスで抑制:
+// drc-ignore: DRC-E001, DRC-W005
+```
+
+**重要**: 抑制はインスタンス単位であり、グローバルではありません。各抑制コメントは次のステートメントにのみ適用されます。これにより、違反が設計全体で暗黙的に隠されるのではなく、意図的に認識されていることが保証されます。
+
+## DRC 設定
+
+DRC の動作は `.aproj` プロジェクトファイルで設定します。各ルールカテゴリは個別に有効・無効を切り替えられます：
+
+```
+drc {
+    check_unconnected: true    // DRC-E001
+    check_power: true          // DRC-E002, E003
+    check_type_mismatch: true  // DRC-E004, E005, E006
+    check_naming: true         // DRC-E007, DRC-W005
+    check_params: true         // DRC-W006
+}
+```
+
+すべてのチェックはデフォルトで有効です。カテゴリを無効にすると、そのカテゴリ内のすべてのルールが抑制されます。
+
+## 例
+
+### DRC-E001: 未接続ピン
+
+**違反** -- `R1` のピン `p2` が接続されておらず、`no_connect` にもマークされていない：
+
+```aelm
+// BAD: pin p2 is unconnected
+module Bad {
+    instances {
+        R1: Resistor(value: 10k)
+    }
+    connections {
+        // Only p1 is connected, p2 floats
+    }
+}
+```
+
+**修正** -- ピンを接続するか、明示的に no-connect としてマークする：
+
+```aelm
+// GOOD: all pins connected
+module Good {
+    instances {
+        R1: Resistor(value: 10k)
+        R2: Resistor(value: 4.7k)
+    }
+    connections {
+        R1.p2 -> R2.p1
+    }
+}
+```
+
+### DRC-E004: 出力同士の競合
+
+**違反** -- 2つの出力ピンが同じネット上でショートしている：
+
+```aelm
+// BAD: two outputs on same net
+module Bad {
+    instances {
+        U1: Buffer
+        U2: Buffer
+    }
+    connections {
+        U1.out -> U2.out   // Two outputs shorted!
+    }
+}
+```
+
+**修正** -- 出力を別々のネットにルーティングするか、マルチプレクサを使用する：
+
+```aelm
+// GOOD: outputs on separate nets
+module Good {
+    instances {
+        U1: Buffer
+        U2: Buffer
+        MUX1: Mux2to1
+    }
+    connections {
+        U1.out -> MUX1.a
+        U2.out -> MUX1.b
+    }
+}
+```
+
+### DRC-E005: ドライブされていない入力
+
+**違反** -- 入力ピンにドライブする出力がない：
+
+```aelm
+// BAD: input not driven
+module Bad {
+    instances {
+        U1: Buffer
+    }
+    connections {
+        // U1.in has no driver
+        U1.out -> net_out
+    }
+}
+```
+
+**修正** -- 入力をドライブソースに接続する：
+
+```aelm
+// GOOD: input driven by module port
+module Good {
+    ports {
+        sig_in: input
+    }
+    instances {
+        U1: Buffer
+    }
+    connections {
+        sig_in -> U1.in
+        U1.out -> net_out
+    }
+}
+```
+
+### DRC-E006: プルアップなしのオープンコレクタ
+
+**違反** -- オープンコレクタ出力のネットにプルアップ抵抗がない：
+
+```aelm
+// BAD: open collector without pull-up
+module Bad {
+    instances {
+        U1: Comparator  // output is open collector
+    }
+    connections {
+        U1.out -> net_signal
+    }
+}
+```
+
+**修正** -- ネットにプルアップ抵抗を追加する：
+
+```aelm
+// GOOD: pull-up resistor on open collector output
+module Good {
+    instances {
+        U1: Comparator
+        R_PU: Resistor(value: 10k)
+    }
+    connections {
+        U1.out -> R_PU.p1
+        R_PU.p2 -> VCC
+    }
+}
+```
+
+## 電気タイプの互換性
+
+以下の表は、どのピンタイプが合法的に相互接続できるかを示しています。チェックマークは有効な接続を、X は DRC 違反を示します。
+
+| | 入力 | 出力 | 双方向 | パッシブ | 電源 | グランド | オープンコレクタ | オープンエミッタ |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **入力** | -- | OK | OK | OK | -- | -- | OK | OK |
+| **出力** | OK | X (E004) | OK | OK | -- | -- | X (E004) | X (E004) |
+| **双方向** | OK | OK | OK | OK | -- | -- | OK | OK |
+| **パッシブ** | OK | OK | OK | OK | OK | OK | OK | OK |
+| **電源** | -- | -- | -- | OK | OK | -- | -- | -- |
+| **グランド** | -- | -- | -- | OK | -- | OK | -- | -- |
+| **オープンコレクタ** | OK | X (E004) | OK | OK | -- | -- | OK | -- |
+| **オープンエミッタ** | OK | X (E004) | OK | OK | -- | -- | -- | OK |
+
+- `OK` = 有効な接続
+- `X (コード)` = 指定コードの DRC エラー
+- `--` = 該当なし、または明示的なネットタイプが必要
+
+## 関連項目
+
+- [DSL 接続](DSL-Connections) -- 接続構文リファレンス
+- [DSL モジュール定義](DSL-Module-Definition) -- ポートとインスタンスを含むモジュール構造
+- [DSL パーツ定義](DSL-Part-Definition) -- ピンタイプを含むパーツ定義

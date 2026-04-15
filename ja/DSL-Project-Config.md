@@ -1,0 +1,180 @@
+# DSL プロジェクト設定
+
+> :book: [English version](../en/DSL-Project-Config)
+
+`.aproj` ファイルは Aelm プロジェクト全体の設定を管理します。各プロジェクトのルートに1つの `.aproj` ファイルを配置し、グリッドレイアウト、配線動作、デフォルトの部品パラメータ、設計規則チェック（DRC）ポリシーを制御します。
+
+## ファイル形式
+
+`.aproj` ファイルは JSON ライクなブロック構文を使用し、トップレベルの `project` ブロック内に名前付きセクションを配置します：
+
+```aproj
+project {
+    name: "MyProject"
+    version: "1.0.0"
+    stdlib_version: "0.1.0"
+    grid { ... }
+    routing { ... }
+    defaults { ... }
+    drc { ... }
+}
+```
+
+### トップレベルフィールド
+
+| フィールド | 型 | 必須 | 説明 |
+|-----------|-----|------|------|
+| `name` | 文字列 | はい | プロジェクト名。タイトルやメタデータに使用 |
+| `version` | 文字列 | はい | プロジェクトバージョン（semver 推奨） |
+| `stdlib_version` | 文字列 | はい | プロジェクトが依存する標準ライブラリ（`std::`）のバージョン |
+
+## グリッド設定
+
+`grid` ブロックは、部品の配置と整列を制御する回路図グリッドを設定します。
+
+```aproj
+grid {
+    pitch_mm: 2.54
+    subdivisions: 2
+    visible: true
+}
+```
+
+| プロパティ | 型 | デフォルト | 説明 |
+|-----------|-----|-----------|------|
+| `pitch_mm` | 浮動小数点 | `2.54` | グリッド間隔（mm 単位）。デフォルトの 2.54mm はスルーホール部品で標準的な 100mil（0.1 インチ）ピッチに相当 |
+| `subdivisions` | 整数 | `2` | 主グリッド線間のサブグリッド分割数。値 2 でハーフピッチのサブグリッド（1.27mm）を生成 |
+| `visible` | 真偽値 | `true` | 回路図エディタでグリッドを表示するかどうか |
+
+## 配線設定
+
+`routing` ブロックは、オートルータが部品ピン間のネットを接続する方法を制御します。Aelm は3つの配線戦略をサポートし、ワイヤ接続とネットラベルの切り替えをきめ細かく制御できます。
+
+```aproj
+routing {
+    mode: Auto
+    max_crossings: 2
+    max_distance: 15
+    quality_threshold: 0.3
+    power_nets: Auto
+    gnd_nets: Auto
+    bus_auto_detect: true
+    bus_min_width: 3
+    rip_reroute_passes: 1
+}
+```
+
+| プロパティ | 型 | デフォルト | 説明 |
+|-----------|-----|-----------|------|
+| `mode` | キーワード | `Auto` | 配線戦略：`Auto`（ルータがワイヤ/ラベルを自動判断）、`WireOnly`（常にワイヤ使用）、`LabelOnly`（常にネットラベル使用） |
+| `max_crossings` | 整数 | `2` | ネットラベルに切り替える前に許容されるワイヤ交差の最大数。`Auto` モードでのみ有効 |
+| `max_distance` | 整数 | `15` | ネットラベルに切り替える前のワイヤの最大距離（グリッド単位）。`Auto` モードでのみ有効 |
+| `quality_threshold` | 浮動小数点 | `0.3` | 品質スコアの閾値（0.0--1.0）。このスコアを下回る配線はネットラベルで再配線される。値が低いほど寛容 |
+| `power_nets` | キーワード | `Auto` | 電源ネットの描画戦略：`Auto`、`Wire`、`Label`、`Bus` |
+| `gnd_nets` | キーワード | `Auto` | グランドネットの描画戦略：`Auto`、`Wire`、`Label`、`Bus` |
+| `bus_auto_detect` | 真偽値 | `true` | 有効にすると、ルータが連続する信号ピンを自動的にバスにグループ化 |
+| `bus_min_width` | 整数 | `3` | `bus_auto_detect` 有効時にバスを形成するのに必要な連続ピンの最小数 |
+| `rip_reroute_passes` | 整数 | `1` | 混雑解消のためのリップアップ・再配線パス数。値を大きくすると配線は整理されるが処理時間が増加 |
+
+### 配線モードの詳細
+
+- **Auto** -- ルータが各接続を評価し、距離・交差数・品質スコアに基づいてワイヤまたはネットラベルを選択します。ほとんどのプロジェクトで推奨されるモードです。
+- **WireOnly** -- すべての接続をワイヤで描画します。複雑な回路では密集した読みにくい回路図になる可能性があります。
+- **LabelOnly** -- すべての接続にネットラベルを使用します。見やすい回路図になりますが、視覚的な接続のトレーサビリティが失われます。
+
+## デフォルト設定
+
+`defaults` ブロックは、部品インスタンスで明示的に指定されていないパラメータのデフォルト値を設定します。
+
+```aproj
+defaults {
+    footprint: "0603"
+    tolerance: 5
+}
+```
+
+| プロパティ | 型 | デフォルト | 説明 |
+|-----------|-----|-----------|------|
+| `footprint` | 文字列 | -- | デフォルトの部品パッケージ/フットプリント（例：`"0603"`、`"0805"`、`"SOT-23"`） |
+| `tolerance` | 整数 | -- | 受動部品のデフォルト許容誤差（パーセント） |
+
+## DRC 設定
+
+`drc` ブロックは、設計規則チェックの各カテゴリを有効化/無効化します。各フラグはエラー/警告コードで識別される1つ以上の DRC ルールを制御します。
+
+```aproj
+drc {
+    check_unconnected: true
+    check_power: true
+    check_type_mismatch: true
+    check_naming: true
+    check_params: true
+}
+```
+
+| プロパティ | 型 | デフォルト | DRC コード | 説明 |
+|-----------|-----|-----------|-----------|------|
+| `check_unconnected` | 真偽値 | `true` | DRC-E001 | 未接続ピンとフローティングネットのチェック |
+| `check_power` | 真偽値 | `true` | DRC-E002, DRC-E003 | 電源接続の欠落と電源ネットの競合チェック |
+| `check_type_mismatch` | 真偽値 | `true` | DRC-E004, DRC-E005, DRC-E006 | ピンタイプ不一致のチェック（例：出力同士の接続、入力のフローティング） |
+| `check_naming` | 真偽値 | `true` | DRC-E007, DRC-W005 | 命名規則違反と重複インスタンス名のチェック |
+| `check_params` | 真偽値 | `true` | DRC-W006 | パラメータの欠落または範囲外のチェック |
+
+### DRC コードリファレンス
+
+| コード | 重大度 | カテゴリ | 説明 |
+|--------|--------|---------|------|
+| DRC-E001 | エラー | 未接続 | 未接続ピンまたはフローティングネット |
+| DRC-E002 | エラー | 電源 | 電源接続の欠落 |
+| DRC-E003 | エラー | 電源 | 電源ネットの競合（複数ドライバ） |
+| DRC-E004 | エラー | タイプ不一致 | 出力が他の出力を駆動 |
+| DRC-E005 | エラー | タイプ不一致 | 双方向ピンの競合 |
+| DRC-E006 | エラー | タイプ不一致 | 入力ピンがフローティング |
+| DRC-E007 | エラー | 命名 | 重複インスタンス名 |
+| DRC-W005 | 警告 | 命名 | 命名規則違反 |
+| DRC-W006 | 警告 | パラメータ | パラメータの欠落または範囲外 |
+
+## 完全な例
+
+すべてのオプションを指定した `.aproj` ファイルの完全な例：
+
+```aproj
+project {
+    name: "AudioAmplifier"
+    version: "2.1.0"
+    stdlib_version: "0.1.0"
+
+    grid {
+        pitch_mm: 2.54
+        subdivisions: 2
+        visible: true
+    }
+
+    routing {
+        mode: Auto
+        max_crossings: 2
+        max_distance: 15
+        quality_threshold: 0.3
+        power_nets: Label
+        gnd_nets: Label
+        bus_auto_detect: true
+        bus_min_width: 3
+        rip_reroute_passes: 2
+    }
+
+    defaults {
+        footprint: "0603"
+        tolerance: 5
+    }
+
+    drc {
+        check_unconnected: true
+        check_power: true
+        check_type_mismatch: true
+        check_naming: true
+        check_params: true
+    }
+}
+```
+
+この設定は「AudioAmplifier」というプロジェクトを構成し、標準グリッド間隔、電源・グランドネットにネットラベルを使用する自動配線、デフォルトフットプリントとして 0603、全 DRC チェックを有効にしています。

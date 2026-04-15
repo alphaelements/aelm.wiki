@@ -1,0 +1,309 @@
+# Style Reference
+
+> :book: [日本語版はこちら](../ja/Style-Reference)
+
+Aelm uses `.astyle` stylesheet files to control the visual appearance of schematics. The syntax is CSS-like, with selectors targeting components and pseudo-elements, and property blocks defining colors, line widths, fonts, and visibility.
+
+## File Structure
+
+An `.astyle` file consists of rules, each with a selector and a property block:
+
+```astyle
+selector {
+    property: value;
+}
+```
+
+Comments use `//` for single-line:
+
+```astyle
+// This is a comment
+* {
+    stroke_color: #333333;
+}
+```
+
+## Selectors
+
+Aelm supports four types of selectors:
+
+### Universal Selector
+
+The `*` selector matches all components in the schematic.
+
+```astyle
+* {
+    stroke_color: #333333;
+    stroke_width: 0.3mm;
+}
+```
+
+### Type Selector
+
+Matches all instances of a specific part type by name. Uses PascalCase matching the part definition name.
+
+```astyle
+Resistor {
+    stroke_color: #0000ff;
+    fill_color: #cce0ff;
+}
+
+NPN {
+    stroke_color: #006600;
+}
+```
+
+### ID Selector
+
+Matches a specific component instance by its `#`-prefixed name. This has the highest priority in the cascade.
+
+```astyle
+#R1 {
+    stroke_color: #ff0000;
+    opacity: 0.6;
+}
+
+#Q1 {
+    fill_color: #ffe0e0;
+}
+```
+
+### Pseudo-Element Selectors
+
+Target schematic-level visual elements that are not components. These are bare keywords (no `::` prefix):
+
+| Pseudo-Element | Description |
+|---------------|-------------|
+| `background` | Schematic canvas background |
+| `grid` | Grid lines |
+| `wire` | Wire connections |
+| `bus` | Bus connections |
+| `text` | General text labels |
+| `net_label` | Net label text |
+| `pin` | Pin stubs and pin text |
+| `error` | DRC error markers |
+
+## Cascade Order
+
+When multiple rules target the same element, the cascade order determines which properties take effect. Higher priority wins:
+
+1. **ID selector** (`#R1`) -- highest priority
+2. **Type selector** (`Resistor`) -- medium priority
+3. **Universal selector** (`*`) -- low priority
+4. **Pseudo-element defaults** -- lowest priority (built-in theme defaults)
+
+If two rules have the same specificity, the later rule in the file wins.
+
+## Properties
+
+### Component Properties
+
+These properties apply to component selectors (`*`, type, and ID):
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `stroke_color` | color | Outline/line color of the component symbol |
+| `stroke_width` | length | Line width of the component symbol |
+| `fill_color` | color | Fill color of the component body |
+| `opacity` | float | Overall opacity (0.0 = transparent, 1.0 = opaque) |
+| `font_size` | length | Text size for component labels |
+| `font_color` | color | Text color for component labels |
+| `visible` | boolean | Toggle component visibility |
+| `position` | tuple | Position in grid coordinates (for reverse sync) |
+| `rotation` | integer | Rotation in degrees (0, 90, 180, 270) |
+
+### Pseudo-Element Properties
+
+Each pseudo-element supports a specific subset of properties:
+
+| Property | Type | Applies To | Description |
+|----------|------|-----------|-------------|
+| `color` | color | `background`, `grid`, `wire`, `bus` | General color |
+| `sub_color` | color | `grid` | Grid subdivision line color |
+| `width` | length | `wire`, `bus` | Line width |
+| `visible` | boolean | `grid`, `wire`, `bus`, `pin`, `text`, `net_label` | Toggle visibility |
+| `font_size` | length | `text`, `net_label`, `pin` | Text size |
+| `font_color` | color | `text`, `net_label`, `pin` | Text color |
+| `background_color` | color | `background` | Alias for `color` on background |
+| `text_color` | color | `text` | Alias for `font_color` on text |
+
+## Value Types
+
+### Colors
+
+Hexadecimal color values with optional alpha channel:
+
+| Format | Example | Description |
+|--------|---------|-------------|
+| `#RRGGBB` | `#ff0000` | Opaque color (red) |
+| `#RRGGBBAA` | `#00000000` | Color with alpha (fully transparent black) |
+
+### Lengths
+
+Lengths are specified in millimeters:
+
+```astyle
+stroke_width: 0.3mm;
+font_size: 2.5mm;
+width: 0.5mm;
+```
+
+### Other Types
+
+| Type | Examples | Description |
+|------|----------|-------------|
+| float | `0.6`, `1.0` | Decimal values, used for `opacity` |
+| integer | `90`, `270` | Whole numbers, used for `rotation` |
+| boolean | `true`, `false` | Toggle flags |
+| tuple | `(3, 5)` | Coordinate pairs in grid units |
+| keyword | `Auto`, `Wire` | Enumeration values |
+
+## @import
+
+Stylesheets can import other `.astyle` files using `@import`:
+
+```astyle
+@import "path/to/base-style.astyle";
+
+// Override specific rules
+#R1 {
+    stroke_color: #ff0000;
+}
+```
+
+Imported rules have lower priority than rules defined in the importing file. Import paths are relative to the importing file's directory.
+
+## Complete Example
+
+A full `.astyle` file demonstrating all selector types and common properties:
+
+```astyle
+// Background
+background {
+    color: #fffacd;
+}
+
+// Grid
+grid {
+    color: #4169e1;
+    sub_color: #b0c4de;
+    visible: true;
+}
+
+// Universal
+* {
+    stroke_color: #333333;
+    stroke_width: 0.3mm;
+    fill_color: #00000000;
+    opacity: 1.0;
+}
+
+// Text
+text {
+    font_size: 2.5mm;
+    font_color: #ff00ff;
+}
+
+// Wire
+wire {
+    color: #ff0000;
+    width: 0.5mm;
+}
+
+// Type selector
+Resistor {
+    stroke_color: #0000ff;
+    stroke_width: 0.4mm;
+    fill_color: #cce0ff;
+}
+
+// ID selector (highest priority)
+#R1 {
+    stroke_color: #ff0000;
+    opacity: 0.6;
+}
+```
+
+## Pseudo-Element Reference
+
+Detailed reference for each pseudo-element and its applicable properties.
+
+### `background`
+
+Controls the schematic canvas background.
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `color` | color | `#ffffff` | Background color |
+| `background_color` | color | `#ffffff` | Alias for `color` |
+
+### `grid`
+
+Controls grid line rendering.
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `color` | color | `#cccccc` | Major grid line color |
+| `sub_color` | color | `#eeeeee` | Sub-grid line color |
+| `visible` | boolean | `true` | Show/hide grid |
+
+### `wire`
+
+Controls wire connection rendering.
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `color` | color | `#000000` | Wire color |
+| `width` | length | `0.3mm` | Wire line width |
+| `visible` | boolean | `true` | Show/hide wires |
+
+### `bus`
+
+Controls bus connection rendering.
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `color` | color | `#0000ff` | Bus color |
+| `width` | length | `0.6mm` | Bus line width |
+| `visible` | boolean | `true` | Show/hide buses |
+
+### `text`
+
+Controls general text label rendering.
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `font_size` | length | `2.0mm` | Text size |
+| `font_color` | color | `#000000` | Text color |
+| `text_color` | color | `#000000` | Alias for `font_color` |
+| `visible` | boolean | `true` | Show/hide text |
+
+### `net_label`
+
+Controls net label text rendering.
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `font_size` | length | `1.8mm` | Label text size |
+| `font_color` | color | `#006600` | Label text color |
+| `visible` | boolean | `true` | Show/hide net labels |
+
+### `pin`
+
+Controls pin stub and pin text rendering.
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `font_size` | length | `1.5mm` | Pin name text size |
+| `font_color` | color | `#666666` | Pin name text color |
+| `visible` | boolean | `true` | Show/hide pin names |
+
+### `error`
+
+Controls DRC error marker rendering.
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `color` | color | `#ff0000` | Error marker color |
+| `font_size` | length | `1.5mm` | Error message text size |
+| `font_color` | color | `#ff0000` | Error message text color |
