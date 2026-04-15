@@ -69,5 +69,5 @@ Aelm, including the logo and brand assets, is licensed under the MIT License. Se
 
 ## See Also
 
-- [Getting Started](en/Getting-Started)
+- [Getting Started](en-Getting-Started)
 - [Home](Home)

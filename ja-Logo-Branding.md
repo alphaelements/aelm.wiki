@@ -69,5 +69,5 @@ Aelm はロゴ・ブランドアセットを含め、MIT ライセンスのも�
 
 ## 関連ページ
 
-- [はじめに](ja/Getting-Started)
+- [はじめに](ja-Getting-Started)
 - [ホーム](Home)
