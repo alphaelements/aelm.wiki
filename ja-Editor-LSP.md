@@ -36,7 +36,7 @@ Aelm は [tower-lsp](https://github.com/ebkalderon/tower-lsp) ベースの組み
 
 `symbol` ブロック内では、組み込みテンプレートが候補に表示されます。
 
-`two_terminal`, `capacitor`, `transistor_npn`, `op_amp`, `ic`, `connector` など、標準シンボルライブラリに含まれるテンプレートが利用できます。
+`resistor`, `capacitor`, `transistor_npn`, `op_amp`, `ic`, `connector` など、標準シンボルライブラリに含まれるテンプレートが利用できます。
 
 ### パート名・モジュール名
 

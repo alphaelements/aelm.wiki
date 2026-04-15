@@ -22,7 +22,7 @@ With equal resistors (R1 = R2 = 10k), the output is exactly half the supply volt
 part Resistor {
     params { value: Ohm = 10k }
     pins { p1: passive @1  p2: passive @2 }
-    symbol: two_terminal
+    symbol: resistor
 }
 
 part VCC {
@@ -68,7 +68,7 @@ For a typical red LED (Vf = 2.0V, If = 20mA) on a 5V supply: R = (5 - 2) / 0.02 
 part Resistor {
     params { value: Ohm = 150 }
     pins { a: passive @1  b: passive @2 }
-    symbol: two_terminal
+    symbol: resistor
 }
 
 part LED {
@@ -119,7 +119,7 @@ The common-emitter configuration is the most widely used transistor amplifier to
 part Resistor {
     params { value: Ohm = 10k }
     pins { a: passive @1  b: passive @2 }
-    symbol: two_terminal
+    symbol: resistor
 }
 
 part NPN {
@@ -188,7 +188,7 @@ part NPN {
 
 part Resistor {
     pins { a: passive @1  b: passive @2 }
-    symbol: two_terminal
+    symbol: resistor
 }
 
 part VCC {
@@ -250,7 +250,7 @@ For R = 4.7k and C = 100nF: fc = 1 / (2 * 3.14159 * 4700 * 0.0000001) ~ 339 Hz.
 part Resistor {
     params { value: Ohm = 4.7k }
     pins { a: passive @1  b: passive @2 }
-    symbol: two_terminal
+    symbol: resistor
 }
 
 part Capacitor {
@@ -302,7 +302,7 @@ With Rin = 10k and Rf = 100k, the voltage gain is -10 (inverted, 10x amplificati
 part Resistor {
     params { value: Ohm = 10k }
     pins { a: passive @1  b: passive @2 }
-    symbol: two_terminal
+    symbol: resistor
 }
 
 part OpAmp {
@@ -372,7 +372,7 @@ Aelm supports hierarchical design: define a module with ports, then instantiate 
 part Resistor {
     params { value: Ohm = 10k }
     pins { a: passive @1  b: passive @2 }
-    symbol: two_terminal
+    symbol: resistor
 }
 
 part NPN {

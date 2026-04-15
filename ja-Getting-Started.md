@@ -46,7 +46,7 @@ part Resistor {
         p1: passive @1
         p2: passive @2
     }
-    symbol: two_terminal
+    symbol: resistor
 }
 
 part LED {
@@ -103,7 +103,7 @@ part Resistor {
         p1: passive @1          // ピン名、電気的タイプ、ピン番号
         p2: passive @2
     }
-    symbol: two_terminal        // 描画するシンボル
+    symbol: resistor        // 描画するシンボル
 }
 ```
 

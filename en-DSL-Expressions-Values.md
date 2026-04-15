@@ -169,7 +169,7 @@ part CurrentLimiter {
         /// Connect to LED anode
         p2: passive @2
     }
-    symbol: two_terminal
+    symbol: resistor
 }
 ```
 

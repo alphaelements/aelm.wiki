@@ -34,7 +34,7 @@ part Resistor {
         p1: passive @1
         p2: passive @2
     }
-    symbol: two_terminal
+    symbol: resistor
 }
 ```
 
@@ -98,7 +98,7 @@ part Resistor {
         p1: passive @1
         p2: passive @2
     }
-    symbol: two_terminal
+    symbol: resistor
 }
 ```
 
@@ -225,7 +225,7 @@ symbol: ic(left: 4, right: 4)
 
 | テンプレート          | 説明                           | 一般的な用途         |
 |----------------------|-------------------------------|---------------------|
-| `two_terminal`       | 汎用2ピンコンポーネント         | 抵抗、ヒューズ      |
+| `resistor`           | 抵抗器シンボル（ジグザグパターン）| 抵抗、ヒューズ      |
 | `capacitor`          | 無極性コンデンサ               | セラミック、フィルム |
 | `capacitor_polarized`| 有極性コンデンサ（+/-マーク付き）| 電解、タンタル      |
 | `inductor`           | インダクタコイルシンボル        | インダクタ、チョーク |
@@ -369,7 +369,7 @@ part Resistor {
         p1: passive @1
         p2: passive @2
     }
-    symbol: two_terminal
+    symbol: resistor
     footprints {
         default: "0603"
         alternatives: ["0402", "0805", "1206"]

@@ -22,7 +22,7 @@ R1 = R2 = 10k（等しい抵抗値）の場合、出力は電源電圧のちょ�
 part Resistor {
     params { value: Ohm = 10k }
     pins { p1: passive @1  p2: passive @2 }
-    symbol: two_terminal
+    symbol: resistor
 }
 
 part VCC {
@@ -68,7 +68,7 @@ module VoltageDivider {
 part Resistor {
     params { value: Ohm = 150 }
     pins { a: passive @1  b: passive @2 }
-    symbol: two_terminal
+    symbol: resistor
 }
 
 part LED {
@@ -119,7 +119,7 @@ module LedDriver {
 part Resistor {
     params { value: Ohm = 10k }
     pins { a: passive @1  b: passive @2 }
-    symbol: two_terminal
+    symbol: resistor
 }
 
 part NPN {
@@ -188,7 +188,7 @@ part NPN {
 
 part Resistor {
     pins { a: passive @1  b: passive @2 }
-    symbol: two_terminal
+    symbol: resistor
 }
 
 part VCC {
@@ -250,7 +250,7 @@ R = 4.7k、C = 100nF の場合: fc = 1 / (2 * 3.14159 * 4700 * 0.0000001) ~ 339 
 part Resistor {
     params { value: Ohm = 4.7k }
     pins { a: passive @1  b: passive @2 }
-    symbol: two_terminal
+    symbol: resistor
 }
 
 part Capacitor {
@@ -302,7 +302,7 @@ Rin = 10k、Rf = 100k の場合、電圧利得は -10（反転、10倍増幅）�
 part Resistor {
     params { value: Ohm = 10k }
     pins { a: passive @1  b: passive @2 }
-    symbol: two_terminal
+    symbol: resistor
 }
 
 part OpAmp {
@@ -372,7 +372,7 @@ Aelm は階層設計をサポートしています。ポートを持つモジュ
 part Resistor {
     params { value: Ohm = 10k }
     pins { a: passive @1  b: passive @2 }
-    symbol: two_terminal
+    symbol: resistor
 }
 
 part NPN {

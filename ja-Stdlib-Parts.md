@@ -49,7 +49,7 @@ part Resistor {
         p1: passive @1
         p2: passive @2
     }
-    symbol: two_terminal
+    symbol: resistor
     footprints {
         default: "0603"
         alternatives: ["0402", "0805", "1206", "2512"]
@@ -757,7 +757,7 @@ module power_example {
 
 | パーツ       | インポートパス                 | パラメータ            | ピン数 | シンボル          |
 |--------------|-------------------------------|-----------------------|--------|-------------------|
-| Resistor     | `std::passive::Resistor`       | `value: Ohm = 10k`   | 2      | `two_terminal`    |
+| Resistor     | `std::passive::Resistor`       | `value: Ohm = 10k`   | 2      | `resistor`        |
 | Capacitor    | `std::passive::Capacitor`      | `value: Farad = 100n` | 2     | `capacitor`       |
 | Inductor     | `std::passive::Inductor`       | `value: Henry = 10u`  | 2     | `inductor`        |
 | Diode        | `std::semiconductor::Diode`    | --                    | 2      | `diode`           |

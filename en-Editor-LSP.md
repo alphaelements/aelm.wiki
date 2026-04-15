@@ -36,7 +36,7 @@ Inside a `pins` block, the following electrical types are offered:
 
 Inside a `symbol` block, built-in templates are suggested:
 
-`two_terminal`, `capacitor`, `transistor_npn`, `op_amp`, `ic`, `connector`, and others from the standard symbol library.
+`resistor`, `capacitor`, `transistor_npn`, `op_amp`, `ic`, `connector`, and others from the standard symbol library.
 
 ### Part and Module Names
 

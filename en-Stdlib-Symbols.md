@@ -23,7 +23,7 @@ part Resistor {
         p1: passive @1
         p2: passive @2
     }
-    symbol: two_terminal
+    symbol: resistor
 }
 
 // Parametric template
@@ -43,9 +43,9 @@ For parametric templates, pass arguments in parentheses after the template name.
 
 Two-terminal components have two pins (typically `p1` on the left and `p2` on the right) with a horizontal body between them.
 
-### `two_terminal`
+### `resistor`
 
-General-purpose resistor body with a zigzag pattern.
+Resistor symbol with a zigzag pattern.
 
 ```
 part Resistor {
@@ -54,7 +54,7 @@ part Resistor {
         p1: passive @1
         p2: passive @2
     }
-    symbol: two_terminal
+    symbol: resistor
 }
 ```
 
@@ -63,24 +63,13 @@ part Resistor {
 | p1  | Left     | Terminal 1  |
 | p2  | Right    | Terminal 2  |
 
-### `resistor`
+### `two_terminal`
 
-Alias for `two_terminal`. Identical behavior.
+Alias for `resistor` (backward compatibility). Identical behavior. Use `resistor` for new code.
 
-```
-part MyResistor {
-    params { value: Ohm = 1k }
-    pins {
-        p1: passive @1
-        p2: passive @2
-    }
-    symbol: resistor
-}
-```
+### `resistor_vertical`
 
-### `two_terminal_vertical`
-
-Rectangular (box) body, suitable for capacitor-style components.
+Rectangular (box) body for generic two-terminal components. `two_terminal_vertical` is a backward-compatible alias.
 
 ```
 part GenericTwoPin {
@@ -88,7 +77,7 @@ part GenericTwoPin {
         p1: passive @1
         p2: passive @2
     }
-    symbol: two_terminal_vertical
+    symbol: resistor_vertical
 }
 ```
 
@@ -726,9 +715,9 @@ DIP (Dual In-line Package) numbering follows the **counter-clockwise** conventio
 
 | # | Template | Category | Pins | Parametric |
 |---|----------|----------|------|------------|
-| 1 | `two_terminal` | Two-Terminal | 2 | No |
-| 2 | `two_terminal_vertical` | Two-Terminal | 2 | No |
-| 3 | `resistor` | Two-Terminal | 2 | No |
+| 1 | `resistor` | Two-Terminal | 2 | No |
+| 2 | `resistor_vertical` | Two-Terminal | 2 | No |
+| 3 | `two_terminal` | Two-Terminal (alias) | 2 | No |
 | 4 | `capacitor` | Two-Terminal | 2 | No |
 | 5 | `capacitor_polarized` | Two-Terminal | 2 | No |
 | 6 | `inductor` | Two-Terminal | 2 | No |

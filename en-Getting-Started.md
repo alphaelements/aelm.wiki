@@ -46,7 +46,7 @@ part Resistor {
         p1: passive @1
         p2: passive @2
     }
-    symbol: two_terminal
+    symbol: resistor
 }
 
 part LED {
@@ -103,7 +103,7 @@ part Resistor {
         p1: passive @1          // Pin name, electrical type, pin number
         p2: passive @2
     }
-    symbol: two_terminal        // Which symbol to draw
+    symbol: resistor        // Which symbol to draw
 }
 ```
 

@@ -34,7 +34,7 @@ part Resistor {
         p1: passive @1
         p2: passive @2
     }
-    symbol: two_terminal
+    symbol: resistor
 }
 ```
 
@@ -98,7 +98,7 @@ part Resistor {
         p1: passive @1
         p2: passive @2
     }
-    symbol: two_terminal
+    symbol: resistor
 }
 ```
 
@@ -225,7 +225,7 @@ symbol: ic(left: 4, right: 4)
 
 | Template              | Description                         | Typical use         |
 |-----------------------|-------------------------------------|---------------------|
-| `two_terminal`        | Generic two-pin component           | Resistor, fuse      |
+| `resistor`            | Resistor symbol (zigzag pattern)    | Resistor, fuse      |
 | `capacitor`           | Non-polarized capacitor             | Ceramic, film caps  |
 | `capacitor_polarized` | Polarized capacitor with +/- marks  | Electrolytic, tantalum |
 | `inductor`            | Inductor coil symbol                | Inductors, chokes   |
@@ -369,7 +369,7 @@ part Resistor {
         p1: passive @1
         p2: passive @2
     }
-    symbol: two_terminal
+    symbol: resistor
     footprints {
         default: "0603"
         alternatives: ["0402", "0805", "1206"]

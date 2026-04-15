@@ -23,7 +23,7 @@ part Resistor {
         p1: passive @1
         p2: passive @2
     }
-    symbol: two_terminal
+    symbol: resistor
 }
 
 // パラメトリックテンプレート
@@ -43,9 +43,9 @@ part ATmega328P {
 
 2端子部品は2つのピン（通常 `p1` が左、`p2` が右）を持ち、その間に水平方向のボディがあります。
 
-### `two_terminal`
+### `resistor`
 
-汎用抵抗器ボディ。ジグザグパターンで描画されます。
+抵抗器シンボル。ジグザグパターンで描画されます。
 
 ```
 part Resistor {
@@ -54,7 +54,7 @@ part Resistor {
         p1: passive @1
         p2: passive @2
     }
-    symbol: two_terminal
+    symbol: resistor
 }
 ```
 
@@ -63,24 +63,13 @@ part Resistor {
 | p1   | 左   | 端子1 |
 | p2   | 右   | 端子2 |
 
-### `resistor`
+### `two_terminal`
 
-`two_terminal` のエイリアス。動作は同一です。
+`resistor` のエイリアス（後方互換）。動作は同一です。新規コードでは `resistor` を使用してください。
 
-```
-part MyResistor {
-    params { value: Ohm = 1k }
-    pins {
-        p1: passive @1
-        p2: passive @2
-    }
-    symbol: resistor
-}
-```
+### `resistor_vertical`
 
-### `two_terminal_vertical`
-
-矩形（ボックス）ボディ。コンデンサスタイルの部品に適しています。
+矩形（ボックス）ボディ。汎用2端子部品に適しています。`two_terminal_vertical` は後方互換のエイリアスです。
 
 ```
 part GenericTwoPin {
@@ -88,7 +77,7 @@ part GenericTwoPin {
         p1: passive @1
         p2: passive @2
     }
-    symbol: two_terminal_vertical
+    symbol: resistor_vertical
 }
 ```
 
@@ -726,9 +715,9 @@ DIP（デュアルインラインパッケージ）番号付けは**反時計回
 
 | # | テンプレート | カテゴリ | ピン数 | パラメトリック |
 |---|-------------|----------|--------|---------------|
-| 1 | `two_terminal` | 2端子 | 2 | いいえ |
-| 2 | `two_terminal_vertical` | 2端子 | 2 | いいえ |
-| 3 | `resistor` | 2端子 | 2 | いいえ |
+| 1 | `resistor` | 2端子 | 2 | いいえ |
+| 2 | `resistor_vertical` | 2端子 | 2 | いいえ |
+| 3 | `two_terminal` | 2端子（エイリアス） | 2 | いいえ |
 | 4 | `capacitor` | 2端子 | 2 | いいえ |
 | 5 | `capacitor_polarized` | 2端子 | 2 | いいえ |
 | 6 | `inductor` | 2端子 | 2 | いいえ |
