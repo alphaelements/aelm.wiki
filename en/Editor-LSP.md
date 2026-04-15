@@ -1,0 +1,115 @@
+> [!NOTE]
+> [日本語版はこちら](../ja/Editor-LSP)
+
+# Language Server Protocol Features
+
+## 1. Overview
+
+Aelm includes a built-in Language Server based on [tower-lsp](https://github.com/ebkalderon/tower-lsp), providing IDE features for `.aelm` and `.alib` files. The language server runs as a subprocess of the VSCode extension and communicates over the Language Server Protocol (LSP), delivering real-time feedback as you write circuit descriptions.
+
+## 2. Auto-Completion
+
+Auto-completion is triggered by typing `:` or `.`, or by pressing `Ctrl+Space` manually. Suggestions are **position-aware** -- the completion list filters based on the cursor's context within the document structure.
+
+### Keywords
+
+Top-level and block-level keywords are suggested where syntactically valid:
+
+`part`, `module`, `pins`, `instances`, `connections`, `nets`, `symbol`, `params`, `footprints`, `metadata`, `use`, `ports`
+
+### Pin Electrical Types
+
+Inside a `pins` block, the following electrical types are offered:
+
+| Type | Description |
+|------|-------------|
+| `passive` | General-purpose pin (resistors, capacitors, etc.) |
+| `input` | Signal input pin |
+| `output` | Signal output pin |
+| `power` | Power supply pin (VCC, VDD) |
+| `ground` | Ground reference pin |
+| `bidirectional` | Pin that can drive or receive signals |
+| `open_collector` | Open-collector/open-drain output |
+| `no_connect` | Pin intentionally left unconnected |
+
+### Built-in Symbol Templates
+
+Inside a `symbol` block, built-in templates are suggested:
+
+`two_terminal`, `capacitor`, `transistor_npn`, `op_amp`, `ic`, `connector`, and others from the standard symbol library.
+
+### Part and Module Names
+
+Inside an `instances` block, all user-defined **part names** and **module names** from the current document are offered as instance type completions.
+
+## 3. Hover Information
+
+Hover over any identifier to see contextual information in a tooltip:
+
+| Target | Information Shown |
+|--------|-------------------|
+| **Part name** | Full part definition summary -- pins, parameters, symbol, and footprints |
+| **Module name** | Module definition with ports and internal structure overview |
+| **Instance name** | Instance type, bound parameters, and complete pin list |
+| **Pin type keyword** | Description of the electrical type and its DRC implications |
+| **`///` documented item** | The doc comment text rendered as Markdown |
+
+Hover tooltips use Markdown formatting and include code snippets where appropriate.
+
+## 4. Go to Definition
+
+Press `F12` or `Ctrl+Click` on an identifier to jump to its definition:
+
+| Target | Navigation |
+|--------|------------|
+| **Part name** | Jumps to the `part` definition block |
+| **Module name** | Jumps to the `module` definition block |
+| **Net name** | Jumps to the `net` declaration |
+| **`use` path** | Navigates to the resolved `.aelm` or `.alib` file |
+
+Go to Definition works **across files** for imported parts. When a part is brought in via a `use` statement, `F12` opens the source file and positions the cursor at the part definition.
+
+## 5. Document Symbols
+
+Press `Ctrl+Shift+O` or use the **Outline** panel in the sidebar to see the document structure at a glance.
+
+| DSL Element | Symbol Kind | Display |
+|-------------|-------------|---------|
+| `part` | `Struct` | Top-level entry |
+| `module` | `Module` | Top-level entry |
+| Instance | `Field` | Child of its containing module |
+| Net | `Variable` | Child of its containing module |
+
+The symbol list supports fuzzy search -- type a name in the Outline panel to filter.
+
+## 6. Diagnostics
+
+The language server publishes diagnostics in real-time, producing inline squiggly underlines with error or warning messages.
+
+### Diagnostic Categories
+
+| Category | Examples |
+|----------|----------|
+| **Parse errors** | Syntax problems -- missing braces, unexpected tokens, malformed expressions |
+| **IR build errors** | Semantic issues -- undefined part types, duplicate names, invalid parameter values |
+| **Import resolution errors** | Circular imports, unresolved `use` paths, missing files |
+| **DRC warnings and errors** | Unconnected pins, power-ground shorts, floating nets |
+
+### Trigger Events
+
+Diagnostics are published on:
+
+- **File open** -- Full analysis runs when a file is first opened
+- **Text change** -- Incremental re-analysis on each edit
+- **File save** -- Full re-analysis including cross-file checks
+
+Error messages include the source location (line and column), a human-readable description, and where applicable, suggestions for fixing the issue.
+
+---
+
+See also:
+
+- [Editor Overview](Editor-Overview) -- General editor features and view modes
+- [Editor Commands](Editor-Commands) -- Available commands and keybindings
+- [DSL Overview](DSL-Overview) -- The Aelm circuit description language
+- [Editor Markdown Preview](Editor-Markdown-Preview) -- Rendering circuits in Markdown files
