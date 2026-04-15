@@ -1,18 +1,18 @@
-# Aelm - Text-Based Electronic Circuit CAD
+# Aelm -- Agent-native Electronic Layout Markup
 
 <div align="center">
 
 **Design circuits with code, not clicks.**
 
-テキストベースの電子回路CAD -- コードで回路を設計しよう。
+コードで回路を設計しよう。
 
 </div>
 
 ---
 
-Aelm is a text-based electronic circuit CAD tool that runs as a VSCode extension powered by Rust and WebAssembly. Define circuits using a dedicated DSL, render schematics automatically, and manage your designs with version control.
+Aelm (**A**gent-native **E**lectronic **L**ayout **M**arkup) is a text-based electronic circuit CAD tool that runs as a VSCode extension powered by Rust and WebAssembly. Define circuits using a dedicated DSL, render schematics automatically, and manage your designs with version control.
 
-Aelmは、RustとWebAssemblyで構築されたVSCode拡張機能として動作する、テキストベースの電子回路CADツールです。専用DSLで回路を定義し、回路図を自動レンダリングし、バージョン管理でデザインを管理できます。
+Aelm（**A**gent-native **E**lectronic **L**ayout **M**arkup）は、RustとWebAssemblyで構築されたVSCode拡張機能として動作する、テキストベースの電子回路CADツールです。専用DSLで回路を定義し、回路図を自動レンダリングし、バージョン管理でデザインを管理できます。
 
 ---
 
