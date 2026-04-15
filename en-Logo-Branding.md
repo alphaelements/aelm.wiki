@@ -19,11 +19,11 @@ The Aelm logo is available in several variants. All source files are in the [`lo
 
 | Variant | Preview | File | Usage |
 |---------|---------|------|-------|
-| **Icon** | <img src="images/logo_icon.svg" width="48"> | `logo_icon.svg` / `.png` | Favicon, app icon, small contexts (32px+) |
-| **Logo** | <img src="images/logo.svg" width="64"> | `logo.svg` / `.png` | Standard logo mark |
-| **Logo + Text** | <img src="images/logo_full.svg" width="160"> | `logo_full.svg` / `.png` | Logo with "Aelm" text |
-| **Full Name** | <img src="images/fullname.svg" width="240"> | `fullname.svg` / `.png` | Full expansion: "Agent-native Electronic Layout Markup" |
-| **Dancing** | <img src="images/aelm_dancing.svg" width="64"> | `aelm_dancing.svg` / `.png` | Animated/stylized variant |
+| **Icon** | <img src="images/aelm-icon.svg" width="48"> | `aelm-icon.svg` / `.png` | Favicon, app icon, small contexts (32px+) |
+| **Logo** | <img src="images/aelm-logo.svg" width="64"> | `aelm-logo.svg` / `.png` | Standard logo mark |
+| **Logo + Text** | <img src="images/aelm-logo-text.svg" width="160"> | `aelm-logo-text.svg` / `.png` | Logo with "Aelm" text |
+| **Full Name** | <img src="images/aelm-fullname.svg" width="240"> | `aelm-fullname.svg` / `.png` | Full expansion: "Agent-native Electronic Layout Markup" |
+| **Mascot** | <img src="images/aelm-mascot.svg" width="64"> | `aelm-mascot.svg` / `.png` | Mascot / stylized variant |
 
 ## 3. Usage Guidelines
 

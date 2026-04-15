@@ -19,11 +19,11 @@ Aelm ロゴは複数のバリエーションで提供されています。全ソ
 
 | バリエーション | プレビュー | ファイル | 用途 |
 |--------------|-----------|---------|------|
-| **アイコン** | <img src="images/logo_icon.svg" width="48"> | `logo_icon.svg` / `.png` | ファビコン、アプリアイコン、小サイズ表示（32px以上） |
-| **ロゴ** | <img src="images/logo.svg" width="64"> | `logo.svg` / `.png` | 標準ロゴマーク |
-| **ロゴ＋テキスト** | <img src="images/logo_full.svg" width="160"> | `logo_full.svg` / `.png` | "Aelm" テキスト付きロゴ |
-| **フルネーム** | <img src="images/fullname.svg" width="240"> | `fullname.svg` / `.png` | 正式名展開: "Agent-native Electronic Layout Markup" |
-| **ダンシング** | <img src="images/aelm_dancing.svg" width="64"> | `aelm_dancing.svg` / `.png` | アニメーション/スタイライズドバリエーション |
+| **アイコン** | <img src="images/aelm-icon.svg" width="48"> | `aelm-icon.svg` / `.png` | ファビコン、アプリアイコン、小サイズ表示（32px以上） |
+| **ロゴ** | <img src="images/aelm-logo.svg" width="64"> | `aelm-logo.svg` / `.png` | 標準ロゴマーク |
+| **ロゴ＋テキスト** | <img src="images/aelm-logo-text.svg" width="160"> | `aelm-logo-text.svg` / `.png` | "Aelm" テキスト付きロゴ |
+| **フルネーム** | <img src="images/aelm-fullname.svg" width="240"> | `aelm-fullname.svg` / `.png` | 正式名展開: "Agent-native Electronic Layout Markup" |
+| **マスコット** | <img src="images/aelm-mascot.svg" width="64"> | `aelm-mascot.svg` / `.png` | マスコット/スタイライズドバリエーション |
 
 ## 3. 使用ガイドライン
 

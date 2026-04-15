@@ -2,7 +2,7 @@
 
 <div align="center">
 
-<img src="images/logo_full.svg" alt="Aelm Logo" width="240">
+<img src="images/aelm-logo-text.svg" alt="Aelm Logo" width="240">
 
 **Design circuits with code, not clicks.**
 

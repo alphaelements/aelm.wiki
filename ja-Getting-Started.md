@@ -3,7 +3,7 @@
 
 # Aelm をはじめよう
 
-<img src="images/logo_full.svg" alt="Aelm Logo" width="200">
+<img src="images/aelm-logo-text.svg" alt="Aelm Logo" width="200">
 
 ## 1. Aelm とは？
 
