@@ -1,5 +1,5 @@
 > [!NOTE]
-> [日本語版はこちら](../ja/Logo-Branding)
+> [日本語版はこちら](ja-Logo-Branding)
 
 # Logo & Branding
 

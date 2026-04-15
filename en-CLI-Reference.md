@@ -1,6 +1,6 @@
 # CLI Reference
 
-> **[Japanese version / 日本語版](../ja/CLI-Reference.md)**
+> **[Japanese version / 日本語版](ja-CLI-Reference.md)**
 
 ## Overview
 

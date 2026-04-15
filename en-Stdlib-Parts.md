@@ -1,6 +1,6 @@
 # Standard Library Parts Catalog
 
-> [Japanese version / 日本語版はこちら](../ja/Stdlib-Parts)
+> [Japanese version / 日本語版はこちら](ja-Stdlib-Parts)
 
 ## Overview
 

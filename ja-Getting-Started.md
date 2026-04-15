@@ -1,5 +1,5 @@
 > [!NOTE]
-> [English version](../en/Getting-Started)
+> [English version](en-Getting-Started)
 
 # Aelm をはじめよう
 

@@ -1,4 +1,4 @@
-> 📖 [English version](../en/DSL-Expressions-Values)
+> 📖 [English version](en-DSL-Expressions-Values)
 
 # DSL 式と値
 

@@ -1,6 +1,6 @@
 # CLI Apply コマンド
 
-> **[English version / 英語版](../en/CLI-Apply-Commands.md)**
+> **[English version / 英語版](en-CLI-Apply-Commands.md)**
 
 ## 概要
 

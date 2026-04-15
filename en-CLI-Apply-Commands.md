@@ -1,6 +1,6 @@
 # CLI Apply Commands
 
-> **[Japanese version / 日本語版](../ja/CLI-Apply-Commands.md)**
+> **[Japanese version / 日本語版](ja-CLI-Apply-Commands.md)**
 
 ## Overview
 

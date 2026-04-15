@@ -1,6 +1,6 @@
 # CLI リファレンス
 
-> **[English version / 英語版](../en/CLI-Reference.md)**
+> **[English version / 英語版](en-CLI-Reference.md)**
 
 ## 概要
 

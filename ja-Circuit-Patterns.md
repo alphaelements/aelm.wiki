@@ -1,4 +1,4 @@
-> 📖 [English version](../en/Circuit-Patterns)
+> 📖 [English version](en-Circuit-Patterns)
 
 # 回路パターン集
 

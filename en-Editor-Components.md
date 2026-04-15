@@ -1,5 +1,5 @@
 > [!NOTE]
-> [日本語版はこちら](../ja/Editor-Components)
+> [日本語版はこちら](ja-Editor-Components)
 
 # Editor -- Component Interactions
 

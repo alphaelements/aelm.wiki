@@ -1,5 +1,5 @@
 > [!NOTE]
-> [English version](../en/Editor-Wiring)
+> [English version](en-Editor-Wiring)
 
 # エディタ -- 配線
 

@@ -1,6 +1,6 @@
 # DRC ルール
 
-> :book: [English version](../en/DRC-Rules)
+> :book: [English version](en-DRC-Rules)
 
 デザインルールチェック（DRC）システムは、Aelm の回路の正しさを自動的に検証します。DRC はパース時および保存のたびに実行され、VSCode エディタ内でインライン診断として即座にフィードバックを提供します。ルールは**エラー**（修正必須）と**警告**（アドバイザリー）に分類されます。
 

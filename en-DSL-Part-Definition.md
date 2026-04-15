@@ -1,4 +1,4 @@
-> 📖 [日本語版はこちら](../ja/DSL-Part-Definition)
+> 📖 [日本語版はこちら](ja-DSL-Part-Definition)
 
 # DSL Part Definition
 

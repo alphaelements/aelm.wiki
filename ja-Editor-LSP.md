@@ -1,5 +1,5 @@
 > [!NOTE]
-> [English version here](../en/Editor-LSP)
+> [English version here](en-Editor-LSP)
 
 # Language Server Protocol 機能
 

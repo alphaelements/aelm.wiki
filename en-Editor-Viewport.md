@@ -1,5 +1,5 @@
 > [!NOTE]
-> [日本語版はこちら](../ja/Editor-Viewport)
+> [日本語版はこちら](ja-Editor-Viewport)
 
 # Editor Viewport
 

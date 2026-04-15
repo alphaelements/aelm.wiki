@@ -1,5 +1,5 @@
 > [!NOTE]
-> [English version](../en/Logo-Branding)
+> [English version](en-Logo-Branding)
 
 # ロゴ＆ブランディング
 

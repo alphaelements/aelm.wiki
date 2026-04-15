@@ -1,5 +1,5 @@
 > [!NOTE]
-> [日本語版はこちら](../ja/Editor-Overview)
+> [日本語版はこちら](ja-Editor-Overview)
 
 # Editor Overview
 

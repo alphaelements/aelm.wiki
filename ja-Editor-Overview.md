@@ -1,5 +1,5 @@
 > [!NOTE]
-> [English version here](../en/Editor-Overview)
+> [English version here](en-Editor-Overview)
 
 # エディタ概要
 

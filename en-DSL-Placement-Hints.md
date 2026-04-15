@@ -1,4 +1,4 @@
-> 📖 [日本語版はこちら](../ja/DSL-Placement-Hints)
+> 📖 [日本語版はこちら](ja-DSL-Placement-Hints)
 
 # DSL Placement Hints
 

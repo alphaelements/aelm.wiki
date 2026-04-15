@@ -1,5 +1,5 @@
 > [!NOTE]
-> [English version](../en/Editor-Commands)
+> [English version](en-Editor-Commands)
 
 # エディタコマンド
 

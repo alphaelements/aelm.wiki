@@ -1,5 +1,5 @@
 > [!NOTE]
-> [日本語版はこちら](../ja/Getting-Started)
+> [日本語版はこちら](ja-Getting-Started)
 
 # Getting Started with Aelm
 

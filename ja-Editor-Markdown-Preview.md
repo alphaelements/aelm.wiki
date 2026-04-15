@@ -1,5 +1,5 @@
 > [!NOTE]
-> [English version here](../en/Editor-Markdown-Preview)
+> [English version here](en-Editor-Markdown-Preview)
 
 # Markdown プレビュー統合
 

@@ -1,5 +1,5 @@
 > [!NOTE]
-> [日本語版はこちら](../ja/Editor-LSP)
+> [日本語版はこちら](ja-Editor-LSP)
 
 # Language Server Protocol Features
 

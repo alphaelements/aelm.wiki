@@ -1,6 +1,6 @@
 # Style Reference
 
-> :book: [日本語版はこちら](../ja/Style-Reference)
+> :book: [日本語版はこちら](ja-Style-Reference)
 
 Aelm uses `.astyle` stylesheet files to control the visual appearance of schematics. The syntax is CSS-like, with selectors targeting components and pseudo-elements, and property blocks defining colors, line widths, fonts, and visibility.
 

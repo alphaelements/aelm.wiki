@@ -1,4 +1,4 @@
-> 📖 [English version](../en/DSL-Part-Definition)
+> 📖 [English version](en-DSL-Part-Definition)
 
 # DSL 部品定義
 

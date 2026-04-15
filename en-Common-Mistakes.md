@@ -1,6 +1,6 @@
 # Common Mistakes
 
-> :book: [日本語版はこちら](../ja/Common-Mistakes)
+> :book: [日本語版はこちら](ja-Common-Mistakes)
 
 This guide covers the most frequent mistakes when writing Aelm circuits and how to fix them. Each section includes the relevant DRC code, a bad example, and the corrected version.
 

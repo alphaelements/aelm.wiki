@@ -1,6 +1,6 @@
 # よくあるミス
 
-> :book: [English version](../en/Common-Mistakes)
+> :book: [English version](en-Common-Mistakes)
 
 Aelm 回路を記述する際に頻出するミスとその修正方法をまとめたガイドです。各セクションには関連する DRC コード、誤った例、修正済みの例を記載しています。
 

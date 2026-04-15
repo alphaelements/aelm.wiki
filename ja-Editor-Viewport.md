@@ -1,5 +1,5 @@
 > [!NOTE]
-> [English version here](../en/Editor-Viewport)
+> [English version here](en-Editor-Viewport)
 
 # エディタビューポート
 

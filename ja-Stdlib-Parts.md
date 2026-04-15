@@ -1,6 +1,6 @@
 # 標準ライブラリ パーツカタログ
 
-> [English version](../en/Stdlib-Parts)
+> [English version](en-Stdlib-Parts)
 
 ## 概要
 

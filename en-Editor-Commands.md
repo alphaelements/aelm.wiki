@@ -1,5 +1,5 @@
 > [!NOTE]
-> [日本語版はこちら](../ja/Editor-Commands)
+> [日本語版はこちら](ja-Editor-Commands)
 
 # Editor Commands
 

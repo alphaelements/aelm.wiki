@@ -1,5 +1,5 @@
 > [!NOTE]
-> [日本語版はこちら](../ja/Editor-Markdown-Preview)
+> [日本語版はこちら](ja-Editor-Markdown-Preview)
 
 # Markdown Preview Integration
 

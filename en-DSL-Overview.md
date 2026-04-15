@@ -1,6 +1,6 @@
 # DSL Overview
 
-> :book: [日本語版はこちら](../ja/DSL-Overview)
+> :book: [日本語版はこちら](ja-DSL-Overview)
 
 Aelm uses a text-based Domain-Specific Language (DSL) to describe electronic circuits. This page provides an overview of the DSL's file types, document structure, and basic syntax.
 

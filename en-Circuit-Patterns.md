@@ -1,4 +1,4 @@
-> 📖 [日本語版はこちら](../ja/Circuit-Patterns)
+> 📖 [日本語版はこちら](ja-Circuit-Patterns)
 
 # Circuit Patterns
 

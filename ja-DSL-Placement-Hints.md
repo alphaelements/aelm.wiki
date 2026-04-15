@@ -1,4 +1,4 @@
-> 📖 [English version](../en/DSL-Placement-Hints)
+> 📖 [English version](en-DSL-Placement-Hints)
 
 # DSL 配置ヒント
 

@@ -1,5 +1,5 @@
 > [!NOTE]
-> [日本語版はこちら](../ja/Editor-Wiring)
+> [日本語版はこちら](ja-Editor-Wiring)
 
 # Editor -- Wiring
 

@@ -1,6 +1,6 @@
 # DSL Project Configuration
 
-> :book: [日本語版はこちら](../ja/DSL-Project-Config)
+> :book: [日本語版はこちら](ja-DSL-Project-Config)
 
 The `.aproj` file configures project-wide settings for an Aelm project. Each project has one `.aproj` file at its root, controlling grid layout, routing behavior, default component parameters, and Design Rule Check (DRC) policies.
 

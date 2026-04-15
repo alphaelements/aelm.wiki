@@ -1,6 +1,6 @@
 # スタイルリファレンス
 
-> :book: [English version](../en/Style-Reference)
+> :book: [English version](en-Style-Reference)
 
 Aelm は `.astyle` スタイルシートファイルを使って回路図の外観を制御します。CSS ライクな構文で、セレクタが部品や擬似要素を対象とし、プロパティブロックで色、線幅、フォント、表示/非表示を定義します。
 

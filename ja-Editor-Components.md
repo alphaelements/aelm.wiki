@@ -1,5 +1,5 @@
 > [!NOTE]
-> [English version](../en/Editor-Components)
+> [English version](en-Editor-Components)
 
 # エディタ -- コンポーネント操作
 

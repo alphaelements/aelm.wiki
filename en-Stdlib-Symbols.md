@@ -1,4 +1,4 @@
-> 📖 [日本語版はこちら](../ja/Stdlib-Symbols)
+> 📖 [日本語版はこちら](ja-Stdlib-Symbols)
 
 # Symbol Templates Catalog
 

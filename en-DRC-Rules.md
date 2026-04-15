@@ -1,6 +1,6 @@
 # DRC Rules
 
-> :book: [日本語版はこちら](../ja/DRC-Rules)
+> :book: [日本語版はこちら](ja-DRC-Rules)
 
 The Design Rule Check (DRC) system automatically validates circuit correctness in Aelm. DRC runs on parse and on every save, providing immediate feedback through inline diagnostics in the VSCode editor. Rules are divided into **errors** (must fix) and **warnings** (advisory).
 

@@ -1,6 +1,6 @@
 # DSL Module Definition
 
-> :book: [日本語版はこちら](../ja/DSL-Module-Definition)
+> :book: [日本語版はこちら](ja-DSL-Module-Definition)
 
 A **module** is the primary building block for circuits in Aelm. It groups component instances together, wires them up, and optionally exposes ports so the module itself can be reused as a sub-circuit inside other modules.
 

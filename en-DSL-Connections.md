@@ -1,6 +1,6 @@
 # DSL Connections
 
-> :book: [日本語版はこちら](../ja/DSL-Connections)
+> :book: [日本語版はこちら](ja-DSL-Connections)
 
 The `connections` block inside a module defines how component pins are wired together. Each connection statement maps directly to a physical wire (or net) on the schematic. This page covers all connection syntaxes and their usage patterns.
 

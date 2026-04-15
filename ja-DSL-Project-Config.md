@@ -1,6 +1,6 @@
 # DSL プロジェクト設定
 
-> :book: [English version](../en/DSL-Project-Config)
+> :book: [English version](en-DSL-Project-Config)
 
 `.aproj` ファイルは Aelm プロジェクト全体の設定を管理します。各プロジェクトのルートに1つの `.aproj` ファイルを配置し、グリッドレイアウト、配線動作、デフォルトの部品パラメータ、設計規則チェック（DRC）ポリシーを制御します。
 

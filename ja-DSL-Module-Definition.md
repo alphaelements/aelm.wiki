@@ -1,6 +1,6 @@
 # DSL モジュール定義
 
-> :book: [English version](../en/DSL-Module-Definition)
+> :book: [English version](en-DSL-Module-Definition)
 
 **モジュール**は Aelm で回路を構築するための基本単位です。コンポーネントのインスタンスをまとめ、配線し、必要に応じてポートを公開することで、他のモジュール内でサブ回路として再利用できます。
 

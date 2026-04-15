@@ -1,6 +1,6 @@
 # DSL 接続
 
-> :book: [English version](../en/DSL-Connections)
+> :book: [English version](en-DSL-Connections)
 
 モジュール内の `connections` ブロックは、コンポーネントのピン同士をどのように配線するかを定義します。各接続文は回路図上の物理的な配線（またはネット）に直接対応します。このページでは、すべての接続構文とその使い方を解説します。
 

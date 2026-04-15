@@ -1,4 +1,4 @@
-> 📖 [English version](../en/Stdlib-Symbols)
+> 📖 [English version](en-Stdlib-Symbols)
 
 # シンボルテンプレートカタログ
 

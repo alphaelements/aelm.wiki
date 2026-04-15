@@ -1,6 +1,6 @@
 # DSL 概要
 
-> :book: [English version](../en/DSL-Overview)
+> :book: [English version](en-DSL-Overview)
 
 Aelm はテキストベースのドメイン固有言語（DSL）を使って電子回路を記述します。このページでは、DSL のファイル種別、ドキュメント構造、基本構文について概要を説明します。
 
