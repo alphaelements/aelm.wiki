@@ -42,7 +42,7 @@ Warning rules flag conditions that may be intentional but deserve review.
 
 Specific DRC rules can be suppressed on a per-instance basis using a `drc-ignore` comment. Place the comment immediately before the instance or connection that triggers the diagnostic:
 
-```aelm
+```
 // Suppress specific rules on this instance:
 // drc-ignore: DRC-E001, DRC-W005
 ```
@@ -71,7 +71,7 @@ All checks are enabled by default. Disabling a category suppresses all rules wit
 
 **Violation** -- Pin `p2` of `R1` is not connected and not marked `no_connect`:
 
-```aelm
+```
 // BAD: pin p2 is unconnected
 module Bad {
     instances {
@@ -85,7 +85,7 @@ module Bad {
 
 **Fix** -- Connect the pin or mark it explicitly as no-connect:
 
-```aelm
+```
 // GOOD: all pins connected
 module Good {
     instances {
@@ -102,7 +102,7 @@ module Good {
 
 **Violation** -- Two output pins are shorted together on the same net:
 
-```aelm
+```
 // BAD: two outputs on same net
 module Bad {
     instances {
@@ -117,7 +117,7 @@ module Bad {
 
 **Fix** -- Route outputs to separate nets, or use a multiplexer:
 
-```aelm
+```
 // GOOD: outputs on separate nets
 module Good {
     instances {
@@ -136,7 +136,7 @@ module Good {
 
 **Violation** -- An input pin has no driving output:
 
-```aelm
+```
 // BAD: input not driven
 module Bad {
     instances {
@@ -151,7 +151,7 @@ module Bad {
 
 **Fix** -- Connect the input to a driving source:
 
-```aelm
+```
 // GOOD: input driven by module port
 module Good {
     ports {
@@ -171,7 +171,7 @@ module Good {
 
 **Violation** -- An open collector output has no pull-up resistor on the net:
 
-```aelm
+```
 // BAD: open collector without pull-up
 module Bad {
     instances {
@@ -185,7 +185,7 @@ module Bad {
 
 **Fix** -- Add a pull-up resistor to the net:
 
-```aelm
+```
 // GOOD: pull-up resistor on open collector output
 module Good {
     instances {

@@ -8,7 +8,7 @@ The `connections` block inside a module defines how component pins are wired tog
 
 Connections describe the electrical wiring between component instances, module ports, and named nets. They live inside the `connections { }` block of a module definition:
 
-```aelm
+```
 module Example {
     instances {
         R1: Resistor(value: 10k)
@@ -28,7 +28,7 @@ The chain connection is the most fundamental syntax. It connects two pins with a
 
 ### Basic Point-to-Point
 
-```aelm
+```
 connections {
     R1.p1 -> Q1.b
     Q1.c -> R2.p1
@@ -42,7 +42,7 @@ Each line creates a single wire segment between two pin references.
 
 You can chain multiple pins in a single statement. The `->` operator connects each adjacent pair:
 
-```aelm
+```
 connections {
     PWR.pin -> R1.p1 -> Q1.c
 }
@@ -50,7 +50,7 @@ connections {
 
 This is equivalent to writing two separate statements:
 
-```aelm
+```
 connections {
     PWR.pin -> R1.p1
     R1.p1 -> Q1.c
@@ -59,7 +59,7 @@ connections {
 
 Multi-hop chains are useful for linear signal paths where components are connected in series:
 
-```aelm
+```
 connections {
     // Signal chain: input through filter stages
     INPUT.pin -> C1.p1 -> R1.p1 -> C2.p1 -> R2.p1 -> OUTPUT.pin
@@ -70,7 +70,7 @@ connections {
 
 Module ports (declared in the `ports` block) are referenced as bare names -- without an instance prefix. Ports serve as the external interface of a module.
 
-```aelm
+```
 module Amplifier {
     ports {
         inp: input
@@ -98,7 +98,7 @@ Port references use the port's declared name directly. The port's direction (`in
 
 Named nets act as shared connection points. Any pin connected to a net is electrically joined to all other pins on that net. Nets are declared in the `nets` block and referenced as bare names in connections:
 
-```aelm
+```
 module PowerDistribution {
     nets {
         vbus: power
@@ -128,7 +128,7 @@ Bulk connections wire the same pin across multiple instances to a single target.
 
 ### Syntax
 
-```aelm
+```
 connections {
     [U1, U2, U3].vcc -> VCC1.pin
 }
@@ -136,7 +136,7 @@ connections {
 
 This single statement connects `U1.vcc`, `U2.vcc`, and `U3.vcc` all to `VCC1.pin`. It is equivalent to:
 
-```aelm
+```
 connections {
     U1.vcc -> VCC1.pin
     U2.vcc -> VCC1.pin
@@ -148,7 +148,7 @@ connections {
 
 **Power distribution:**
 
-```aelm
+```
 connections {
     [U1, U2, U3, U4].vcc -> VCC1.pin
     [U1, U2, U3, U4].gnd -> GND1.pin
@@ -157,7 +157,7 @@ connections {
 
 **Shared enable line:**
 
-```aelm
+```
 connections {
     [MEM1, MEM2, MEM3].cs -> MCU.chip_select
 }
@@ -165,7 +165,7 @@ connections {
 
 **Shared reset:**
 
-```aelm
+```
 connections {
     [U1, U2, U3].reset -> RESET_CTRL.out
 }
@@ -177,7 +177,7 @@ Bus connections wire a range of sequential pins between two instances in a singl
 
 ### Syntax
 
-```aelm
+```
 connections {
     MCU.D[0:7] -> Connector.pins[0:7]
 }
@@ -201,7 +201,7 @@ Use individual wires when:
 
 **8-bit data bus:**
 
-```aelm
+```
 connections {
     MCU.D[0:7] -> RAM.D[0:7]
 }
@@ -209,7 +209,7 @@ connections {
 
 **Address bus:**
 
-```aelm
+```
 connections {
     CPU.A[0:15] -> DECODER.A[0:15]
 }
@@ -217,7 +217,7 @@ connections {
 
 **Display interface:**
 
-```aelm
+```
 connections {
     DRIVER.RGB[0:23] -> LCD.DATA[0:23]
 }
@@ -227,7 +227,7 @@ connections {
 
 For parts with indexed pin arrays (connectors, IC packages), you can access individual pins by index:
 
-```aelm
+```
 connections {
     J1.pin[1] -> R1.p1
     J1.pin[2] -> R2.p1
@@ -237,7 +237,7 @@ connections {
 
 Array pin access is commonly used with connectors, headers, and DIP/QFP packages where pins are numbered rather than named:
 
-```aelm
+```
 connections {
     // Connector J1 wiring
     J1.pin[1] -> VCC1.pin           // Pin 1: power
@@ -251,7 +251,7 @@ connections {
 
 Via waypoints provide routing hints to the layout engine. They specify intermediate grid coordinates that a wire should pass through:
 
-```aelm
+```
 connections {
     Q1.c -> Q2.b via: (5, 4), (5, 10), (10, 10)
 }
@@ -269,7 +269,7 @@ The wire from `Q1.c` to `Q2.b` will be routed through the grid points (5,4), (5,
 
 Waypoints use the same grid coordinate system as `place:` directives. Each point is an `(x, y)` pair on the schematic grid:
 
-```aelm
+```
 connections {
     // Route around a component cluster
     U1.out -> U2.inp via: (20, 5), (20, 15), (30, 15)
@@ -295,7 +295,7 @@ The Design Rule Check (DRC) engine validates connections against electrical rule
 
 If a pin is intentionally unconnected, use the `no_connect` directive to suppress DRC-E001:
 
-```aelm
+```
 connections {
     R1.p1 -> Q1.b
     Q1.c -> R2.p1
@@ -307,7 +307,7 @@ connections {
 
 **DRC-E004 -- Output conflict:**
 
-```aelm
+```
 // WRONG: Two outputs driving the same net
 connections {
     U1.out -> net_a
@@ -324,7 +324,7 @@ connections {
 
 **DRC-E005 -- Undriven input:**
 
-```aelm
+```
 // WRONG: Input with no driver
 connections {
     U1.inp -> R1.p1                 // R1.p1 is passive, not an output
@@ -342,7 +342,7 @@ connections {
 
 A basic circuit using only chain connections:
 
-```aelm
+```
 use std::passive::Resistor
 use std::semiconductor::LED
 use std::power::{VCC, GND}
@@ -365,7 +365,7 @@ module SimpleLED {
 
 Using bulk connections to distribute power across multiple ICs:
 
-```aelm
+```
 use std::power::{VCC, GND}
 use std::passive::Capacitor
 use std::digital::Buffer
@@ -402,7 +402,7 @@ module PowerDistribution {
 
 Using bus connections for a parallel data interface:
 
-```aelm
+```
 use std::digital::{MCU, SRAM}
 use std::power::{VCC, GND}
 
@@ -436,7 +436,7 @@ module DataBus {
 
 A circuit combining chain connections, port references, net references, bulk connections, bus connections, array pin access, and via waypoints:
 
-```aelm
+```
 use std::passive::{Resistor, Capacitor}
 use std::semiconductor::{NPN, LED}
 use std::digital::MCU

@@ -12,7 +12,7 @@ Aelm は **markdown-it プラグイン**を提供し、VSCode の組み込み Ma
 `aelm` 言語識別子を指定したフェンスドコードブロックを使用します。
 
 ````markdown
-```aelm
+```
 module Example {
     instances {
         R1: Resistor(value: 10k)
@@ -63,7 +63,7 @@ Markdown プレビューを開くと（`Ctrl+Shift+V` またはプレビュー�
 
 以下の回路は電圧レギュレータの構成を示しています。
 
-```aelm
+```
 module PowerSupply {
     instances {
         U1: LM7805()

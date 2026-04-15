@@ -41,7 +41,7 @@ An `.aelm` file consists of three sections, all optional:
 
 Here is a complete example:
 
-```aelm
+```
 // Import from standard library
 use std::passive::Resistor
 use std::power::{VCC, GND}
@@ -81,7 +81,7 @@ The `use` statement imports part definitions from libraries.
 
 ### Single Import
 
-```aelm
+```
 use std::passive::Resistor
 ```
 
@@ -89,7 +89,7 @@ use std::passive::Resistor
 
 Import multiple parts from the same category using braces:
 
-```aelm
+```
 use std::passive::{Resistor, Capacitor, Inductor}
 ```
 
@@ -113,7 +113,7 @@ The standard library uses the `std::` prefix. Custom libraries use their own nam
 
 Use `//` for single-line comments:
 
-```aelm
+```
 // This is a line comment
 R1: Resistor(value: 10k)  // Inline comment
 ```
@@ -122,7 +122,7 @@ R1: Resistor(value: 10k)  // Inline comment
 
 Use `///` for documentation comments. These are displayed in LSP hover tooltips:
 
-```aelm
+```
 /// Pull-up resistor for I2C SDA line
 R1: Resistor(value: 4.7k)
 ```
@@ -142,7 +142,7 @@ R1: Resistor(value: 4.7k)
 - Run `aelm fmt` to auto-format your `.aelm` and `.alib` files
 - `rot:` and `place:` are instance-level properties, not placed inside `()`
 
-```aelm
+```
 module Example {
     instances {
         R1: Resistor(value: 10k)

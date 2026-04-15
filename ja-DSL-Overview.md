@@ -41,7 +41,7 @@ Aelm プロジェクトは4種類のファイルで構成されます：
 
 完全な例を以下に示します：
 
-```aelm
+```
 // Import from standard library
 use std::passive::Resistor
 use std::power::{VCC, GND}
@@ -81,7 +81,7 @@ module SensorBoard {
 
 ### 単一インポート
 
-```aelm
+```
 use std::passive::Resistor
 ```
 
@@ -89,7 +89,7 @@ use std::passive::Resistor
 
 波括弧を使って、同じカテゴリから複数の部品をインポートできます：
 
-```aelm
+```
 use std::passive::{Resistor, Capacitor, Inductor}
 ```
 
@@ -113,7 +113,7 @@ library_name::category::PartName
 
 `//` で単一行コメントを記述します：
 
-```aelm
+```
 // This is a line comment
 R1: Resistor(value: 10k)  // Inline comment
 ```
@@ -122,7 +122,7 @@ R1: Resistor(value: 10k)  // Inline comment
 
 `///` でドキュメントコメントを記述します。LSP のホバーツールチップに表示されます：
 
-```aelm
+```
 /// Pull-up resistor for I2C SDA line
 R1: Resistor(value: 4.7k)
 ```
@@ -142,7 +142,7 @@ R1: Resistor(value: 4.7k)
 - `aelm fmt` コマンドで `.aelm` と `.alib` ファイルを自動フォーマット
 - `rot:` と `place:` はインスタンスレベルのプロパティであり、`()` 内には記述しない
 
-```aelm
+```
 module Example {
     instances {
         R1: Resistor(value: 10k)

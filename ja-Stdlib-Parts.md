@@ -8,7 +8,7 @@ Aelm 標準ライブラリ (`stdlib/`) は、5つのカテゴリファイルに�
 
 `use` 文に `std::` プレフィックスを付けてインポートします:
 
-```aelm
+```
 use std::category::PartName
 ```
 
@@ -16,19 +16,19 @@ use std::category::PartName
 
 単一パーツのインポート:
 
-```aelm
+```
 use std::passive::Resistor
 ```
 
 同一カテゴリから複数パーツをインポート:
 
-```aelm
+```
 use std::passive::{Resistor, Capacitor, Inductor}
 ```
 
 複数カテゴリからのインポート:
 
-```aelm
+```
 use std::passive::{Resistor, Capacitor}
 use std::semiconductor::{LED, NPN}
 use std::power::{VCC, GND}
@@ -40,7 +40,7 @@ use std::power::{VCC, GND}
 
 ### Resistor (抵抗)
 
-```aelm
+```
 part Resistor {
     params {
         value: Ohm = 10k
@@ -76,7 +76,7 @@ part Resistor {
 
 **使用例**
 
-```aelm
+```
 use std::passive::Resistor
 use std::power::{VCC, GND}
 
@@ -99,7 +99,7 @@ module voltage_divider {
 
 ### Capacitor (コンデンサ)
 
-```aelm
+```
 part Capacitor {
     params {
         value: Farad = 100n
@@ -134,7 +134,7 @@ part Capacitor {
 
 **使用例**
 
-```aelm
+```
 use std::passive::Capacitor
 use std::power::{VCC, GND}
 
@@ -155,7 +155,7 @@ module bypass_cap {
 
 ### Inductor (インダクタ)
 
-```aelm
+```
 part Inductor {
     params {
         value: Henry = 10u
@@ -190,7 +190,7 @@ part Inductor {
 
 **使用例**
 
-```aelm
+```
 use std::passive::{Inductor, Capacitor}
 
 module lc_filter {
@@ -210,7 +210,7 @@ module lc_filter {
 
 ### Diode (ダイオード)
 
-```aelm
+```
 part Diode {
     pins {
         a: passive @1
@@ -242,7 +242,7 @@ part Diode {
 
 **使用例**
 
-```aelm
+```
 use std::semiconductor::Diode
 
 module rectifier {
@@ -260,7 +260,7 @@ module rectifier {
 
 ### LED (発光ダイオード)
 
-```aelm
+```
 part LED {
     pins {
         a: passive @1
@@ -283,7 +283,7 @@ part LED {
 
 **使用例**
 
-```aelm
+```
 use std::semiconductor::LED
 use std::passive::Resistor
 use std::power::{VCC, GND}
@@ -307,7 +307,7 @@ module led_circuit {
 
 ### Zener (ツェナーダイオード)
 
-```aelm
+```
 part Zener {
     params {
         voltage: Volt = 3.3
@@ -333,7 +333,7 @@ part Zener {
 
 **使用例**
 
-```aelm
+```
 use std::semiconductor::Zener
 use std::passive::Resistor
 use std::power::{VCC, GND}
@@ -357,7 +357,7 @@ module zener_regulator {
 
 ### NPN (NPNトランジスタ)
 
-```aelm
+```
 part NPN {
     pins {
         b: input @1
@@ -382,7 +382,7 @@ part NPN {
 
 **使用例**
 
-```aelm
+```
 use std::semiconductor::NPN
 use std::passive::Resistor
 use std::power::{VCC, GND}
@@ -408,7 +408,7 @@ module npn_switch {
 
 ### PNP (PNPトランジスタ)
 
-```aelm
+```
 part PNP {
     pins {
         b: input @1
@@ -433,7 +433,7 @@ part PNP {
 
 **使用例**
 
-```aelm
+```
 use std::semiconductor::PNP
 use std::passive::Resistor
 use std::power::{VCC, GND}
@@ -459,7 +459,7 @@ module pnp_switch {
 
 ### NMOS (NチャネルMOSFET)
 
-```aelm
+```
 part NMOS {
     pins {
         g: input @1
@@ -484,7 +484,7 @@ part NMOS {
 
 **使用例**
 
-```aelm
+```
 use std::semiconductor::NMOS
 use std::passive::Resistor
 use std::power::{VCC, GND}
@@ -508,7 +508,7 @@ module nmos_switch {
 
 ### PMOS (PチャネルMOSFET)
 
-```aelm
+```
 part PMOS {
     pins {
         g: input @1
@@ -533,7 +533,7 @@ part PMOS {
 
 **使用例**
 
-```aelm
+```
 use std::semiconductor::PMOS
 use std::passive::Resistor
 use std::power::{VCC, GND}
@@ -559,7 +559,7 @@ module pmos_switch {
 
 ### OpAmp (オペアンプ)
 
-```aelm
+```
 part OpAmp {
     pins {
         inp: input @1
@@ -596,7 +596,7 @@ part OpAmp {
 
 **使用例**
 
-```aelm
+```
 use std::ic::OpAmp
 use std::passive::{Resistor, Capacitor}
 use std::power::{VCC, GND}
@@ -626,7 +626,7 @@ module inverting_amp {
 
 ### Connector2 (2ピンコネクタ)
 
-```aelm
+```
 part Connector2 {
     pins {
         pin_1: passive @1
@@ -648,7 +648,7 @@ part Connector2 {
 
 **使用例**
 
-```aelm
+```
 use std::connector::Connector2
 use std::power::{VCC, GND}
 
@@ -669,7 +669,7 @@ module power_input {
 
 ### Connector4 (4ピンコネクタ)
 
-```aelm
+```
 part Connector4 {
     pins {
         pin_1: passive @1
@@ -695,7 +695,7 @@ part Connector4 {
 
 **使用例**
 
-```aelm
+```
 use std::connector::Connector4
 
 module sensor_header {
@@ -729,7 +729,7 @@ module sensor_header {
 
 **使用例**
 
-```aelm
+```
 use std::passive::Capacitor
 use std::power::{VCC, VDD, GND, CGND}
 

@@ -16,7 +16,7 @@ Aelm provides **35 built-in symbol templates** covering passive components, semi
 
 Reference a symbol template in your `part` definition with the `symbol:` property:
 
-```aelm
+```
 // Fixed template (no parameters)
 part Resistor {
     pins {
@@ -47,7 +47,7 @@ Two-terminal components have two pins (typically `p1` on the left and `p2` on th
 
 General-purpose resistor body with a zigzag pattern.
 
-```aelm
+```
 part Resistor {
     params { value: Ohm = 10k }
     pins {
@@ -67,7 +67,7 @@ part Resistor {
 
 Alias for `two_terminal`. Identical behavior.
 
-```aelm
+```
 part MyResistor {
     params { value: Ohm = 1k }
     pins {
@@ -82,7 +82,7 @@ part MyResistor {
 
 Rectangular (box) body, suitable for capacitor-style components.
 
-```aelm
+```
 part GenericTwoPin {
     pins {
         p1: passive @1
@@ -96,7 +96,7 @@ part GenericTwoPin {
 
 Parallel plates symbol representing a non-polarized capacitor.
 
-```aelm
+```
 part Capacitor {
     params { value: Farad = 100n }
     pins {
@@ -111,7 +111,7 @@ part Capacitor {
 
 Polarized capacitor with a curved plate on the negative side.
 
-```aelm
+```
 part ElectrolyticCap {
     params { value: Farad = 47u }
     pins {
@@ -131,7 +131,7 @@ part ElectrolyticCap {
 
 Coil (looped arcs) symbol.
 
-```aelm
+```
 part Inductor {
     params { value: Henry = 10u }
     pins {
@@ -146,7 +146,7 @@ part Inductor {
 
 Rectangular box symbol representing a fuse.
 
-```aelm
+```
 part Fuse {
     params { rating: Ampere = 1 }
     pins {
@@ -161,7 +161,7 @@ part Fuse {
 
 Filled rectangle symbol.
 
-```aelm
+```
 part FerriteBead {
     pins {
         p1: passive @1
@@ -175,7 +175,7 @@ part FerriteBead {
 
 Resistor body with an arrow (wiper) pointing from the bottom. Has 3 pins.
 
-```aelm
+```
 part Potentiometer {
     params { value: Ohm = 10k }
     pins {
@@ -197,7 +197,7 @@ part Potentiometer {
 
 Two coupled coils symbol with 4 pins.
 
-```aelm
+```
 part Transformer {
     params { ratio: Number = 1 }
     pins {
@@ -221,7 +221,7 @@ part Transformer {
 
 Battery symbol with long and short plates.
 
-```aelm
+```
 part Battery {
     params { voltage: Volt = 3.3 }
     pins {
@@ -245,7 +245,7 @@ Diode symbols share a triangle-and-bar shape with variations for different diode
 
 Standard diode -- triangle pointing right with a vertical bar at the cathode.
 
-```aelm
+```
 part Diode {
     pins {
         a: passive @1    // Anode
@@ -259,7 +259,7 @@ part Diode {
 
 Light-emitting diode -- standard diode shape with two small arrows (light rays) emanating from the junction.
 
-```aelm
+```
 part LED {
     params { color: String = "red" }
     pins {
@@ -274,7 +274,7 @@ part LED {
 
 Zener diode -- diode with a bent bar at the cathode (Z-shape ends).
 
-```aelm
+```
 part ZenerDiode {
     params { voltage: Volt = 3.3 }
     pins {
@@ -289,7 +289,7 @@ part ZenerDiode {
 
 Schottky diode -- diode with a notched bar at the cathode (S-shaped ends).
 
-```aelm
+```
 part SchottkyDiode {
     pins {
         a: passive @1
@@ -303,7 +303,7 @@ part SchottkyDiode {
 
 Transient voltage suppressor -- bidirectional diode symbol.
 
-```aelm
+```
 part TVS {
     params { voltage: Volt = 5 }
     pins {
@@ -324,7 +324,7 @@ Transistor symbols come in BJT and MOSFET variants. BJTs have `b` (base), `c` (c
 
 NPN BJT with a circle body. Arrow on the emitter points **outward** (away from the base).
 
-```aelm
+```
 part NPN {
     pins {
         b: input @1       // Base
@@ -345,7 +345,7 @@ part NPN {
 
 PNP BJT. Arrow on the emitter points **inward** (toward the base).
 
-```aelm
+```
 part PNP {
     pins {
         b: input @1
@@ -364,7 +364,7 @@ MOSFETs are available in 4 variants combining channel type (N/P) and mode (enhan
 
 Generic N-channel MOSFET.
 
-```aelm
+```
 part NMOS {
     pins {
         g: input @1       // Gate
@@ -385,7 +385,7 @@ part NMOS {
 
 P-channel MOSFET (inverted arrow direction).
 
-```aelm
+```
 part PMOS {
     pins {
         g: input @1
@@ -403,7 +403,7 @@ N-channel MOSFET with explicit mode:
 - **Enhancement mode** (`_enh`): broken channel line (normally off)
 - **Depletion mode** (`_dep`): solid channel line (normally on)
 
-```aelm
+```
 part NMOS_Enhancement {
     pins { g: input @1; d: output @2; s: output @3 }
     symbol: transistor_nmos_enh
@@ -419,7 +419,7 @@ part NMOS_Depletion {
 
 P-channel MOSFET with explicit mode:
 
-```aelm
+```
 part PMOS_Enhancement {
     pins { g: input @1; d: output @2; s: output @3 }
     symbol: transistor_pmos_enh
@@ -437,7 +437,7 @@ part PMOS_Depletion {
 
 Operational amplifier -- triangular body with 5 pins.
 
-```aelm
+```
 part OpAmp {
     pins {
         inp: input @1      // Non-inverting input (+)
@@ -462,7 +462,7 @@ part OpAmp {
 
 Crystal oscillator -- rectangular body with flanking plates.
 
-```aelm
+```
 part Crystal {
     params { frequency: Hertz = 16M }
     pins {
@@ -477,7 +477,7 @@ part Crystal {
 
 Three-pin linear voltage regulator (e.g., LM7805).
 
-```aelm
+```
 part VoltageRegulator {
     params { voltage: Volt = 3.3 }
     pins {
@@ -501,7 +501,7 @@ The `ic()` template generates a rectangular IC body with pins distributed across
 
 ### Syntax Variants
 
-```aelm
+```
 // Two-side: explicit left/right counts
 symbol: ic(left: 8, right: 8)
 
@@ -532,7 +532,7 @@ IC pins follow **counter-clockwise DIP convention**:
 
 ### Example: 8-Pin Microcontroller
 
-```aelm
+```
 part ATtiny85 {
     pins {
         PB5: bidirectional @1
@@ -550,7 +550,7 @@ part ATtiny85 {
 
 ### Example: 4-Side IC
 
-```aelm
+```
 part STM32F103 {
     pins {
         PA0: bidirectional @1
@@ -567,7 +567,7 @@ The `connector()` template generates a rectangular body with hollow circles at e
 
 ### Syntax Variants
 
-```aelm
+```
 // Single-side: N pins on the left
 symbol: connector(count: 6)
 
@@ -585,7 +585,7 @@ symbol: connector(left: 4, right: 4)
 | `dip` | DIP pattern (default)                    | 1..N/2 left, rest right    |
 | `alt` | Alternating: odds left, evens right      | 1,3,5 left; 2,4,6 right   |
 
-```aelm
+```
 // DIP numbering (default)
 part USBConnector {
     pins {
@@ -613,7 +613,7 @@ part PinHeader {
 
 ### Example: 2x10 Pin Header
 
-```aelm
+```
 part PinHeader2x10 {
     pins {
         p1: passive @1
@@ -635,7 +635,7 @@ Power and ground flags are special single-pin symbols used to label power nets. 
 
 T-bar power symbol with pin at the bottom.
 
-```aelm
+```
 part VCC {
     pins { pin: power @1 }
     symbol: power_flag
@@ -646,7 +646,7 @@ part VCC {
 
 Downward arrow power symbol with pin at the bottom.
 
-```aelm
+```
 part VDD {
     pins { pin: power @1 }
     symbol: power_arrow
@@ -661,7 +661,7 @@ All ground symbols have a single pin at the top.
 
 Signal ground -- three horizontal lines of decreasing width.
 
-```aelm
+```
 part GND {
     pins { pin: power @1 }
     symbol: gnd_flag
@@ -672,7 +672,7 @@ part GND {
 
 Chassis ground -- filled triangle pointing down.
 
-```aelm
+```
 part CHASSIS_GND {
     pins { pin: power @1 }
     symbol: gnd_triangle
@@ -683,7 +683,7 @@ part CHASSIS_GND {
 
 Earth ground -- horizontal lines with diagonal hatch marks.
 
-```aelm
+```
 part EARTH {
     pins { pin: power @1 }
     symbol: gnd_earth
@@ -694,7 +694,7 @@ part EARTH {
 
 Protective earth -- earth ground enclosed in a circle.
 
-```aelm
+```
 part PE {
     pins { pin: power @1 }
     symbol: gnd_protective

@@ -6,7 +6,7 @@
 
 A **part** defines a reusable component template -- the blueprint for electronic components such as resistors, transistors, and integrated circuits. Parts are analogous to classes in object-oriented programming: you define a part once and then create **instances** of it inside a `module` block.
 
-```aelm
+```
 // Template definition
 part Resistor { ... }
 
@@ -25,7 +25,7 @@ Each instance gets a unique reference designator (R1, R2, ...) while sharing the
 
 The minimal valid part requires at least one pin and a symbol reference:
 
-```aelm
+```
 part Resistor {
     params {
         value: Ohm = 10k
@@ -87,7 +87,7 @@ SI prefix notation is supported: `p` (pico), `n` (nano), `u` (micro), `m` (milli
 
 ### Example
 
-```aelm
+```
 part Resistor {
     params {
         value: Ohm = 10k
@@ -104,7 +104,7 @@ part Resistor {
 
 When instantiated, parameters without defaults must be specified. Parameters with defaults can be overridden:
 
-```aelm
+```
 R1: Resistor(value: 4.7k, tolerance: 5)
 ```
 
@@ -131,7 +131,7 @@ Aelm defines eight electrical types. Each type carries semantic meaning used by 
 
 An input pin must be driven by exactly one output or bidirectional source. DRC flags unconnected inputs as errors, since a floating input is almost always a design mistake.
 
-```aelm
+```
 non_inv: input @3 [side: left]
 ```
 
@@ -139,7 +139,7 @@ non_inv: input @3 [side: left]
 
 An output pin drives a signal onto a net. DRC prevents multiple outputs from connecting to the same net (bus contention). One output can drive multiple inputs.
 
-```aelm
+```
 out: output @1 [side: right]
 ```
 
@@ -147,7 +147,7 @@ out: output @1 [side: right]
 
 Passive pins have no inherent direction. They are used for resistor leads, capacitor plates, inductor terminals, and similar two-terminal devices. DRC allows any number of passive pins on a net.
 
-```aelm
+```
 p1: passive @1
 p2: passive @2
 ```
@@ -156,7 +156,7 @@ p2: passive @2
 
 Power pins connect to supply rails (VCC, 3V3, 5V, etc.). DRC ensures power pins are connected to appropriate power nets and flags direct connections between different power domains.
 
-```aelm
+```
 vcc: power @8 [side: top]
 ```
 
@@ -164,7 +164,7 @@ vcc: power @8 [side: top]
 
 Ground pins connect to ground planes (GND, AGND, DGND). DRC treats ground pins similarly to power pins but recognizes them as the reference potential.
 
-```aelm
+```
 gnd: ground @4 [side: bottom]
 ```
 
@@ -172,7 +172,7 @@ gnd: ground @4 [side: bottom]
 
 Bidirectional pins can both drive and receive signals. Common on I2C data lines (SDA), data buses, and GPIO pins. DRC allows multiple bidirectional pins on the same net.
 
-```aelm
+```
 sda: bidirectional @5 [side: left]
 ```
 
@@ -180,7 +180,7 @@ sda: bidirectional @5 [side: left]
 
 Open collector (or open drain) outputs require an external pull-up resistor to function. DRC warns if an open collector pin is not connected to a net that also has a pull-up path to a power rail.
 
-```aelm
+```
 int_n: open_collector @3 [side: right]
 ```
 
@@ -188,7 +188,7 @@ int_n: open_collector @3 [side: right]
 
 Marks a pin as intentionally unused. DRC skips connectivity checks for this pin, preventing false "unconnected pin" warnings.
 
-```aelm
+```
 nc: no_connect @6
 ```
 
@@ -211,13 +211,13 @@ The `symbol` field selects the graphical template used to render the part on the
 
 ### Syntax
 
-```aelm
+```
 symbol: template_name
 ```
 
 For parametric templates, pass arguments:
 
-```aelm
+```
 symbol: ic(left: 4, right: 4)
 ```
 
@@ -250,7 +250,7 @@ The `footprints` block specifies which physical PCB packages are compatible with
 
 ### Syntax
 
-```aelm
+```
 footprints {
     default: "0603"
     alternatives: ["0402", "0805", "1206"]
@@ -275,7 +275,7 @@ The `metadata` block attaches descriptive key-value pairs to a part. This inform
 
 ### Syntax
 
-```aelm
+```
 metadata {
     description: "Chip resistor, thick film"
     categories: ["passive", "resistor"]
@@ -309,7 +309,7 @@ When instantiated, each unit appears with a suffix: `U1A`, `U1B`, etc.
 
 ### Syntax
 
-```aelm
+```
 part DualOpAmp {
     params {
         gain_bandwidth: Hertz = 1M
@@ -358,7 +358,7 @@ part DualOpAmp {
 
 ### Simple Passive -- Resistor
 
-```aelm
+```
 part Resistor {
     params {
         value: Ohm = 10k
@@ -385,7 +385,7 @@ part Resistor {
 
 ### Semiconductor -- NPN Transistor
 
-```aelm
+```
 part NPN_2N2222 {
     params {
         hfe_min: Float = 100
@@ -413,7 +413,7 @@ part NPN_2N2222 {
 
 ### IC with Parametric Symbol -- SPI Flash
 
-```aelm
+```
 part SPIFlash {
     params {
         capacity: Integer = 8
@@ -444,7 +444,7 @@ part SPIFlash {
 
 ### Multi-Unit Part -- Dual Op-Amp
 
-```aelm
+```
 part LM358 {
     params {
         gain_bandwidth: Hertz = 1M

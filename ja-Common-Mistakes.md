@@ -8,7 +8,7 @@ Aelm 回路を記述する際に頻出するミスとその修正方法をまと
 
 **問題**: DRC-E002 / DRC-E003 -- 電源ピンやグランドピンが電源/グランドネットに接続されていません。初心者に最も多いミスで、アクティブ部品を配置しても電源ピンの配線を忘れてしまうケースです。
 
-```aelm
+```
 // BAD: Missing power connections
 module Bad {
     instances {
@@ -39,7 +39,7 @@ module Good {
 
 **問題**: 間違ったピン名を使用すると、パースエラーや未接続ピンの DRC 違反が発生します。stdlib の `Resistor` は `p1` / `p2` を使用しますが、カスタム部品定義では `a` / `b` を使用している場合があります。
 
-```aelm
+```
 // BAD: Wrong pin name for stdlib Resistor
 connections {
     U1.out -> R1.a       // Resistor has no pin named 'a'
@@ -57,7 +57,7 @@ connections {
 
 **問題**: `rot:` と `place:` はインスタンスレベルのヒントであり、`()` 内のパラメータではありません。括弧内に記述するとパースエラーになります。
 
-```aelm
+```
 // BAD: rot inside params
 R1: Resistor(value: 10k, rot: 90)
 
@@ -71,7 +71,7 @@ R1: Resistor(value: 10k) rot: 90
 
 **問題**: ピンの電気タイプを間違えて宣言すると、DRC の誤検知や違反の見逃しが発生します。例えば、電源ピンに `passive` を使用すると、DRC は電源接続をチェックしません。
 
-```aelm
+```
 // BAD: Power pin declared as passive
 part BadPower {
     pins {
@@ -96,7 +96,7 @@ part GoodPower {
 
 **問題**: DRC-E001 -- 接続されておらず、`no_connect` にもマークされていないピンがあります。多ピン IC で設計上すべてのピンを使用しない場合に特に多発します。
 
-```aelm
+```
 // BAD: Unused pins left floating
 module Bad {
     instances {
@@ -126,7 +126,7 @@ module Good {
 
 **問題**: DRC-E004 -- 2つの出力ピンが同じネットに接続されています。実際のハードウェアでは故障の原因となる電気的競合です。
 
-```aelm
+```
 // BAD: Two outputs shorted
 module Bad {
     instances {
@@ -158,7 +158,7 @@ module Good {
 
 **問題**: 回転方向の理解不足により、コンポーネントが意図と逆方向に回転してしまいます。
 
-```aelm
+```
 // Rotation is counter-clockwise (CCW) from default orientation
 R1: Resistor(value: 10k) rot: 90    // 90 degrees CCW
 R2: Resistor(value: 10k) rot: 270   // 270 degrees CCW (= 90 CW)
@@ -170,7 +170,7 @@ R2: Resistor(value: 10k) rot: 270   // 270 degrees CCW (= 90 CW)
 
 **問題**: モジュールポートに `side.slot` の配置情報がないと、そのモジュールを別のモジュール内でインスタンスとして使用した際にピン位置が予測不能になります。
 
-```aelm
+```
 // BAD: No placement info
 ports {
     inp: passive in
@@ -190,7 +190,7 @@ ports {
 
 **問題**: DRC-W005 -- 大文字小文字のみが異なるラベルがあります。Aelm は大文字小文字を区別するため、`vcc` と `VCC` は別の識別子です。微妙な接続バグの原因となります。
 
-```aelm
+```
 // BAD: Inconsistent casing
 module Bad {
     instances {

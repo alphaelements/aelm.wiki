@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="5.16 -5 15.08 40.48" width="15.08mm" height="40.48mm">
+<rect x="5.16" y="-5" width="15.08" height="40.48" fill="rgb(255,255,255)" />
+<rect x="0.16" y="-10" width="25.08" height="50.48" fill="rgb(255,255,255)" />
+<line x1="12.7" y1="20.32" x2="12.7" y2="25.4" stroke="rgb(0,100,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="12.7" y1="10.16" x2="12.7" y2="15.24" stroke="rgb(0,100,0)" stroke-width="0.25" stroke-linecap="round" />
+<polyline points="12.7,6.35 12.065,6.5608 13.335,6.985 12.065,7.4092 13.335,7.8308 12.065,8.255 13.335,8.6792 12.7,8.89" fill="rgb(0,0,0)" fill-opacity="0.0000" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round" />
+<line x1="12.7" y1="6.35" x2="12.7" y2="5.08" stroke="rgb(0,0,0)" stroke-width="0.2" />
+<line x1="12.7" y1="8.89" x2="12.7" y2="10.16" stroke="rgb(0,0,0)" stroke-width="0.2" />
+<text x="14.224" y="7.62" font-size="1.27" fill="rgb(0,0,0)" text-anchor="middle" font-family="sans-serif">R1</text>
+<polyline points="12.7,17.018 13.589,17.018 12.7,18.542 11.811,17.018 12.7,17.018" fill="rgb(0,0,0)" fill-opacity="0.0000" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round" />
+<line x1="13.589" y1="18.542" x2="11.811" y2="18.542" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="13.843" y1="17.272" x2="14.732" y2="18.161" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" />
+<polyline points="14.5745,17.7317 14.732,18.161 14.3027,18.0035" fill="rgb(0,0,0)" fill-opacity="0.0000" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round" />
+<line x1="13.462" y1="17.78" x2="14.351" y2="18.669" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" />
+<polyline points="14.1935,18.2397 14.351,18.669 13.9217,18.5115" fill="rgb(0,0,0)" fill-opacity="0.0000" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round" />
+<line x1="12.7" y1="17.018" x2="12.7" y2="15.24" stroke="rgb(0,0,0)" stroke-width="0.2" />
+<line x1="12.7" y1="18.542" x2="12.7" y2="20.32" stroke="rgb(0,0,0)" stroke-width="0.2" />
+<text x="15.621" y="17.78" font-size="1.27" fill="rgb(0,0,0)" text-anchor="middle" font-family="sans-serif">D1</text>
+<line x1="12.7" y1="2.54" x2="12.7" y2="5.08" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="11.938" y1="2.54" x2="13.462" y2="2.54" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" />
+<text x="12.7" y="1.651" font-size="1.27" fill="rgb(0,0,0)" text-anchor="middle" font-family="sans-serif">PWR</text>
+<line x1="12.7" y1="25.4" x2="12.7" y2="27.94" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="11.938" y1="27.94" x2="13.462" y2="27.94" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="12.192" y1="28.321" x2="13.208" y2="28.321" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="12.446" y1="28.702" x2="12.954" y2="28.702" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" />
+<text x="12.7" y="30.099" font-size="1.27" fill="rgb(0,0,0)" text-anchor="middle" font-family="sans-serif">GND1</text>
+</svg>

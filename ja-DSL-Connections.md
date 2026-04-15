@@ -8,7 +8,7 @@
 
 接続は、コンポーネントインスタンス、モジュールポート、名前付きネット間の電気的な配線を記述します。モジュール定義の `connections { }` ブロック内に記述します：
 
-```aelm
+```
 module Example {
     instances {
         R1: Resistor(value: 10k)
@@ -28,7 +28,7 @@ module Example {
 
 ### 基本的なポイントツーポイント接続
 
-```aelm
+```
 connections {
     R1.p1 -> Q1.b
     Q1.c -> R2.p1
@@ -42,7 +42,7 @@ connections {
 
 1つの文で複数のピンをチェーンできます。`->` 演算子は隣接する各ペアを接続します：
 
-```aelm
+```
 connections {
     PWR.pin -> R1.p1 -> Q1.c
 }
@@ -50,7 +50,7 @@ connections {
 
 これは、2つの別々の文を書くのと同等です：
 
-```aelm
+```
 connections {
     PWR.pin -> R1.p1
     R1.p1 -> Q1.c
@@ -59,7 +59,7 @@ connections {
 
 マルチホップチェーンは、コンポーネントが直列に接続される線形的な信号パスに便利です：
 
-```aelm
+```
 connections {
     // Signal chain: input through filter stages
     INPUT.pin -> C1.p1 -> R1.p1 -> C2.p1 -> R2.p1 -> OUTPUT.pin
@@ -70,7 +70,7 @@ connections {
 
 モジュールポート（`ports` ブロックで宣言）は、インスタンスプレフィックスなしのベアネームで参照します。ポートはモジュールの外部インターフェースとして機能します。
 
-```aelm
+```
 module Amplifier {
     ports {
         inp: input
@@ -98,7 +98,7 @@ module Amplifier {
 
 名前付きネットは、共有の接続ポイントとして機能します。ネットに接続されたすべてのピンは、そのネット上の他のすべてのピンと電気的に結合されます。ネットは `nets` ブロックで宣言し、接続文ではベアネームで参照します：
 
-```aelm
+```
 module PowerDistribution {
     nets {
         vbus: power
@@ -128,7 +128,7 @@ module PowerDistribution {
 
 ### 構文
 
-```aelm
+```
 connections {
     [U1, U2, U3].vcc -> VCC1.pin
 }
@@ -136,7 +136,7 @@ connections {
 
 この1つの文で、`U1.vcc`、`U2.vcc`、`U3.vcc` のすべてを `VCC1.pin` に接続します。これは以下と同等です：
 
-```aelm
+```
 connections {
     U1.vcc -> VCC1.pin
     U2.vcc -> VCC1.pin
@@ -148,7 +148,7 @@ connections {
 
 **電源分配：**
 
-```aelm
+```
 connections {
     [U1, U2, U3, U4].vcc -> VCC1.pin
     [U1, U2, U3, U4].gnd -> GND1.pin
@@ -157,7 +157,7 @@ connections {
 
 **共有イネーブルライン：**
 
-```aelm
+```
 connections {
     [MEM1, MEM2, MEM3].cs -> MCU.chip_select
 }
@@ -165,7 +165,7 @@ connections {
 
 **共有リセット：**
 
-```aelm
+```
 connections {
     [U1, U2, U3].reset -> RESET_CTRL.out
 }
@@ -177,7 +177,7 @@ connections {
 
 ### 構文
 
-```aelm
+```
 connections {
     MCU.D[0:7] -> Connector.pins[0:7]
 }
@@ -201,7 +201,7 @@ connections {
 
 **8ビットデータバス：**
 
-```aelm
+```
 connections {
     MCU.D[0:7] -> RAM.D[0:7]
 }
@@ -209,7 +209,7 @@ connections {
 
 **アドレスバス：**
 
-```aelm
+```
 connections {
     CPU.A[0:15] -> DECODER.A[0:15]
 }
@@ -217,7 +217,7 @@ connections {
 
 **ディスプレイインターフェース：**
 
-```aelm
+```
 connections {
     DRIVER.RGB[0:23] -> LCD.DATA[0:23]
 }
@@ -227,7 +227,7 @@ connections {
 
 インデックス付きピン配列を持つ部品（コネクタ、IC パッケージ）では、インデックスで個別のピンにアクセスできます：
 
-```aelm
+```
 connections {
     J1.pin[1] -> R1.p1
     J1.pin[2] -> R2.p1
@@ -237,7 +237,7 @@ connections {
 
 配列ピンアクセスは、ピンが名前ではなく番号で識別されるコネクタ、ヘッダー、DIP/QFP パッケージでよく使われます：
 
-```aelm
+```
 connections {
     // コネクタ J1 の配線
     J1.pin[1] -> VCC1.pin           // Pin 1: 電源
@@ -251,7 +251,7 @@ connections {
 
 Via ウェイポイントは、レイアウトエンジンへのルーティングヒントを提供します。配線が通過すべき中間のグリッド座標を指定します：
 
-```aelm
+```
 connections {
     Q1.c -> Q2.b via: (5, 4), (5, 10), (10, 10)
 }
@@ -269,7 +269,7 @@ connections {
 
 ウェイポイントは `place:` ディレクティブと同じグリッド座標系を使用します。各ポイントは回路図グリッド上の `(x, y)` ペアです：
 
-```aelm
+```
 connections {
     // コンポーネントクラスタを迂回するルート
     U1.out -> U2.inp via: (20, 5), (20, 15), (30, 15)
@@ -295,7 +295,7 @@ connections {
 
 ピンを意図的に未接続にする場合は、`no_connect` ディレクティブを使って DRC-E001 を抑制します：
 
-```aelm
+```
 connections {
     R1.p1 -> Q1.b
     Q1.c -> R2.p1
@@ -307,7 +307,7 @@ connections {
 
 **DRC-E004 -- 出力の競合：**
 
-```aelm
+```
 // 間違い: 2つの出力が同じネットを駆動
 connections {
     U1.out -> net_a
@@ -324,7 +324,7 @@ connections {
 
 **DRC-E005 -- ドライバーのない入力：**
 
-```aelm
+```
 // 間違い: ドライバーのない入力
 connections {
     U1.inp -> R1.p1                 // R1.p1 はパッシブで、出力ではない
@@ -342,7 +342,7 @@ connections {
 
 チェーン接続のみを使った基本的な回路：
 
-```aelm
+```
 use std::passive::Resistor
 use std::semiconductor::LED
 use std::power::{VCC, GND}
@@ -365,7 +365,7 @@ module SimpleLED {
 
 バルク接続を使って複数の IC に電源を分配する例：
 
-```aelm
+```
 use std::power::{VCC, GND}
 use std::passive::Capacitor
 use std::digital::Buffer
@@ -402,7 +402,7 @@ module PowerDistribution {
 
 パラレルデータインターフェースにバス接続を使った例：
 
-```aelm
+```
 use std::digital::{MCU, SRAM}
 use std::power::{VCC, GND}
 
@@ -436,7 +436,7 @@ module DataBus {
 
 チェーン接続、ポートリファレンス、ネットリファレンス、バルク接続、バス接続、配列ピンアクセス、Via ウェイポイントをすべて組み合わせた回路：
 
-```aelm
+```
 use std::passive::{Resistor, Capacitor}
 use std::semiconductor::{NPN, LED}
 use std::digital::MCU

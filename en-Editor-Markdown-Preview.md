@@ -12,7 +12,7 @@ Aelm provides a **markdown-it plugin** that renders circuit diagrams directly in
 Use fenced code blocks with the `aelm` language identifier:
 
 ````markdown
-```aelm
+```
 module Example {
     instances {
         R1: Resistor(value: 10k)
@@ -63,7 +63,7 @@ Embed schematics directly in your project's README.md so that circuit designs ar
 
 The following circuit shows the voltage regulator configuration:
 
-```aelm
+```
 module PowerSupply {
     instances {
         U1: LM7805()

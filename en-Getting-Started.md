@@ -84,13 +84,15 @@ module LedDriver {
 }
 ```
 
+![en-Getting-Started example 0](images/en-Getting-Started_0.svg)
+
 ### Understanding the Code
 
 #### `part` blocks -- Defining Components
 
 Each `part` block defines an electronic component type:
 
-```aelm
+```
 part Resistor {
     params {
         value: Ohm = 10k       // Parameter with unit and default value
@@ -123,7 +125,7 @@ Pin electrical types enable Design Rule Checks:
 
 A `module` brings components together into a circuit:
 
-```aelm
+```
 module LedDriver {
     instances {
         R1: Resistor(value: 330)    // Instance name: PartType(parameters)
@@ -148,7 +150,7 @@ The `->` operator chains connections left to right, forming a readable signal fl
 
 Defining every part from scratch would be tedious. Aelm ships with a standard library of common components. Use `use` statements to import them:
 
-```aelm
+```
 use std::passive::{Resistor, Capacitor}
 use std::semiconductor::LED
 use std::power::{VCC, GND}

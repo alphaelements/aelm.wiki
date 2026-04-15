@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2.46 -2.46 37.94 45.56" width="37.94mm" height="45.56mm">
+<rect x="-2.46" y="-2.46" width="37.94" height="45.56" fill="rgb(255,255,255)" />
+<rect x="-7.46" y="-7.46" width="47.94" height="55.56" fill="rgb(255,255,255)" />
+<line x1="22.86" y1="12.7" x2="27.94" y2="12.7" stroke="rgb(0,100,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="27.94" y1="12.7" x2="27.94" y2="20.32" stroke="rgb(0,100,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="20.32" y1="7.62" x2="20.32" y2="15.24" stroke="rgb(0,100,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="15.24" y1="27.94" x2="20.32" y2="27.94" stroke="rgb(0,100,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="15.24" y1="22.86" x2="15.24" y2="27.94" stroke="rgb(0,100,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="20.32" y1="25.4" x2="20.32" y2="33.02" stroke="rgb(0,100,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="15.24" y1="12.7" x2="17.78" y2="12.7" stroke="rgb(0,100,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="10.16" y1="20.32" x2="15.24" y2="20.32" stroke="rgb(0,100,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="15.24" y1="12.7" x2="15.24" y2="20.32" stroke="rgb(0,100,0)" stroke-width="0.25" stroke-linecap="round" />
+<circle cx="20.32" cy="27.94" r="0.4" fill="rgb(0,0,0)" />
+<polyline points="6.35,20.32 6.5608,20.955 6.985,19.685 7.4092,20.955 7.8308,19.685 8.255,20.955 8.6792,19.685 8.89,20.32" fill="rgb(0,0,0)" fill-opacity="0.0000" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round" />
+<line x1="6.35" y1="20.32" x2="5.08" y2="20.32" stroke="rgb(0,0,0)" stroke-width="0.2" />
+<line x1="8.89" y1="20.32" x2="10.16" y2="20.32" stroke="rgb(0,0,0)" stroke-width="0.2" />
+<text x="7.62" y="18.796" font-size="1.27" fill="rgb(0,0,0)" text-anchor="middle" font-family="sans-serif">Rin</text>
+<polyline points="19.05,12.7 19.2608,13.335 19.685,12.065 20.1092,13.335 20.5308,12.065 20.955,13.335 21.3792,12.065 21.59,12.7" fill="rgb(0,0,0)" fill-opacity="0.0000" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round" />
+<line x1="19.05" y1="12.7" x2="17.78" y2="12.7" stroke="rgb(0,0,0)" stroke-width="0.2" />
+<line x1="21.59" y1="12.7" x2="22.86" y2="12.7" stroke="rgb(0,0,0)" stroke-width="0.2" />
+<text x="20.32" y="11.176" font-size="1.27" fill="rgb(0,0,0)" text-anchor="middle" font-family="sans-serif">Rf</text>
+<polyline points="16.51,15.24 25.4,20.32 16.51,25.4 16.51,15.24" fill="rgb(0,0,0)" fill-opacity="0.0000" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round" />
+<text x="18.034" y="22.86" font-size="1.27" fill="rgb(0,0,0)" text-anchor="middle" font-family="sans-serif">+</text>
+<text x="18.034" y="17.78" font-size="1.27" fill="rgb(0,0,0)" text-anchor="middle" font-family="sans-serif">−</text>
+<line x1="16.51" y1="22.86" x2="15.24" y2="22.86" stroke="rgb(0,0,0)" stroke-width="0.2" />
+<line x1="16.51" y1="17.78" x2="15.24" y2="17.78" stroke="rgb(0,0,0)" stroke-width="0.2" />
+<line x1="25.4" y1="20.32" x2="27.94" y2="20.32" stroke="rgb(0,0,0)" stroke-width="0.2" />
+<line x1="20.32" y1="17.4244" x2="20.32" y2="15.24" stroke="rgb(0,0,0)" stroke-width="0.2" />
+<text x="21.12" y="16.7691" font-size="1" fill="rgb(0,0,0)" text-anchor="start" font-family="sans-serif">VCC</text>
+<line x1="20.32" y1="23.2156" x2="20.32" y2="25.4" stroke="rgb(0,0,0)" stroke-width="0.2" />
+<text x="21.12" y="23.8709" font-size="1" fill="rgb(0,0,0)" text-anchor="start" font-family="sans-serif">VEE</text>
+<text x="20.32" y="14.351" font-size="1.27" fill="rgb(0,0,0)" text-anchor="middle" font-family="sans-serif">U1</text>
+<line x1="20.32" y1="5.08" x2="20.32" y2="7.62" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="19.558" y1="5.08" x2="21.082" y2="5.08" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" />
+<text x="20.32" y="4.191" font-size="1.27" fill="rgb(0,0,0)" text-anchor="middle" font-family="sans-serif">PWR</text>
+<line x1="20.32" y1="33.02" x2="20.32" y2="35.56" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="19.558" y1="35.56" x2="21.082" y2="35.56" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="19.812" y1="35.941" x2="20.828" y2="35.941" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="20.066" y1="36.322" x2="20.574" y2="36.322" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" />
+<text x="20.32" y="37.719" font-size="1.27" fill="rgb(0,0,0)" text-anchor="middle" font-family="sans-serif">GND1</text>
+</svg>

@@ -17,7 +17,7 @@
 
 最小限のモジュールは `instances` ブロックと `connections` ブロックのみで構成されます：
 
-```aelm
+```
 module LedDriver {
     instances {
         R1: Resistor(value: 330)
@@ -35,7 +35,7 @@ module LedDriver {
 
 モジュールの一般的な構造は以下の通りです：
 
-```aelm
+```
 module ModuleName {
     ports { ... }       // オプション：階層モジュール用
     instances { ... }   // コンポーネントインスタンス
@@ -52,7 +52,7 @@ module ModuleName {
 
 ### 構文
 
-```aelm
+```
 ports {
     port_name: electrical_type direction side.slot
 }
@@ -93,7 +93,7 @@ left.2-+                       +-right.2
 
 ### 例
 
-```aelm
+```
 module Amplifier {
     ports {
         inp: passive in left.1
@@ -127,7 +127,7 @@ module Amplifier {
 
 ### 基本構文
 
-```aelm
+```
 instances {
     INSTANCE_NAME: PartType
     INSTANCE_NAME: PartType(param: value, param2: value2)
@@ -138,7 +138,7 @@ instances {
 - **`PartType`** -- インスタンス化する部品またはモジュール（PascalCase）
 - **パラメータ** -- 括弧内でデフォルトのパラメータ値をオーバーライド
 
-```aelm
+```
 instances {
     R1: Resistor(value: 10k)
     C1: Capacitor(value: 100n)
@@ -152,7 +152,7 @@ instances {
 
 配置ヒントは、回路図グリッド上の各インスタンスの位置と向きを制御します。パラメータの括弧内**ではなく**、インスタンスレベルのプロパティとして記述します。
 
-```aelm
+```
 instances {
     Q1: NPN place: (5, 8)
     RC1: Resistor(value: 1k)
@@ -167,7 +167,7 @@ instances {
 
 インスタンスをグリッド座標 `(x, y)` に配置します：
 
-```aelm
+```
 instances {
     Q1: NPN place: (5, 8)
     PWR: VCC place: (5, 1)
@@ -179,7 +179,7 @@ instances {
 
 他のインスタンスのピンを基準に、オフセット `(dx, dy)` で配置します：
 
-```aelm
+```
 instances {
     Q1: NPN place: (5, 8)
     RC1: Resistor place: Q1.c(0, -4)    // Q1のコレクタから上に4グリッド単位
@@ -193,7 +193,7 @@ instances {
 
 デフォルトでは、インスタンスは原点で配置されます。`anchor` ヒントは、配置の基準点として使用するピンを変更します：
 
-```aelm
+```
 instances {
     R1: Resistor(value: 10k)
         place: (10, 5)
@@ -205,7 +205,7 @@ instances {
 
 インスタンスを `0`、`90`、`180`、`270` 度（時計回り）で回転します：
 
-```aelm
+```
 instances {
     R1: Resistor(value: 10k)
         place: (5, 5)
@@ -224,7 +224,7 @@ instances {
 - `mirror: vertical` -- 上下反転
 - `mirror: both` -- 両軸反転（ミラー付き180度回転に相当）
 
-```aelm
+```
 instances {
     Q1: PNP
         place: (5, 8)
@@ -236,7 +236,7 @@ instances {
 
 複数のヒントを1つのインスタンスに組み合わせることができます。順序は問いません：
 
-```aelm
+```
 instances {
     Q1: NPN place: (5, 8)
     RC1: Resistor(value: 1k)
@@ -254,7 +254,7 @@ instances {
 
 `connections` ブロックは `->` 演算子を使ってピンとポートを配線します：
 
-```aelm
+```
 connections {
     PWR.pin -> R1.p1
     R1.p2 -> Q1.c
@@ -269,7 +269,7 @@ connections {
 
 `nets` ブロックは、オプションの電気的タイプ分類を持つ名前付きネットを宣言します。名前付きネットは重要な信号に明示的なラベルを提供し、回路図の可読性を向上させます。
 
-```aelm
+```
 nets {
     vbus: power
     data_line: bidirectional
@@ -279,7 +279,7 @@ nets {
 
 名前付きネットは `connections` ブロック内で参照でき、直接配線を描かずに複数のピンを同じ論理信号に接続できます：
 
-```aelm
+```
 module PowerDistribution {
     instances {
         REG1: Regulator place: (5, 5)
@@ -303,7 +303,7 @@ module PowerDistribution {
 
 ### モジュールをインスタンスとして使用
 
-```aelm
+```
 module Amplifier {
     ports {
         inp: passive in left.1
@@ -356,7 +356,7 @@ VSCode エディタでは、モジュールインスタンスにドリルダウ�
 
 ポートを持たないトップレベルモジュール -- 完全な独立回路：
 
-```aelm
+```
 use std::passive::Resistor
 use std::semiconductor::LED
 use std::power::{VCC, GND}
@@ -380,7 +380,7 @@ module LedDriver {
 
 再利用可能なアンプモジュールをメインボードで2回使用：
 
-```aelm
+```
 use std::passive::Resistor
 use std::semiconductor::NPN
 use std::power::{VCC, GND}
@@ -435,7 +435,7 @@ module MainBoard {
 
 名前付きネットを使った電源と共有信号の分配：
 
-```aelm
+```
 use std::passive::{Resistor, Capacitor}
 use std::power::{VCC, GND}
 

@@ -12,7 +12,7 @@ The Aelm DSL supports a variety of value types and expressions for specifying co
 
 Plain integer values without a decimal point.
 
-```aelm
+```
 pin_count: Integer = 8
 gain: Integer = 100
 resistance: Ohm = 330
@@ -22,7 +22,7 @@ resistance: Ohm = 330
 
 Floating-point values with a decimal point.
 
-```aelm
+```
 value: Ohm = 4.7k
 tolerance: Percent = 0.1
 ratio: Float = 2.5
@@ -32,7 +32,7 @@ ratio: Float = 2.5
 
 Double-quoted string values used for footprint names, descriptions, and other textual data.
 
-```aelm
+```
 footprint: String = "0603"
 description: String = "Chip resistor"
 manufacturer: String = "Yageo"
@@ -77,7 +77,7 @@ Unit suffixes may follow SI prefixes to improve readability. They do not change 
 
 ### Examples
 
-```aelm
+```
 params {
     value: Ohm = 4.7k       // 4700 ohms
     capacitance: Farad = 100n  // 100 nanofarads
@@ -116,7 +116,7 @@ Aelm defines 12 parameter types, divided into SI types (with physical dimensions
 
 ### Usage in Part Definitions
 
-```aelm
+```
 part BandpassFilter {
     params {
         center_freq: Hertz = 10MHz
@@ -140,7 +140,7 @@ Parameter values support basic arithmetic with the operators `+`, `-`, `*`, and 
 
 ### Examples
 
-```aelm
+```
 params {
     value: Ohm = 10k * 2        // 20k ohms
     total: Farad = 100n + 47n   // 147 nanofarads
@@ -155,7 +155,7 @@ Arithmetic expressions are evaluated at parse time. Both operands must have comp
 
 Triple-slash (`///`) comments are **documentation comments**. Their content is displayed in LSP hover tooltips and auto-completion previews within the VSCode extension.
 
-```aelm
+```
 /// 100 ohm current-limiting resistor for LED
 /// Limits current to 20mA at 5V supply
 part CurrentLimiter {
@@ -188,7 +188,7 @@ Documentation comments must appear **immediately before** the item they document
 
 Standard line comments use double-slash (`//`). They are ignored by the parser and **not** shown in LSP features.
 
-```aelm
+```
 // This is a regular comment -- invisible to LSP
 R1: Resistor(value: 10k)  // inline comment
 ```

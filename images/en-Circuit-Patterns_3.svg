@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="2.62 -5 45.56 50.64" width="45.56mm" height="50.64mm">
+<rect x="2.62" y="-5" width="45.56" height="50.64" fill="rgb(255,255,255)" />
+<rect x="-2.38" y="-10" width="55.56" height="60.64" fill="rgb(255,255,255)" />
+<line x1="15.24" y1="5.08" x2="15.24" y2="2.54" stroke="rgb(0,100,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="38.1" y1="5.08" x2="38.1" y2="2.54" stroke="rgb(0,100,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="38.1" y1="7.62" x2="38.1" y2="15.24" stroke="rgb(0,100,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="15.24" y1="15.24" x2="33.02" y2="15.24" stroke="rgb(0,100,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="33.02" y1="15.24" x2="33.02" y2="20.32" stroke="rgb(0,100,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="15.24" y1="7.62" x2="15.24" y2="15.24" stroke="rgb(0,100,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="35.56" y1="35.56" x2="40.64" y2="35.56" stroke="rgb(0,100,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="10.16" y1="25.4" x2="38.1" y2="25.4" stroke="rgb(0,100,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="10.16" y1="20.32" x2="10.16" y2="25.4" stroke="rgb(0,100,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="38.1" y1="25.4" x2="38.1" y2="35.56" stroke="rgb(0,100,0)" stroke-width="0.25" stroke-linecap="round" />
+<circle cx="38.1" cy="35.56" r="0.4" fill="rgb(0,0,0)" />
+<circle cx="14.224" cy="20.32" r="2.54" fill="rgb(0,0,0)" fill-opacity="0.0000" stroke="rgb(0,0,0)" stroke-width="0.25" />
+<line x1="13.208" y1="18.923" x2="13.208" y2="21.717" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="11.43" y1="20.32" x2="13.208" y2="20.32" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="13.208" y1="19.685" x2="15.24" y2="17.78" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="13.208" y1="20.955" x2="15.24" y2="22.86" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" />
+<polygon points="13.6728,22.1564 15.019,22.6517 14.4374,21.3411" fill="rgb(0,0,0)" stroke-linecap="round" stroke-linejoin="round" />
+<line x1="11.43" y1="20.32" x2="10.16" y2="20.32" stroke="rgb(0,0,0)" stroke-width="0.2" />
+<text x="11.049" y="19.52" font-size="1" fill="rgb(0,0,0)" text-anchor="middle" font-family="sans-serif">b</text>
+<line x1="15.24" y1="17.78" x2="15.24" y2="15.24" stroke="rgb(0,0,0)" stroke-width="0.2" />
+<text x="16.04" y="17.018" font-size="1" fill="rgb(0,0,0)" text-anchor="start" font-family="sans-serif">c</text>
+<line x1="15.24" y1="22.86" x2="15.24" y2="25.4" stroke="rgb(0,0,0)" stroke-width="0.2" />
+<text x="16.04" y="23.622" font-size="1" fill="rgb(0,0,0)" text-anchor="start" font-family="sans-serif">e</text>
+<text x="14.224" y="16.891" font-size="1.27" fill="rgb(0,0,0)" text-anchor="middle" font-family="sans-serif">Q1</text>
+<circle cx="37.084" cy="20.32" r="2.54" fill="rgb(0,0,0)" fill-opacity="0.0000" stroke="rgb(0,0,0)" stroke-width="0.25" />
+<line x1="36.068" y1="18.923" x2="36.068" y2="21.717" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="34.29" y1="20.32" x2="36.068" y2="20.32" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="36.068" y1="19.685" x2="38.1" y2="17.78" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="36.068" y1="20.955" x2="38.1" y2="22.86" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" />
+<polygon points="36.5328,22.1564 37.879,22.6517 37.2974,21.3411" fill="rgb(0,0,0)" stroke-linecap="round" stroke-linejoin="round" />
+<line x1="34.29" y1="20.32" x2="33.02" y2="20.32" stroke="rgb(0,0,0)" stroke-width="0.2" />
+<text x="33.909" y="19.52" font-size="1" fill="rgb(0,0,0)" text-anchor="middle" font-family="sans-serif">b</text>
+<line x1="38.1" y1="17.78" x2="38.1" y2="15.24" stroke="rgb(0,0,0)" stroke-width="0.2" />
+<text x="38.9" y="17.018" font-size="1" fill="rgb(0,0,0)" text-anchor="start" font-family="sans-serif">c</text>
+<line x1="38.1" y1="22.86" x2="38.1" y2="25.4" stroke="rgb(0,0,0)" stroke-width="0.2" />
+<text x="38.9" y="23.622" font-size="1" fill="rgb(0,0,0)" text-anchor="start" font-family="sans-serif">e</text>
+<text x="37.084" y="16.891" font-size="1.27" fill="rgb(0,0,0)" text-anchor="middle" font-family="sans-serif">Q2</text>
+<polyline points="15.24,3.81 14.605,4.0208 15.875,4.445 14.605,4.8692 15.875,5.2908 14.605,5.715 15.875,6.1392 15.24,6.35" fill="rgb(0,0,0)" fill-opacity="0.0000" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round" />
+<line x1="15.24" y1="3.81" x2="15.24" y2="2.54" stroke="rgb(0,0,0)" stroke-width="0.2" />
+<line x1="15.24" y1="6.35" x2="15.24" y2="7.62" stroke="rgb(0,0,0)" stroke-width="0.2" />
+<text x="16.764" y="5.08" font-size="1.27" fill="rgb(0,0,0)" text-anchor="middle" font-family="sans-serif">RC1</text>
+<polyline points="38.1,3.81 37.465,4.0208 38.735,4.445 37.465,4.8692 38.735,5.2908 37.465,5.715 38.735,6.1392 38.1,6.35" fill="rgb(0,0,0)" fill-opacity="0.0000" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round" />
+<line x1="38.1" y1="3.81" x2="38.1" y2="2.54" stroke="rgb(0,0,0)" stroke-width="0.2" />
+<line x1="38.1" y1="6.35" x2="38.1" y2="7.62" stroke="rgb(0,0,0)" stroke-width="0.2" />
+<text x="39.624" y="5.08" font-size="1.27" fill="rgb(0,0,0)" text-anchor="middle" font-family="sans-serif">RC2</text>
+<polyline points="39.37,35.56 39.1592,34.925 38.735,36.195 38.3108,34.925 37.8892,36.195 37.465,34.925 37.0408,36.195 36.83,35.56" fill="rgb(0,0,0)" fill-opacity="0.0000" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round" />
+<line x1="39.37" y1="35.56" x2="40.64" y2="35.56" stroke="rgb(0,0,0)" stroke-width="0.2" />
+<line x1="36.83" y1="35.56" x2="35.56" y2="35.56" stroke="rgb(0,0,0)" stroke-width="0.2" />
+<text x="38.1" y="37.084" font-size="1.27" fill="rgb(0,0,0)" text-anchor="middle" font-family="sans-serif">RE</text>
+<line x1="15.24" y1="2.54" x2="15.24" y2="5.08" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="14.478" y1="2.54" x2="16.002" y2="2.54" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" />
+<text x="15.24" y="1.651" font-size="1.27" fill="rgb(0,0,0)" text-anchor="middle" font-family="sans-serif">VCC1</text>
+<line x1="38.1" y1="2.54" x2="38.1" y2="5.08" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="37.338" y1="2.54" x2="38.862" y2="2.54" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" />
+<text x="38.1" y="1.651" font-size="1.27" fill="rgb(0,0,0)" text-anchor="middle" font-family="sans-serif">VCC2</text>
+<line x1="15.24" y1="25.4" x2="15.24" y2="27.94" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="14.478" y1="27.94" x2="16.002" y2="27.94" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="14.732" y1="28.321" x2="15.748" y2="28.321" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="14.986" y1="28.702" x2="15.494" y2="28.702" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" />
+<text x="15.24" y="30.099" font-size="1.27" fill="rgb(0,0,0)" text-anchor="middle" font-family="sans-serif">GND1</text>
+<line x1="38.1" y1="35.56" x2="38.1" y2="38.1" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="37.338" y1="38.1" x2="38.862" y2="38.1" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="37.592" y1="38.481" x2="38.608" y2="38.481" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="37.846" y1="38.862" x2="38.354" y2="38.862" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" />
+<text x="38.1" y="40.259" font-size="1.27" fill="rgb(0,0,0)" text-anchor="middle" font-family="sans-serif">GND2</text>
+</svg>

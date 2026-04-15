@@ -6,7 +6,7 @@
 
 配置ヒントは、コンポーネントインスタンスが回路図グリッド上のどこに表示されるかを制御します。`module` ブロック内でインスタンスを宣言する際に、**インスタンスレベルのプロパティ**（パラメータ括弧の外側）として指定します。ヒントが指定されない場合、自動レイアウトエンジンが配置を決定します。
 
-```aelm
+```
 module Amplifier {
     instances {
         Q1: NPN place: (5, 8)
@@ -32,7 +32,7 @@ Aelm は**グリッドベースの座標系**を使用します。
 
 `place: (x, y)` を使用して、インスタンスを特定のグリッド位置に配置します。
 
-```aelm
+```
 Q1: NPN place: (5, 8)
 VCC: PowerFlag place: (10, 0)
 GND: PowerFlag place: (10, 20)
@@ -44,7 +44,7 @@ GND: PowerFlag place: (10, 20)
 
 `place: Instance.pin(dx, dy)` を使用して、別のインスタンスのピンを基準にコンポーネントを配置します。オフセット `(dx, dy)` は解決されたピン位置に加算されます。
 
-```aelm
+```
 RC1: Resistor place: Q1.c(0, -4) rot: 90
 R_BIAS: Resistor place: Q1.b(-2, 0)
 ```
@@ -59,7 +59,7 @@ R_BIAS: Resistor place: Q1.b(-2, 0)
 
 デフォルトでは、インスタンスの基準点は最初のピンです。`anchor: pin_name` を使用して、**このインスタンスの**どのピンをターゲット位置に配置するかを指定します。
 
-```aelm
+```
 D1: LED anchor: cathode place: (10, 5)
 ```
 
@@ -67,7 +67,7 @@ D1: LED anchor: cathode place: (10, 5)
 
 これは、特定のピンをネットまたは別のコンポーネントのピンに揃えたい場合に便利です。
 
-```aelm
+```
 C_BYPASS: Capacitor anchor: p1 place: U1.vcc(0, 2)
 ```
 
@@ -84,7 +84,7 @@ C_BYPASS: Capacitor anchor: p1 place: U1.vcc(0, 2)
 
 一般的な使用例：
 
-```aelm
+```
 // 垂直方向の抵抗
 R1: Resistor(value: 10k) place: (3, 5) rot: 90
 
@@ -102,7 +102,7 @@ VCC: PowerFlag place: (10, 0) rot: 180
 | `mirror: vertical`   | 上下反転（水平軸を基準に反転）              |
 | `mirror: both`       | 両軸反転（`rot: 180` と同等）              |
 
-```aelm
+```
 // 上部配置用にミラーされたPNPトランジスタ
 Q2: PNP place: (8, 3) mirror: horizontal
 
@@ -114,7 +114,7 @@ U1: OpAmp place: (12, 10) mirror: vertical
 
 `mirror:` と `rot:` の両方が指定された場合、**ミラーが先に適用**され、次に回転が適用されます。これはほとんどのEDAツールで使用される慣例と一致します。
 
-```aelm
+```
 // ミラーが先、次に回転
 Q3: NPN place: (15, 8) mirror: horizontal rot: 90
 ```
@@ -123,7 +123,7 @@ Q3: NPN place: (15, 8) mirror: horizontal rot: 90
 
 複数の配置ヒントを1つのインスタンス宣言に任意の順序で組み合わせることができます。すべてのヒントはインスタンスレベルのプロパティであり、パラメータ括弧の**外側**に記述します。
 
-```aelm
+```
 RE2: Resistor place: Q2.e(0, 4) rot: 180
 D1: LED anchor: anode place: R_LIMIT.p2(0, 2) rot: 270
 Q4: PNP place: (20, 5) mirror: horizontal rot: 90
@@ -138,7 +138,7 @@ Q4: PNP place: (20, 5) mirror: horizontal rot: 90
 - 最小間隔の制約
 - 信号フローの方向（入力は左、出力は右）
 
-```aelm
+```
 module SimpleCircuit {
     instances {
         // 配置ヒントなし -- 自動レイアウトが位置を決定

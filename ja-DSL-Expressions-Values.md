@@ -12,7 +12,7 @@ Aelm DSLは、コンポーネントパラメータ、制約条件、ドキュメ
 
 小数点のないプレーンな整数値です。
 
-```aelm
+```
 pin_count: Integer = 8
 gain: Integer = 100
 resistance: Ohm = 330
@@ -22,7 +22,7 @@ resistance: Ohm = 330
 
 小数点を含む浮動小数点値です。
 
-```aelm
+```
 value: Ohm = 4.7k
 tolerance: Percent = 0.1
 ratio: Float = 2.5
@@ -32,7 +32,7 @@ ratio: Float = 2.5
 
 ダブルクォートで囲まれた文字列値で、フットプリント名、説明、その他のテキストデータに使用されます。
 
-```aelm
+```
 footprint: String = "0603"
 description: String = "Chip resistor"
 manufacturer: String = "Yageo"
@@ -77,7 +77,7 @@ SI接頭辞の後に単位接尾辞を付けることで可読性を向上させ
 
 ### 使用例
 
-```aelm
+```
 params {
     value: Ohm = 4.7k       // 4700オーム
     capacitance: Farad = 100n  // 100ナノファラド
@@ -116,7 +116,7 @@ Aelmは12のパラメータ型を定義しており、SI型（物理的な次元
 
 ### 部品定義での使用
 
-```aelm
+```
 part BandpassFilter {
     params {
         center_freq: Hertz = 10MHz
@@ -140,7 +140,7 @@ part BandpassFilter {
 
 ### 使用例
 
-```aelm
+```
 params {
     value: Ohm = 10k * 2        // 20kオーム
     total: Farad = 100n + 47n   // 147ナノファラド
@@ -155,7 +155,7 @@ params {
 
 トリプルスラッシュ（`///`）コメントは**ドキュメンテーションコメント**です。その内容はVSCode拡張機能のLSPホバーツールチップや自動補完プレビューに表示されます。
 
-```aelm
+```
 /// LED用100オーム電流制限抵抗
 /// 5V電源で電流を20mAに制限
 part CurrentLimiter {
@@ -188,7 +188,7 @@ part CurrentLimiter {
 
 標準的な行コメントはダブルスラッシュ（`//`）を使用します。パーサーによって無視され、LSP機能には**表示されません**。
 
-```aelm
+```
 // これは通常のコメント -- LSPには表示されない
 R1: Resistor(value: 10k)  // インラインコメント
 ```

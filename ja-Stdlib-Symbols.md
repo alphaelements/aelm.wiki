@@ -16,7 +16,7 @@ Aelmは、受動部品、半導体、能動デバイス、パラメトリックI
 
 `part` 定義内で `symbol:` プロパティを使ってシンボルテンプレートを参照します。
 
-```aelm
+```
 // 固定テンプレート（パラメータなし）
 part Resistor {
     pins {
@@ -47,7 +47,7 @@ part ATmega328P {
 
 汎用抵抗器ボディ。ジグザグパターンで描画されます。
 
-```aelm
+```
 part Resistor {
     params { value: Ohm = 10k }
     pins {
@@ -67,7 +67,7 @@ part Resistor {
 
 `two_terminal` のエイリアス。動作は同一です。
 
-```aelm
+```
 part MyResistor {
     params { value: Ohm = 1k }
     pins {
@@ -82,7 +82,7 @@ part MyResistor {
 
 矩形（ボックス）ボディ。コンデンサスタイルの部品に適しています。
 
-```aelm
+```
 part GenericTwoPin {
     pins {
         p1: passive @1
@@ -96,7 +96,7 @@ part GenericTwoPin {
 
 無極性コンデンサを表す平行板シンボル。
 
-```aelm
+```
 part Capacitor {
     params { value: Farad = 100n }
     pins {
@@ -111,7 +111,7 @@ part Capacitor {
 
 有極性コンデンサ。負極側に曲線プレートが描画されます。
 
-```aelm
+```
 part ElectrolyticCap {
     params { value: Farad = 47u }
     pins {
@@ -131,7 +131,7 @@ part ElectrolyticCap {
 
 コイル（ループ状の弧）シンボル。
 
-```aelm
+```
 part Inductor {
     params { value: Henry = 10u }
     pins {
@@ -146,7 +146,7 @@ part Inductor {
 
 ヒューズを表す矩形ボックスシンボル。
 
-```aelm
+```
 part Fuse {
     params { rating: Ampere = 1 }
     pins {
@@ -161,7 +161,7 @@ part Fuse {
 
 塗りつぶし矩形シンボル。
 
-```aelm
+```
 part FerriteBead {
     pins {
         p1: passive @1
@@ -175,7 +175,7 @@ part FerriteBead {
 
 抵抗器ボディに矢印（ワイパー）が下方向に付いたシンボル。3ピンです。
 
-```aelm
+```
 part Potentiometer {
     params { value: Ohm = 10k }
     pins {
@@ -197,7 +197,7 @@ part Potentiometer {
 
 2つの結合コイルシンボル。4ピンです。
 
-```aelm
+```
 part Transformer {
     params { ratio: Number = 1 }
     pins {
@@ -221,7 +221,7 @@ part Transformer {
 
 長短プレートの電池シンボル。
 
-```aelm
+```
 part Battery {
     params { voltage: Volt = 3.3 }
     pins {
@@ -245,7 +245,7 @@ part Battery {
 
 標準ダイオード -- 右向き三角形とカソード側の垂直バー。
 
-```aelm
+```
 part Diode {
     pins {
         a: passive @1    // アノード
@@ -259,7 +259,7 @@ part Diode {
 
 発光ダイオード -- 標準ダイオード形状に2本の小矢印（光線）が付加されます。
 
-```aelm
+```
 part LED {
     params { color: String = "red" }
     pins {
@@ -274,7 +274,7 @@ part LED {
 
 ツェナーダイオード -- カソード側のバーが折れ曲がった形状（Z字型の端部）。
 
-```aelm
+```
 part ZenerDiode {
     params { voltage: Volt = 3.3 }
     pins {
@@ -289,7 +289,7 @@ part ZenerDiode {
 
 ショットキーダイオード -- カソード側のバーにノッチ（S字型の端部）があります。
 
-```aelm
+```
 part SchottkyDiode {
     pins {
         a: passive @1
@@ -303,7 +303,7 @@ part SchottkyDiode {
 
 トランジェント電圧サプレッサ -- 双方向ダイオードシンボル。
 
-```aelm
+```
 part TVS {
     params { voltage: Volt = 5 }
     pins {
@@ -324,7 +324,7 @@ part TVS {
 
 NPN型BJT。円形ボディで、エミッタの矢印が**外向き**（ベースから離れる方向）です。
 
-```aelm
+```
 part NPN {
     pins {
         b: input @1       // ベース
@@ -345,7 +345,7 @@ part NPN {
 
 PNP型BJT。エミッタの矢印が**内向き**（ベースに向かう方向）です。
 
-```aelm
+```
 part PNP {
     pins {
         b: input @1
@@ -364,7 +364,7 @@ MOSFETはチャネル型（N/P）とモード（エンハンスメント/デプ�
 
 汎用Nチャネル MOSFET。
 
-```aelm
+```
 part NMOS {
     pins {
         g: input @1       // ゲート
@@ -385,7 +385,7 @@ part NMOS {
 
 Pチャネル MOSFET（矢印の方向が反転）。
 
-```aelm
+```
 part PMOS {
     pins {
         g: input @1
@@ -403,7 +403,7 @@ part PMOS {
 - **エンハンスメントモード** (`_enh`): 破線チャネル（ノーマリーオフ）
 - **デプレションモード** (`_dep`): 実線チャネル（ノーマリーオン）
 
-```aelm
+```
 part NMOS_Enhancement {
     pins { g: input @1; d: output @2; s: output @3 }
     symbol: transistor_nmos_enh
@@ -419,7 +419,7 @@ part NMOS_Depletion {
 
 明示的なモードを持つPチャネル MOSFET:
 
-```aelm
+```
 part PMOS_Enhancement {
     pins { g: input @1; d: output @2; s: output @3 }
     symbol: transistor_pmos_enh
@@ -437,7 +437,7 @@ part PMOS_Depletion {
 
 オペアンプ -- 三角形ボディで5ピン。
 
-```aelm
+```
 part OpAmp {
     pins {
         inp: input @1      // 非反転入力 (+)
@@ -462,7 +462,7 @@ part OpAmp {
 
 水晶発振子 -- 矩形ボディに両側のプレート。
 
-```aelm
+```
 part Crystal {
     params { frequency: Hertz = 16M }
     pins {
@@ -477,7 +477,7 @@ part Crystal {
 
 3端子リニアレギュレータ（例: LM7805）。
 
-```aelm
+```
 part VoltageRegulator {
     params { voltage: Volt = 3.3 }
     pins {
@@ -501,7 +501,7 @@ part VoltageRegulator {
 
 ### 構文バリエーション
 
-```aelm
+```
 // 2辺: 左右のピン数を明示
 symbol: ic(left: 8, right: 8)
 
@@ -532,7 +532,7 @@ ICピンは**反時計回りのDIP規約**に従います。
 
 ### 例: 8ピンマイコン
 
-```aelm
+```
 part ATtiny85 {
     pins {
         PB5: bidirectional @1
@@ -550,7 +550,7 @@ part ATtiny85 {
 
 ### 例: 4辺IC
 
-```aelm
+```
 part STM32F103 {
     pins {
         PA0: bidirectional @1
@@ -567,7 +567,7 @@ part STM32F103 {
 
 ### 構文バリエーション
 
-```aelm
+```
 // 片側: N本のピンを左側に配置
 symbol: connector(count: 6)
 
@@ -585,7 +585,7 @@ symbol: connector(left: 4, right: 4)
 | `dip`  | DIPパターン（デフォルト） | 1..N/2 が左、残りが右 |
 | `alt`  | 交互: 奇数が左、偶数が右 | 1,3,5 が左; 2,4,6 が右 |
 
-```aelm
+```
 // DIPナンバリング（デフォルト）
 part USBConnector {
     pins {
@@ -613,7 +613,7 @@ part PinHeader {
 
 ### 例: 2x10ピンヘッダ
 
-```aelm
+```
 part PinHeader2x10 {
     pins {
         p1: passive @1
@@ -635,7 +635,7 @@ part PinHeader2x10 {
 
 T字型の電源シンボル。ピンは下側。
 
-```aelm
+```
 part VCC {
     pins { pin: power @1 }
     symbol: power_flag
@@ -646,7 +646,7 @@ part VCC {
 
 下向き矢印の電源シンボル。ピンは下側。
 
-```aelm
+```
 part VDD {
     pins { pin: power @1 }
     symbol: power_arrow
@@ -661,7 +661,7 @@ part VDD {
 
 信号グランド -- 幅が段階的に狭くなる3本の水平線。
 
-```aelm
+```
 part GND {
     pins { pin: power @1 }
     symbol: gnd_flag
@@ -672,7 +672,7 @@ part GND {
 
 シャーシグランド -- 下向きの塗りつぶし三角形。
 
-```aelm
+```
 part CHASSIS_GND {
     pins { pin: power @1 }
     symbol: gnd_triangle
@@ -683,7 +683,7 @@ part CHASSIS_GND {
 
 アースグランド -- 水平線と斜めハッチ線。
 
-```aelm
+```
 part EARTH {
     pins { pin: power @1 }
     symbol: gnd_earth
@@ -694,7 +694,7 @@ part EARTH {
 
 保護接地 -- 円で囲まれたアースグランド。
 
-```aelm
+```
 part PE {
     pins { pin: power @1 }
     symbol: gnd_protective

@@ -50,6 +50,8 @@ module VoltageDivider {
 }
 ```
 
+![ja-Circuit-Patterns example 0](images/ja-Circuit-Patterns_0.svg)
+
 出力電圧は R1.p2 と R2.p1 の接続点から取り出します。R1 と R2 の比率を変えることで出力電圧を調整できます。たとえば R1 = 30k、R2 = 10k とすると Vout = VCC / 4 になります。
 
 ---
@@ -98,6 +100,8 @@ module LedDriver {
     }
 }
 ```
+
+![ja-Circuit-Patterns example 1](images/ja-Circuit-Patterns_1.svg)
 
 電流は VCC から R1（電流制限）を通り、LED（アノードからカソード）を通ってグランドに流れます。抵抗は LED の前（ハイサイド）に配置するのが慣例です。順序は電流値に影響しません。
 
@@ -159,6 +163,8 @@ module CommonEmitter {
     }
 }
 ```
+
+![ja-Circuit-Patterns example 2](images/ja-Circuit-Patterns_2.svg)
 
 入力信号は R_BIAS.a に印加します（実用上は AC 結合）。増幅・反転された出力は Q1.c ノードに現れます。R_E は負帰還を提供し、利得の低下と引き換えに動作の安定性を高めます。
 
@@ -226,6 +232,8 @@ module CurrentMirror {
 }
 ```
 
+![ja-Circuit-Patterns example 3](images/ja-Circuit-Patterns_3.svg)
+
 Q1 はダイオード接続（コレクタが Q2 のベースに接続）されています。Q1 に流れる電流が基準となり、Q2 はその電流をコレクタ側にミラーします。エミッタ抵抗 RE はマッチング精度を向上させます。
 
 ---
@@ -275,6 +283,8 @@ module RcLowPass {
     }
 }
 ```
+
+![ja-Circuit-Patterns example 4](images/ja-Circuit-Patterns_4.svg)
 
 入力信号は R1 を通って入ります。R1.b と C1.a の接合点で、カットオフ周波数以下の周波数は出力へ通過し、それより高い周波数はコンデンサを通じてグランドへ分流されます。このモジュールはポートを使用しているため、大規模設計のサブ回路として再利用できます。
 
@@ -347,6 +357,8 @@ module InvertingAmplifier {
     }
 }
 ```
+
+![ja-Circuit-Patterns example 5](images/ja-Circuit-Patterns_5.svg)
 
 反転入力（INM）は仮想接地点です -- フィードバックループにより、非反転入力（INP）と同じ電圧（グランド）に保たれます。入力電流 Vin/Rin はフィードバック電流 Vout/Rf と等しくなり、利得の公式が導かれます。
 
@@ -427,6 +439,8 @@ module MainBoard {
     }
 }
 ```
+
+![ja-Circuit-Patterns example 6](images/ja-Circuit-Patterns_6.svg)
 
 `Amplifier` モジュールは4つのポート（`inp`、`out`、`vcc`、`gnd`）を宣言しており、インスタンス化されるとこれらがピンとして機能します。`MainBoard` モジュールは2つのアンプインスタンスを作成し、結合抵抗を介してカスケード接続しています。各 `Amplifier` は独立したユニットであり、個別にテスト、修正、交換が可能です。
 

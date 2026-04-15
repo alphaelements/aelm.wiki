@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -7.54 27.78 32.86" width="27.78mm" height="32.86mm">
+<rect x="-5" y="-7.54" width="27.78" height="32.86" fill="rgb(255,255,255)" />
+<rect x="-10" y="-12.54" width="37.78" height="42.86" fill="rgb(255,255,255)" />
+<line x1="15.24" y1="5.08" x2="15.24" y2="7.62" stroke="rgb(0,100,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="7.62" y1="12.7" x2="10.16" y2="12.7" stroke="rgb(0,100,0)" stroke-width="0.25" stroke-linecap="round" />
+<circle cx="14.224" cy="12.7" r="2.54" fill="rgb(0,0,0)" fill-opacity="0.0000" stroke="rgb(0,0,0)" stroke-width="0.25" />
+<line x1="13.208" y1="11.303" x2="13.208" y2="14.097" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="11.43" y1="12.7" x2="13.208" y2="12.7" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="13.208" y1="12.065" x2="15.24" y2="10.16" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" />
+<line x1="13.208" y1="13.335" x2="15.24" y2="15.24" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" />
+<polygon points="13.6728,14.5364 15.019,15.0317 14.4374,13.7211" fill="rgb(0,0,0)" stroke-linecap="round" stroke-linejoin="round" />
+<line x1="11.43" y1="12.7" x2="10.16" y2="12.7" stroke="rgb(0,0,0)" stroke-width="0.2" />
+<text x="11.049" y="11.9" font-size="1" fill="rgb(0,0,0)" text-anchor="middle" font-family="sans-serif">b</text>
+<line x1="15.24" y1="10.16" x2="15.24" y2="7.62" stroke="rgb(0,0,0)" stroke-width="0.2" />
+<text x="16.04" y="9.398" font-size="1" fill="rgb(0,0,0)" text-anchor="start" font-family="sans-serif">c</text>
+<line x1="15.24" y1="15.24" x2="15.24" y2="17.78" stroke="rgb(0,0,0)" stroke-width="0.2" />
+<text x="16.04" y="16.002" font-size="1" fill="rgb(0,0,0)" text-anchor="start" font-family="sans-serif">e</text>
+<text x="14.224" y="9.271" font-size="1.27" fill="rgb(0,0,0)" text-anchor="middle" font-family="sans-serif">Q1</text>
+<polyline points="3.81,12.7 4.0208,13.335 4.445,12.065 4.8692,13.335 5.2908,12.065 5.715,13.335 6.1392,12.065 6.35,12.7" fill="rgb(0,0,0)" fill-opacity="0.0000" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round" />
+<line x1="3.81" y1="12.7" x2="2.54" y2="12.7" stroke="rgb(0,0,0)" stroke-width="0.2" />
+<line x1="6.35" y1="12.7" x2="7.62" y2="12.7" stroke="rgb(0,0,0)" stroke-width="0.2" />
+<text x="5.08" y="11.176" font-size="1.27" fill="rgb(0,0,0)" text-anchor="middle" font-family="sans-serif">R_BIAS</text>
+<polyline points="15.24,1.27 14.605,1.4808 15.875,1.905 14.605,2.3292 15.875,2.7508 14.605,3.175 15.875,3.5992 15.24,3.81" fill="rgb(0,0,0)" fill-opacity="0.0000" stroke="rgb(0,0,0)" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round" />
+<line x1="15.24" y1="1.27" x2="15.24" y2="0" stroke="rgb(0,0,0)" stroke-width="0.2" />
+<line x1="15.24" y1="3.81" x2="15.24" y2="5.08" stroke="rgb(0,0,0)" stroke-width="0.2" />
+<text x="16.764" y="2.54" font-size="1.27" fill="rgb(0,0,0)" text-anchor="middle" font-family="sans-serif">R_LOAD</text>
+</svg>

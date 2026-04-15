@@ -42,7 +42,7 @@ DRC はパーサーが生成したネットリストを分析し、電気的な�
 
 特定の DRC ルールは、`drc-ignore` コメントを使用してインスタンス単位で抑制できます。診断をトリガーするインスタンスまたは接続の直前にコメントを配置します：
 
-```aelm
+```
 // 特定のルールをこのインスタンスで抑制:
 // drc-ignore: DRC-E001, DRC-W005
 ```
@@ -71,7 +71,7 @@ drc {
 
 **違反** -- `R1` のピン `p2` が接続されておらず、`no_connect` にもマークされていない：
 
-```aelm
+```
 // BAD: pin p2 is unconnected
 module Bad {
     instances {
@@ -85,7 +85,7 @@ module Bad {
 
 **修正** -- ピンを接続するか、明示的に no-connect としてマークする：
 
-```aelm
+```
 // GOOD: all pins connected
 module Good {
     instances {
@@ -102,7 +102,7 @@ module Good {
 
 **違反** -- 2つの出力ピンが同じネット上でショートしている：
 
-```aelm
+```
 // BAD: two outputs on same net
 module Bad {
     instances {
@@ -117,7 +117,7 @@ module Bad {
 
 **修正** -- 出力を別々のネットにルーティングするか、マルチプレクサを使用する：
 
-```aelm
+```
 // GOOD: outputs on separate nets
 module Good {
     instances {
@@ -136,7 +136,7 @@ module Good {
 
 **違反** -- 入力ピンにドライブする出力がない：
 
-```aelm
+```
 // BAD: input not driven
 module Bad {
     instances {
@@ -151,7 +151,7 @@ module Bad {
 
 **修正** -- 入力をドライブソースに接続する：
 
-```aelm
+```
 // GOOD: input driven by module port
 module Good {
     ports {
@@ -171,7 +171,7 @@ module Good {
 
 **違反** -- オープンコレクタ出力のネットにプルアップ抵抗がない：
 
-```aelm
+```
 // BAD: open collector without pull-up
 module Bad {
     instances {
@@ -185,7 +185,7 @@ module Bad {
 
 **修正** -- ネットにプルアップ抵抗を追加する：
 
-```aelm
+```
 // GOOD: pull-up resistor on open collector output
 module Good {
     instances {

@@ -6,7 +6,7 @@
 
 **part** は再利用可能なコンポーネントテンプレートを定義します。抵抗、トランジスタ、ICなどの電子部品の設計図にあたります。オブジェクト指向プログラミングにおけるクラスと同様に、partを一度定義すれば、`module` ブロック内で複数の**インスタンス**を作成できます。
 
-```aelm
+```
 // テンプレート定義
 part Resistor { ... }
 
@@ -25,7 +25,7 @@ module MyCircuit {
 
 最小限の有効なpartには、少なくとも1つのピンとシンボル参照が必要です。
 
-```aelm
+```
 part Resistor {
     params {
         value: Ohm = 10k
@@ -87,7 +87,7 @@ SI接頭辞表記をサポートしています: `p`（ピコ）、`n`（ナノ�
 
 ### 例
 
-```aelm
+```
 part Resistor {
     params {
         value: Ohm = 10k
@@ -104,7 +104,7 @@ part Resistor {
 
 インスタンス作成時、デフォルト値のないパラメータは必ず指定する必要があります。デフォルト値のあるパラメータは上書きできます。
 
-```aelm
+```
 R1: Resistor(value: 4.7k, tolerance: 5)
 ```
 
@@ -131,7 +131,7 @@ Aelmは8つの電気型を定義しています。各型はDRC（設計ルール
 
 入力ピンは、正確に1つの出力または双方向ソースによって駆動される必要があります。DRCは未接続の入力をエラーとしてフラグします。フローティング入力はほぼ常に設計ミスだからです。
 
-```aelm
+```
 non_inv: input @3 [side: left]
 ```
 
@@ -139,7 +139,7 @@ non_inv: input @3 [side: left]
 
 出力ピンはネット上に信号を駆動します。DRCは同じネットに複数の出力が接続されること（バスコンテンション）を防止します。1つの出力で複数の入力を駆動できます。
 
-```aelm
+```
 out: output @1 [side: right]
 ```
 
@@ -147,7 +147,7 @@ out: output @1 [side: right]
 
 パッシブピンには固有の方向性がありません。抵抗のリード、コンデンサのプレート、インダクタの端子など、2端子デバイスに使用されます。DRCはネット上の任意の数のパッシブピンを許可します。
 
-```aelm
+```
 p1: passive @1
 p2: passive @2
 ```
@@ -156,7 +156,7 @@ p2: passive @2
 
 電源ピンは電源レール（VCC、3V3、5Vなど）に接続します。DRCは電源ピンが適切な電源ネットに接続されていることを確認し、異なる電源ドメイン間の直接接続をフラグします。
 
-```aelm
+```
 vcc: power @8 [side: top]
 ```
 
@@ -164,7 +164,7 @@ vcc: power @8 [side: top]
 
 グランドピンはグランドプレーン（GND、AGND、DGNDなど）に接続します。DRCはグランドピンを電源ピンと同様に扱いますが、基準電位として認識します。
 
-```aelm
+```
 gnd: ground @4 [side: bottom]
 ```
 
@@ -172,7 +172,7 @@ gnd: ground @4 [side: bottom]
 
 双方向ピンは信号の駆動と受信の両方が可能です。I2Cデータライン（SDA）、データバス、GPIOピンで一般的です。DRCは同じネット上の複数の双方向ピンを許可します。
 
-```aelm
+```
 sda: bidirectional @5 [side: left]
 ```
 
@@ -180,7 +180,7 @@ sda: bidirectional @5 [side: left]
 
 オープンコレクタ（またはオープンドレイン）出力は、動作に外部プルアップ抵抗が必要です。DRCは、オープンコレクタピンが電源レールへのプルアップパスを持つネットに接続されていない場合に警告します。
 
-```aelm
+```
 int_n: open_collector @3 [side: right]
 ```
 
@@ -188,7 +188,7 @@ int_n: open_collector @3 [side: right]
 
 ピンが意図的に未使用であることを示します。DRCはこのピンの接続性チェックをスキップし、誤った「未接続ピン」警告を防止します。
 
-```aelm
+```
 nc: no_connect @6
 ```
 
@@ -211,13 +211,13 @@ nc: no_connect @6
 
 ### 構文
 
-```aelm
+```
 symbol: template_name
 ```
 
 パラメトリックテンプレートの場合、引数を渡します。
 
-```aelm
+```
 symbol: ic(left: 4, right: 4)
 ```
 
@@ -250,7 +250,7 @@ symbol: ic(left: 4, right: 4)
 
 ### 構文
 
-```aelm
+```
 footprints {
     default: "0603"
     alternatives: ["0402", "0805", "1206"]
@@ -275,7 +275,7 @@ footprints {
 
 ### 構文
 
-```aelm
+```
 metadata {
     description: "Chip resistor, thick film"
     categories: ["passive", "resistor"]
@@ -309,7 +309,7 @@ metadata {
 
 ### 構文
 
-```aelm
+```
 part DualOpAmp {
     params {
         gain_bandwidth: Hertz = 1M
@@ -358,7 +358,7 @@ part DualOpAmp {
 
 ### シンプルなパッシブ部品 -- 抵抗
 
-```aelm
+```
 part Resistor {
     params {
         value: Ohm = 10k
@@ -385,7 +385,7 @@ part Resistor {
 
 ### 半導体 -- NPNトランジスタ
 
-```aelm
+```
 part NPN_2N2222 {
     params {
         hfe_min: Float = 100
@@ -413,7 +413,7 @@ part NPN_2N2222 {
 
 ### パラメトリックシンボルを使用したIC -- SPIフラッシュ
 
-```aelm
+```
 part SPIFlash {
     params {
         capacity: Integer = 8
@@ -444,7 +444,7 @@ part SPIFlash {
 
 ### マルチユニット部品 -- デュアルオペアンプ
 
-```aelm
+```
 part LM358 {
     params {
         gain_bandwidth: Hertz = 1M

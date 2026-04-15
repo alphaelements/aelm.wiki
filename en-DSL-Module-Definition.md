@@ -17,7 +17,7 @@ Both use the same `module` keyword and the same internal syntax.
 
 A minimal module contains only an `instances` block and a `connections` block:
 
-```aelm
+```
 module LedDriver {
     instances {
         R1: Resistor(value: 330)
@@ -35,7 +35,7 @@ module LedDriver {
 
 The general structure of a module is:
 
-```aelm
+```
 module ModuleName {
     ports { ... }       // Optional: for hierarchical modules
     instances { ... }   // Component instances
@@ -52,7 +52,7 @@ The `ports` block declares the external interface of a module, turning it into a
 
 ### Syntax
 
-```aelm
+```
 ports {
     port_name: electrical_type direction side.slot
 }
@@ -93,7 +93,7 @@ left.2-+                       +-right.2
 
 ### Example
 
-```aelm
+```
 module Amplifier {
     ports {
         inp: passive in left.1
@@ -127,7 +127,7 @@ The `instances` block creates named instances of parts (or other modules) within
 
 ### Basic Syntax
 
-```aelm
+```
 instances {
     INSTANCE_NAME: PartType
     INSTANCE_NAME: PartType(param: value, param2: value2)
@@ -138,7 +138,7 @@ instances {
 - **`PartType`** -- The part or module to instantiate (PascalCase)
 - **Parameters** -- Override default parameter values inside parentheses
 
-```aelm
+```
 instances {
     R1: Resistor(value: 10k)
     C1: Capacitor(value: 100n)
@@ -152,7 +152,7 @@ instances {
 
 Placement hints control the position and orientation of each instance on the schematic grid. They are written as instance-level properties, **not** inside the parameter parentheses.
 
-```aelm
+```
 instances {
     Q1: NPN place: (5, 8)
     RC1: Resistor(value: 1k)
@@ -167,7 +167,7 @@ All placement hints are optional. When omitted, the layout engine determines pos
 
 Positions the instance at grid coordinates `(x, y)`:
 
-```aelm
+```
 instances {
     Q1: NPN place: (5, 8)
     PWR: VCC place: (5, 1)
@@ -179,7 +179,7 @@ instances {
 
 Positions the instance relative to another instance's pin, with an offset `(dx, dy)`:
 
-```aelm
+```
 instances {
     Q1: NPN place: (5, 8)
     RC1: Resistor place: Q1.c(0, -4)    // 4 grid units above Q1's collector
@@ -193,7 +193,7 @@ This keeps related components visually close and maintains relative positions wh
 
 By default, an instance is placed by its origin. The `anchor` hint changes which pin is used as the reference point for placement:
 
-```aelm
+```
 instances {
     R1: Resistor(value: 10k)
         place: (10, 5)
@@ -205,7 +205,7 @@ instances {
 
 Rotates the instance by `0`, `90`, `180`, or `270` degrees (clockwise):
 
-```aelm
+```
 instances {
     R1: Resistor(value: 10k)
         place: (5, 5)
@@ -224,7 +224,7 @@ Mirrors (flips) the instance along an axis:
 - `mirror: vertical` -- Flip top-to-bottom
 - `mirror: both` -- Flip both axes (equivalent to 180-degree rotation with mirroring)
 
-```aelm
+```
 instances {
     Q1: PNP
         place: (5, 8)
@@ -236,7 +236,7 @@ instances {
 
 Multiple hints can be combined on a single instance. Order does not matter:
 
-```aelm
+```
 instances {
     Q1: NPN place: (5, 8)
     RC1: Resistor(value: 1k)
@@ -254,7 +254,7 @@ instances {
 
 The `connections` block wires pins and ports together using the `->` operator:
 
-```aelm
+```
 connections {
     PWR.pin -> R1.p1
     R1.p2 -> Q1.c
@@ -269,7 +269,7 @@ For the full connection syntax -- including chained connections, bus wiring, and
 
 The `nets` block declares named nets with optional electrical type classification. Named nets provide explicit labeling for important signals, making schematics more readable.
 
-```aelm
+```
 nets {
     vbus: power
     data_line: bidirectional
@@ -279,7 +279,7 @@ nets {
 
 Named nets can be referenced in the `connections` block to tie multiple pins to the same logical signal without drawing a direct wire between them:
 
-```aelm
+```
 module PowerDistribution {
     instances {
         REG1: Regulator place: (5, 5)
@@ -303,7 +303,7 @@ A module with a `ports` block can be instantiated inside another module, just li
 
 ### Using a Module as an Instance
 
-```aelm
+```
 module Amplifier {
     ports {
         inp: passive in left.1
@@ -356,7 +356,7 @@ In the VSCode editor, you can drill down into a module instance to view and edit
 
 A top-level module with no ports -- a complete, standalone circuit:
 
-```aelm
+```
 use std::passive::Resistor
 use std::semiconductor::LED
 use std::power::{VCC, GND}
@@ -380,7 +380,7 @@ module LedDriver {
 
 A reusable amplifier module used twice in a main board:
 
-```aelm
+```
 use std::passive::Resistor
 use std::semiconductor::NPN
 use std::power::{VCC, GND}
@@ -435,7 +435,7 @@ module MainBoard {
 
 Using named nets to distribute power and shared signals:
 
-```aelm
+```
 use std::passive::{Resistor, Capacitor}
 use std::power::{VCC, GND}
 

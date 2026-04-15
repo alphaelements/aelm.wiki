@@ -8,7 +8,7 @@ This guide covers the most frequent mistakes when writing Aelm circuits and how 
 
 **Problem**: DRC-E002 / DRC-E003 -- Power and ground pins are not connected to power/ground nets. This is the most common mistake for beginners: placing active components without wiring their supply pins.
 
-```aelm
+```
 // BAD: Missing power connections
 module Bad {
     instances {
@@ -39,7 +39,7 @@ module Good {
 
 **Problem**: Using the wrong pin names causes parse errors or unconnected-pin DRC violations. The stdlib `Resistor` uses `p1` / `p2`, but a custom part definition might use `a` / `b`.
 
-```aelm
+```
 // BAD: Wrong pin name for stdlib Resistor
 connections {
     U1.out -> R1.a       // Resistor has no pin named 'a'
@@ -57,7 +57,7 @@ connections {
 
 **Problem**: `rot:` and `place:` are instance-level hints, NOT parameters inside `()`. Putting them inside parentheses causes a parse error.
 
-```aelm
+```
 // BAD: rot inside params
 R1: Resistor(value: 10k, rot: 90)
 
@@ -71,7 +71,7 @@ R1: Resistor(value: 10k) rot: 90
 
 **Problem**: Declaring a pin with the wrong electrical type leads to DRC false positives or missed violations. For example, using `passive` for a power pin means DRC will not check power connectivity.
 
-```aelm
+```
 // BAD: Power pin declared as passive
 part BadPower {
     pins {
@@ -96,7 +96,7 @@ part GoodPower {
 
 **Problem**: DRC-E001 -- Pins that are not connected and not marked `no_connect`. This is especially common with multi-pin ICs where not all pins are used in the design.
 
-```aelm
+```
 // BAD: Unused pins left floating
 module Bad {
     instances {
@@ -126,7 +126,7 @@ module Good {
 
 **Problem**: DRC-E004 -- Two output pins connected to the same net. This creates an electrical conflict that can damage real hardware.
 
-```aelm
+```
 // BAD: Two outputs shorted
 module Bad {
     instances {
@@ -158,7 +158,7 @@ module Good {
 
 **Problem**: Component rotated the wrong way because the rotation direction is misunderstood.
 
-```aelm
+```
 // Rotation is counter-clockwise (CCW) from default orientation
 R1: Resistor(value: 10k) rot: 90    // 90 degrees CCW
 R2: Resistor(value: 10k) rot: 270   // 270 degrees CCW (= 90 CW)
@@ -170,7 +170,7 @@ R2: Resistor(value: 10k) rot: 270   // 270 degrees CCW (= 90 CW)
 
 **Problem**: Module ports declared without `side.slot` placement information lead to unpredictable pin positions when the module is used as an instance in another module.
 
-```aelm
+```
 // BAD: No placement info
 ports {
     inp: passive in
@@ -190,7 +190,7 @@ ports {
 
 **Problem**: DRC-W005 -- Labels that differ only in letter case. Aelm is case-sensitive, so `vcc` and `VCC` are different identifiers. This can cause subtle connection bugs.
 
-```aelm
+```
 // BAD: Inconsistent casing
 module Bad {
     instances {

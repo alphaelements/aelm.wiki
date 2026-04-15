@@ -50,6 +50,8 @@ module VoltageDivider {
 }
 ```
 
+![en-Circuit-Patterns example 0](images/en-Circuit-Patterns_0.svg)
+
 The output voltage is taken at the junction between R1.p2 and R2.p1. Changing the ratio of R1 to R2 changes the output voltage -- for example, R1 = 30k and R2 = 10k gives Vout = VCC / 4.
 
 ---
@@ -98,6 +100,8 @@ module LedDriver {
     }
 }
 ```
+
+![en-Circuit-Patterns example 1](images/en-Circuit-Patterns_1.svg)
 
 Current flows from VCC through R1 (which limits the current), through the LED (anode to cathode), and into ground. Always place the resistor before the LED -- the order does not affect the current but it is conventional to show it on the high side.
 
@@ -159,6 +163,8 @@ module CommonEmitter {
     }
 }
 ```
+
+![en-Circuit-Patterns example 2](images/en-Circuit-Patterns_2.svg)
 
 The input signal is applied to R_BIAS.a (AC-coupled in practice). The amplified, inverted output appears at the Q1.c node. R_E provides negative feedback that stabilizes the gain at the cost of reduced amplification.
 
@@ -226,6 +232,8 @@ module CurrentMirror {
 }
 ```
 
+![en-Circuit-Patterns example 3](images/en-Circuit-Patterns_3.svg)
+
 Q1 is diode-connected (collector tied to Q2's base). The current through Q1 sets the reference, and Q2 mirrors that current to its collector. The emitter resistor RE improves matching accuracy.
 
 ---
@@ -275,6 +283,8 @@ module RcLowPass {
     }
 }
 ```
+
+![en-Circuit-Patterns example 4](images/en-Circuit-Patterns_4.svg)
 
 The input signal enters through R1. At the junction of R1.b and C1.a, frequencies below the cutoff pass to the output while higher frequencies are shunted to ground through the capacitor. This module uses ports so it can be reused as a sub-circuit in larger designs.
 
@@ -347,6 +357,8 @@ module InvertingAmplifier {
     }
 }
 ```
+
+![en-Circuit-Patterns example 5](images/en-Circuit-Patterns_5.svg)
 
 The inverting input (INM) is a virtual ground -- the feedback loop forces it to the same voltage as the non-inverting input (INP), which is tied to ground. The input current Vin/Rin must equal the feedback current Vout/Rf, giving the gain formula.
 
@@ -427,6 +439,8 @@ module MainBoard {
     }
 }
 ```
+
+![en-Circuit-Patterns example 6](images/en-Circuit-Patterns_6.svg)
 
 The `Amplifier` module declares four ports (`inp`, `out`, `vcc`, `gnd`) that become pins when the module is instantiated. The `MainBoard` module creates two amplifier instances and wires them in cascade through a coupling resistor. Each `Amplifier` is a self-contained unit -- you can test, modify, or replace it independently.
 
