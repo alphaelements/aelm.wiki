@@ -1,0 +1,482 @@
+# DSL Module Definition
+
+> :book: [日本語版はこちら](../ja/DSL-Module-Definition)
+
+A **module** is the primary building block for circuits in Aelm. It groups component instances together, wires them up, and optionally exposes ports so the module itself can be reused as a sub-circuit inside other modules.
+
+## Overview
+
+Modules come in two flavors:
+
+- **Top-level (flat) modules** -- Stand-alone circuits with no ports. These represent a complete schematic sheet.
+- **Hierarchical modules** -- Modules that declare a `ports` block, making them usable as instances inside other modules, just like parts.
+
+Both use the same `module` keyword and the same internal syntax.
+
+## Basic Syntax
+
+A minimal module contains only an `instances` block and a `connections` block:
+
+```aelm
+module LedDriver {
+    instances {
+        R1: Resistor(value: 330)
+        D1: LED
+        PWR: VCC
+        GND1: GND
+    }
+    connections {
+        PWR.pin -> R1.p1
+        R1.p2 -> D1.a
+        D1.k -> GND1.pin
+    }
+}
+```
+
+The general structure of a module is:
+
+```aelm
+module ModuleName {
+    ports { ... }       // Optional: for hierarchical modules
+    instances { ... }   // Component instances
+    connections { ... } // Wire connections
+    nets { ... }        // Optional: named nets
+}
+```
+
+All blocks except `instances` and `connections` are optional. Blocks can appear in any order, but the conventional order shown above is recommended.
+
+## Ports Block
+
+The `ports` block declares the external interface of a module, turning it into a reusable sub-circuit. A module without ports is a top-level module and cannot be instantiated inside another module.
+
+### Syntax
+
+```aelm
+ports {
+    port_name: electrical_type direction side.slot
+}
+```
+
+Each port declaration has four components:
+
+| Component | Description | Values |
+|-----------|-------------|--------|
+| `port_name` | Unique name for the port | snake_case or UPPER |
+| `electrical_type` | Electrical classification | `passive`, `power`, `input`, `output`, `ground` |
+| `direction` | Signal direction | `in`, `out`, `inout` |
+| `side.slot` | Physical placement on the module boundary | `left.N`, `right.N`, `top.N`, `bottom.N` |
+
+### Directions
+
+- **`in`** -- Signal flows into the module (e.g., input pins, power supply)
+- **`out`** -- Signal flows out of the module (e.g., output pins)
+- **`inout`** -- Bidirectional signal (e.g., I2C data lines, passive connections)
+
+### Side and Slot Placement
+
+The `side.slot` value determines where the port appears on the module's boundary when it is rendered as a symbol. Slots use a 1-based index:
+
+```
+            top.1  top.2  top.3
+            |      |      |
+       +----+------+------+----+
+       |                       |
+left.1-+                       +-right.1
+       |                       |
+left.2-+                       +-right.2
+       |                       |
+       +----+------+------+----+
+            |      |      |
+         bottom.1 bottom.2 bottom.3
+```
+
+### Example
+
+```aelm
+module Amplifier {
+    ports {
+        inp: passive in left.1
+        out: passive out right.1
+        vcc: power in top.1
+        gnd: power in bottom.1
+    }
+    instances {
+        Q1: NPN place: (5, 8)
+        RC1: Resistor(value: 1k) place: Q1.c(0, -4)
+        RE1: Resistor(value: 100) place: Q1.e(0, 4)
+        RB1: Resistor(value: 47k) place: Q1.b(-4, 0)
+    }
+    connections {
+        inp -> RB1.p1
+        RB1.p2 -> Q1.b
+        vcc -> RC1.p1
+        RC1.p2 -> Q1.c
+        Q1.e -> RE1.p1
+        RE1.p2 -> gnd
+        Q1.c -> out
+    }
+}
+```
+
+In the `connections` block, port names can be used directly as connection endpoints (e.g., `inp -> RB1.p1`). When the module is instantiated, these ports become the pins of the instance.
+
+## Instances Block
+
+The `instances` block creates named instances of parts (or other modules) within the current module.
+
+### Basic Syntax
+
+```aelm
+instances {
+    INSTANCE_NAME: PartType
+    INSTANCE_NAME: PartType(param: value, param2: value2)
+}
+```
+
+- **`INSTANCE_NAME`** -- A unique name within the module (UPPER_SNAKE_CASE or PascalCase)
+- **`PartType`** -- The part or module to instantiate (PascalCase)
+- **Parameters** -- Override default parameter values inside parentheses
+
+```aelm
+instances {
+    R1: Resistor(value: 10k)
+    C1: Capacitor(value: 100n)
+    U1: OpAmp
+    PWR: VCC
+    GND1: GND
+}
+```
+
+### Placement Hints
+
+Placement hints control the position and orientation of each instance on the schematic grid. They are written as instance-level properties, **not** inside the parameter parentheses.
+
+```aelm
+instances {
+    Q1: NPN place: (5, 8)
+    RC1: Resistor(value: 1k)
+        place: Q1.c(0, -4)
+        rot: 90
+}
+```
+
+All placement hints are optional. When omitted, the layout engine determines position and orientation automatically.
+
+#### `place: (x, y)` -- Absolute Placement
+
+Positions the instance at grid coordinates `(x, y)`:
+
+```aelm
+instances {
+    Q1: NPN place: (5, 8)
+    PWR: VCC place: (5, 1)
+    GND1: GND place: (5, 15)
+}
+```
+
+#### `place: Instance.pin(dx, dy)` -- Pin-Relative Placement
+
+Positions the instance relative to another instance's pin, with an offset `(dx, dy)`:
+
+```aelm
+instances {
+    Q1: NPN place: (5, 8)
+    RC1: Resistor place: Q1.c(0, -4)    // 4 grid units above Q1's collector
+    R_BIAS: Resistor place: Q1.b(-2, 0) // 2 grid units left of Q1's base
+}
+```
+
+This keeps related components visually close and maintains relative positions when the anchor instance moves.
+
+#### `anchor: pin_name` -- Anchor Pin
+
+By default, an instance is placed by its origin. The `anchor` hint changes which pin is used as the reference point for placement:
+
+```aelm
+instances {
+    R1: Resistor(value: 10k)
+        place: (10, 5)
+        anchor: p2     // p2 is placed at (10, 5), not the origin
+}
+```
+
+#### `rot: degrees` -- Rotation
+
+Rotates the instance by `0`, `90`, `180`, or `270` degrees (clockwise):
+
+```aelm
+instances {
+    R1: Resistor(value: 10k)
+        place: (5, 5)
+        rot: 90         // Rotated 90 degrees clockwise (vertical)
+    R2: Resistor(value: 4.7k)
+        place: (10, 5)
+        rot: 270        // Rotated 270 degrees clockwise
+}
+```
+
+#### `mirror: axis` -- Mirror
+
+Mirrors (flips) the instance along an axis:
+
+- `mirror: horizontal` -- Flip left-to-right
+- `mirror: vertical` -- Flip top-to-bottom
+- `mirror: both` -- Flip both axes (equivalent to 180-degree rotation with mirroring)
+
+```aelm
+instances {
+    Q1: PNP
+        place: (5, 8)
+        mirror: horizontal  // Flip horizontally for PNP convention
+}
+```
+
+#### Combining Hints
+
+Multiple hints can be combined on a single instance. Order does not matter:
+
+```aelm
+instances {
+    Q1: NPN place: (5, 8)
+    RC1: Resistor(value: 1k)
+        place: Q1.c(0, -4)
+        rot: 90
+        anchor: p1
+    Q2: PNP
+        place: (15, 8)
+        rot: 180
+        mirror: horizontal
+}
+```
+
+## Connections Block
+
+The `connections` block wires pins and ports together using the `->` operator:
+
+```aelm
+connections {
+    PWR.pin -> R1.p1
+    R1.p2 -> Q1.c
+    Q1.e -> GND1.pin
+    port_name -> R1.p1     // Connect a module port
+}
+```
+
+For the full connection syntax -- including chained connections, bus wiring, and net labels -- see [DSL Connections](DSL-Connections).
+
+## Nets Block
+
+The `nets` block declares named nets with optional electrical type classification. Named nets provide explicit labeling for important signals, making schematics more readable.
+
+```aelm
+nets {
+    vbus: power
+    data_line: bidirectional
+    clk: signal
+}
+```
+
+Named nets can be referenced in the `connections` block to tie multiple pins to the same logical signal without drawing a direct wire between them:
+
+```aelm
+module PowerDistribution {
+    instances {
+        REG1: Regulator place: (5, 5)
+        C1: Capacitor(value: 100n) place: (10, 5)
+        C2: Capacitor(value: 10u) place: (15, 5)
+    }
+    nets {
+        vbus: power
+    }
+    connections {
+        REG1.out -> vbus
+        vbus -> C1.p1
+        vbus -> C2.p1
+    }
+}
+```
+
+## Hierarchical Design
+
+A module with a `ports` block can be instantiated inside another module, just like a part. This enables hierarchical circuit design where complex circuits are composed from simpler, reusable sub-circuits.
+
+### Using a Module as an Instance
+
+```aelm
+module Amplifier {
+    ports {
+        inp: passive in left.1
+        out: passive out right.1
+        vcc: power in top.1
+        gnd: power in bottom.1
+    }
+    instances {
+        Q1: NPN place: (5, 8)
+        RC1: Resistor(value: 1k) place: Q1.c(0, -4)
+        RB1: Resistor(value: 47k) place: Q1.b(-4, 0)
+    }
+    connections {
+        inp -> RB1.p1
+        RB1.p2 -> Q1.b
+        vcc -> RC1.p1
+        RC1.p2 -> Q1.c
+        Q1.c -> out
+    }
+}
+
+module MainBoard {
+    instances {
+        AMP1: Amplifier place: (5, 8)
+        AMP2: Amplifier place: (15, 8)
+        PWR: VCC place: (10, 1)
+        GND1: GND place: (10, 20)
+    }
+    connections {
+        PWR.pin -> AMP1.vcc
+        PWR.pin -> AMP2.vcc
+        AMP1.gnd -> GND1.pin
+        AMP2.gnd -> GND1.pin
+        AMP1.out -> AMP2.inp
+    }
+}
+```
+
+### Port-to-Pin Mapping
+
+When a module is instantiated, its ports become the pins of the instance. In the example above, `AMP1.out` refers to the `out` port of the `Amplifier` module. The connection `AMP1.out -> AMP2.inp` wires the output of the first amplifier to the input of the second.
+
+### Drill-Down in the Editor
+
+In the VSCode editor, you can drill down into a module instance to view and edit its internal circuit. Double-clicking a hierarchical instance opens the sub-circuit in a new editor tab, showing the inner schematic with its own instances and connections.
+
+## Complete Examples
+
+### Example 1: Simple Flat Module (LED Driver)
+
+A top-level module with no ports -- a complete, standalone circuit:
+
+```aelm
+use std::passive::Resistor
+use std::semiconductor::LED
+use std::power::{VCC, GND}
+
+module LedDriver {
+    instances {
+        R1: Resistor(value: 330) place: (5, 5) rot: 90
+        D1: LED place: R1.p2(0, 3)
+        PWR: VCC place: (5, 1)
+        GND1: GND place: (5, 12)
+    }
+    connections {
+        PWR.pin -> R1.p1
+        R1.p2 -> D1.a
+        D1.k -> GND1.pin
+    }
+}
+```
+
+### Example 2: Hierarchical Module (Amplifier as Sub-Circuit)
+
+A reusable amplifier module used twice in a main board:
+
+```aelm
+use std::passive::Resistor
+use std::semiconductor::NPN
+use std::power::{VCC, GND}
+
+/// Common-emitter amplifier stage
+module Amplifier {
+    ports {
+        inp: passive in left.1
+        out: passive out right.1
+        vcc: power in top.1
+        gnd: power in bottom.1
+    }
+    instances {
+        Q1: NPN place: (5, 8)
+        RC1: Resistor(value: 1k)
+            place: Q1.c(0, -4) rot: 90
+        RE1: Resistor(value: 100)
+            place: Q1.e(0, 4) rot: 90
+        RB1: Resistor(value: 47k)
+            place: Q1.b(-4, 0)
+    }
+    connections {
+        inp -> RB1.p1
+        RB1.p2 -> Q1.b
+        vcc -> RC1.p1
+        RC1.p2 -> Q1.c
+        Q1.e -> RE1.p1
+        RE1.p2 -> gnd
+        Q1.c -> out
+    }
+}
+
+/// Two-stage amplifier board
+module MainBoard {
+    instances {
+        AMP1: Amplifier place: (5, 10)
+        AMP2: Amplifier place: (20, 10)
+        PWR: VCC place: (12, 1)
+        GND1: GND place: (12, 20)
+    }
+    connections {
+        PWR.pin -> AMP1.vcc
+        PWR.pin -> AMP2.vcc
+        AMP1.gnd -> GND1.pin
+        AMP2.gnd -> GND1.pin
+        AMP1.out -> AMP2.inp
+    }
+}
+```
+
+### Example 3: Module with Nets
+
+Using named nets to distribute power and shared signals:
+
+```aelm
+use std::passive::{Resistor, Capacitor}
+use std::power::{VCC, GND}
+
+module PoweredSensorArray {
+    instances {
+        REG1: Regulator place: (5, 5)
+        C_IN: Capacitor(value: 10u) place: (2, 8)
+        C_OUT: Capacitor(value: 100n) place: (8, 8)
+        S1: TemperatureSensor place: (15, 5)
+        S2: TemperatureSensor place: (15, 12)
+        R_PULL: Resistor(value: 4.7k) place: (12, 2)
+        GND1: GND place: (10, 18)
+    }
+    nets {
+        v_reg: power
+        sensor_bus: bidirectional
+    }
+    connections {
+        REG1.out -> v_reg
+        C_IN.p1 -> REG1.in
+        C_IN.p2 -> GND1.pin
+        C_OUT.p1 -> v_reg
+        C_OUT.p2 -> GND1.pin
+        v_reg -> S1.vcc
+        v_reg -> S2.vcc
+        v_reg -> R_PULL.p1
+        R_PULL.p2 -> sensor_bus
+        S1.data -> sensor_bus
+        S2.data -> sensor_bus
+        S1.gnd -> GND1.pin
+        S2.gnd -> GND1.pin
+    }
+}
+```
+
+---
+
+## See Also
+
+- [DSL Overview](DSL-Overview) -- Language overview and file types
+- [Getting Started](Getting-Started) -- Quick start guide
+- [Part Definition](DSL-Part-Definition) -- Defining custom parts
+- [Connections](DSL-Connections) -- Full connection syntax reference
+- [Placement Hints](DSL-Placement-Hints) -- Detailed placement hint reference

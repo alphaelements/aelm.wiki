@@ -1,0 +1,73 @@
+**[Home](Home)**
+
+---
+
+**English**
+
+* Getting Started
+  * [Quick Start](en/Getting-Started)
+* DSL Reference
+  * [Overview](en/DSL-Overview)
+  * [Part Definition](en/DSL-Part-Definition)
+  * [Module Definition](en/DSL-Module-Definition)
+  * [Connections](en/DSL-Connections)
+  * [Placement Hints](en/DSL-Placement-Hints)
+  * [Expressions & Values](en/DSL-Expressions-Values)
+  * [Project Config](en/DSL-Project-Config)
+* Style Reference
+  * [Style System](en/Style-Reference)
+* Standard Library
+  * [Parts Catalog](en/Stdlib-Parts)
+  * [Symbol Templates](en/Stdlib-Symbols)
+* Design Rules
+  * [DRC Rules](en/DRC-Rules)
+* Editor Reference
+  * [Overview](en/Editor-Overview)
+  * [Viewport](en/Editor-Viewport)
+  * [Components](en/Editor-Components)
+  * [Wiring](en/Editor-Wiring)
+  * [Commands](en/Editor-Commands)
+  * [LSP Features](en/Editor-LSP)
+  * [Markdown Preview](en/Editor-Markdown-Preview)
+* CLI Reference
+  * [Commands](en/CLI-Reference)
+  * [Apply Commands](en/CLI-Apply-Commands)
+* Guides
+  * [Circuit Patterns](en/Circuit-Patterns)
+  * [Common Mistakes](en/Common-Mistakes)
+
+---
+
+**日本語**
+
+* はじめに
+  * [クイックスタート](ja/Getting-Started)
+* DSLリファレンス
+  * [概要](ja/DSL-Overview)
+  * [部品定義](ja/DSL-Part-Definition)
+  * [モジュール定義](ja/DSL-Module-Definition)
+  * [接続](ja/DSL-Connections)
+  * [配置ヒント](ja/DSL-Placement-Hints)
+  * [式と値](ja/DSL-Expressions-Values)
+  * [プロジェクト設定](ja/DSL-Project-Config)
+* スタイルリファレンス
+  * [スタイルシステム](ja/Style-Reference)
+* 標準ライブラリ
+  * [部品カタログ](ja/Stdlib-Parts)
+  * [シンボルテンプレート](ja/Stdlib-Symbols)
+* 設計ルール
+  * [DRCルール](ja/DRC-Rules)
+* エディタリファレンス
+  * [概要](ja/Editor-Overview)
+  * [ビューポート](ja/Editor-Viewport)
+  * [コンポーネント](ja/Editor-Components)
+  * [配線](ja/Editor-Wiring)
+  * [コマンド](ja/Editor-Commands)
+  * [LSP機能](ja/Editor-LSP)
+  * [Markdownプレビュー](ja/Editor-Markdown-Preview)
+* CLIリファレンス
+  * [コマンド](ja/CLI-Reference)
+  * [Applyコマンド](ja/CLI-Apply-Commands)
+* ガイド
+  * [回路パターン](ja/Circuit-Patterns)
+  * [よくある間違い](ja/Common-Mistakes)
