@@ -4,7 +4,7 @@
 
 ## Overview
 
-Apply commands modify `.aelm` and `.astyle` files programmatically. These are primarily debug tools used internally by the editor's reverse sync engine, but can be useful for scripting and automation.
+Apply commands modify `.aelm` files programmatically. These are primarily debug tools used internally by the editor's reverse sync engine, but can be useful for scripting and automation. As of #133, these commands never touch `.astyle`.
 
 All apply commands modify files in-place. Use with version control.
 
@@ -25,7 +25,7 @@ aelm apply-move input.aelm instance_name x y
 | `x` | X coordinate in mm (auto-snapped to 2.54mm grid) |
 | `y` | Y coordinate in mm (auto-snapped to 2.54mm grid) |
 
-Modifies the `.astyle` file (position property). Coordinates are automatically snapped to the 2.54mm grid.
+Modifies the `place:` inline hint in the `.aelm` file (#133). When the instance has no `place:` hint, a new one is inserted; otherwise the existing value is updated. Coordinates are automatically snapped to the 2.54mm grid. The co-located `.astyle` file is never modified.
 
 ### `apply-lock`
 
@@ -49,6 +49,8 @@ Lock levels:
 | `layout_locked` | Position is locked |
 | `route_locked` | Position and routing are locked |
 | `full_locked` | Fully locked (no modifications) |
+
+Modifies the `lock:` inline hint in the `.aelm` file (#133). `unlocked` removes the hint instead of writing a redundant annotation. The co-located `.astyle` file is never modified.
 
 ### `apply-rotate`
 

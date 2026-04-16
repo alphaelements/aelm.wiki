@@ -110,6 +110,25 @@ Q2: PNP place: (8, 3) mirror: horizontal
 U1: OpAmp place: (12, 10) mirror: vertical
 ```
 
+## 7a. ロックレベル
+
+`lock:` はレイアウトエンジンがインスタンスをどこまで移動可能かを制御します。ロックは構造情報（配置を制約する）のため、見た目を扱う `.astyle` ではなく `.aelm` 側に記述します（#133）。
+
+```
+R1: Resistor place: (5, 3) lock: layout_locked
+Q1: NPN   place: (12, 8) rot: 90 lock: full_locked
+```
+
+| 値 | 挙動 |
+|-----|------|
+| `unlocked`（デフォルト） | 力指向レイアウトとグリッドスナップが通常どおり適用 |
+| `group_locked` | グループ内の相対位置を保持 |
+| `layout_locked` | 絶対位置を保持、ルーティングは移動可能 |
+| `route_locked` | レイアウトに加えてルーティングセグメントもロック |
+| `full_locked` | 完全に不変 |
+
+`unlocked` の場合はヒント自体を省略します。`aelm apply-lock <file> <instance> unlocked` を実行するとヒントが削除され、冗長な注釈が残りません。
+
 ## 8. 変換順序
 
 `mirror:` と `rot:` の両方が指定された場合、**ミラーが先に適用**され、次に回転が適用されます。これはほとんどのEDAツールで使用される慣例と一致します。

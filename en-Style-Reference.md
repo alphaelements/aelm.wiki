@@ -160,8 +160,9 @@ These properties apply to component selectors (`*`, type, and ID):
 | `font_size` | length | Text size for component labels |
 | `font_color` | color | Text color for component labels |
 | `visible` | boolean | Toggle component visibility |
-| `position` | tuple | Position in grid coordinates (for reverse sync) |
 | `rotation` | integer | Rotation in degrees (0, 90, 180, 270) |
+
+> **Deprecated (#133)**: `position:` and `lock_level:` used to be accepted on `#Id` selectors for reverse sync. They are now replaced by the `.aelm` inline hints `place:` and `lock:` respectively. Writing them in `.astyle` emits warnings W051 / W052 and has no effect on layout.
 
 ### Pseudo-Element Properties
 

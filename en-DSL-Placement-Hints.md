@@ -110,6 +110,25 @@ Q2: PNP place: (8, 3) mirror: horizontal
 U1: OpAmp place: (12, 10) mirror: vertical
 ```
 
+## 7a. Lock Level
+
+`lock:` controls how aggressively the layout engine can move an instance. Lock state is structural (it constrains placement), so it lives in the `.aelm` source — not in `.astyle`, which is reserved for visual properties (#133).
+
+```
+R1: Resistor place: (5, 3) lock: layout_locked
+Q1: NPN   place: (12, 8) rot: 90 lock: full_locked
+```
+
+| Value | Behaviour |
+|-------|-----------|
+| `unlocked` (default) | Force-directed layout and grid snap apply normally |
+| `group_locked` | Relative positions within a group are preserved |
+| `layout_locked` | Absolute position is preserved; routing may still move |
+| `route_locked` | Routing segments are locked in addition to layout |
+| `full_locked` | Completely immutable |
+
+Omit the hint for the default `unlocked` case. Running `aelm apply-lock <file> <instance> unlocked` removes an existing hint rather than writing a redundant annotation.
+
 ## 8. Transformation Order
 
 When both `mirror:` and `rot:` are specified, **mirror is applied first**, then rotation. This matches the convention used by most EDA tools.
