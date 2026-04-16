@@ -87,12 +87,12 @@ Target schematic-level visual elements that are not components. These are bare k
 
 When multiple rules target the same element, the cascade order determines which properties take effect. Higher priority wins:
 
-1. **Inline style** (`style { ... }`) -- highest priority
-2. **ID selector** (`#R1`) -- high priority
-3. **Type selector** (`Resistor`) -- medium priority
-4. **Universal selector** (`*`) -- low priority
-5. **Pseudo-element defaults** -- lowest priority (built-in theme defaults)
+1. **Instance inline style** (`style { ... }`) -- highest priority
+2. **Module style** (`module { style { ... } }`) -- high priority (overrides external `.astyle` for same selector)
+3. **External `.astyle` file** -- standard priority
+4. **Pseudo-element defaults** -- lowest priority (built-in theme defaults)
 
+Within each level, selector specificity determines priority: ID selector > Type selector > Universal selector.
 If two rules have the same specificity, the later rule in the file wins.
 
 ## Inline Styles

@@ -38,6 +38,7 @@ The general structure of a module is:
 ```
 module ModuleName {
     ports { ... }       // Optional: for hierarchical modules
+    style { ... }       // Optional: embedded styles
     instances { ... }   // Component instances
     connections { ... } // Wire connections
     nets { ... }        // Optional: named nets
@@ -45,6 +46,44 @@ module ModuleName {
 ```
 
 All blocks except `instances` and `connections` are optional. Blocks can appear in any order, but the conventional order shown above is recommended.
+
+## Style Block
+
+The `style` block lets you embed `.astyle`-compatible CSS-like rules directly inside a module. This eliminates the need for an external `.astyle` file, which is especially useful for Markdown embeds.
+
+### Syntax
+
+```
+module MyCircuit {
+    style {
+        * {
+            stroke_color: #333333;
+        }
+        Resistor {
+            stroke_color: #0000ff;
+        }
+        #R1 {
+            opacity: 0.6;
+        }
+    }
+    instances { ... }
+    connections { ... }
+}
+```
+
+### Selectors
+
+Three selector types are supported in module style blocks:
+
+| Selector | Syntax | Description |
+|----------|--------|-------------|
+| Universal | `*` | Matches all components in the module |
+| Type | `Resistor` | Matches all instances of a specific part type |
+| ID | `#R1` | Matches a specific instance |
+
+### Cascade Priority
+
+Module styles take priority over external `.astyle` files for the same selector. See [Style Reference](Style-Reference) cascade order for details.
 
 ## Ports Block
 
