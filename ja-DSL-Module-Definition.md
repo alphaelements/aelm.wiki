@@ -232,6 +232,26 @@ instances {
 }
 ```
 
+#### `style { ... }` -- インラインスタイル
+
+インスタンスに直接スタイルプロパティを適用します。外部 `.astyle` ファイルを使わずに、色、線幅、透明度などを指定できます。インラインスタイルはカスケードで最高優先度を持ちます。
+
+```
+instances {
+    R1: Resistor(value: 10k) style {
+        stroke_color: #ff0000;
+        stroke_width: 0.3mm;
+    }
+    R2: Resistor(value: 4.7k) style {
+        opacity: 0.5;
+    }
+}
+```
+
+プロパティ構文は `.astyle` と同一で、セミコロンで区切ります。使用可能なプロパティについては [スタイルリファレンス](Style-Reference) を参照してください。
+
+Markdown 埋め込み（` ```aelm ` コードブロック）では外部スタイルファイルを参照できないため、インラインスタイルが唯一のスタイル指定方法です。
+
 #### ヒントの組み合わせ
 
 複数のヒントを1つのインスタンスに組み合わせることができます。順序は問いません：
@@ -247,6 +267,12 @@ instances {
         place: (15, 8)
         rot: 180
         mirror: horizontal
+    R1: Resistor(value: 10k)
+        place: (10, 5)
+        rot: 90
+        style {
+            stroke_color: #ff0000;
+        }
 }
 ```
 

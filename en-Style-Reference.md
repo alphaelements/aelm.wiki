@@ -87,12 +87,63 @@ Target schematic-level visual elements that are not components. These are bare k
 
 When multiple rules target the same element, the cascade order determines which properties take effect. Higher priority wins:
 
-1. **ID selector** (`#R1`) -- highest priority
-2. **Type selector** (`Resistor`) -- medium priority
-3. **Universal selector** (`*`) -- low priority
-4. **Pseudo-element defaults** -- lowest priority (built-in theme defaults)
+1. **Inline style** (`style { ... }`) -- highest priority
+2. **ID selector** (`#R1`) -- high priority
+3. **Type selector** (`Resistor`) -- medium priority
+4. **Universal selector** (`*`) -- low priority
+5. **Pseudo-element defaults** -- lowest priority (built-in theme defaults)
 
 If two rules have the same specificity, the later rule in the file wins.
+
+## Inline Styles
+
+You can apply styles directly on an instance definition using a `style { ... }` block, without needing an external `.astyle` file. Inline styles have the highest cascade priority, overriding even ID selectors.
+
+### Syntax
+
+```
+R1: Resistor(value: 10k) style {
+    stroke_color: #ff0000;
+    stroke_width: 0.3mm;
+}
+```
+
+The `style { ... }` block is written as an instance-level property, similar to placement hints (`place:`, `rot:`, `mirror:`). It can be combined with other hints:
+
+```
+R1: Resistor(value: 10k) rot: 90 place: (5, 3) style {
+    stroke_color: #ff0000;
+    opacity: 0.6;
+}
+```
+
+### Property Syntax
+
+Inline style property syntax is identical to `.astyle` files. Each property ends with a semicolon:
+
+```
+style {
+    property_name: value;
+}
+```
+
+See the "Component Properties" section below for available properties and value types.
+
+### Use Cases
+
+Inline styles are particularly useful for:
+
+- **Markdown embeds**: In ` ```aelm ` code blocks, external `.astyle` files cannot be referenced, making inline styles the only way to specify styles
+- **Single component highlighting**: When you want a specific instance to stand out in a different color
+- **Prototyping**: Quickly trying styles without creating an external file
+
+### Choosing Between Inline and `.astyle`
+
+| Use Case | Recommended Approach |
+|----------|---------------------|
+| Project-wide theme | `.astyle` file |
+| Specific instance highlighting | Inline style or `.astyle` ID selector |
+| Markdown embeds | Inline style (only option) |
 
 ## Properties
 

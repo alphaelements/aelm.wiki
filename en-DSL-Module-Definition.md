@@ -232,6 +232,26 @@ instances {
 }
 ```
 
+#### `style { ... }` -- Inline Styles
+
+Apply style properties directly on an instance without using an external `.astyle` file. You can specify colors, line widths, opacity, and more. Inline styles have the highest cascade priority.
+
+```
+instances {
+    R1: Resistor(value: 10k) style {
+        stroke_color: #ff0000;
+        stroke_width: 0.3mm;
+    }
+    R2: Resistor(value: 4.7k) style {
+        opacity: 0.5;
+    }
+}
+```
+
+Property syntax is identical to `.astyle` files, with semicolons separating declarations. See [Style Reference](Style-Reference) for available properties.
+
+In Markdown embeds (` ```aelm ` code blocks), external style files cannot be referenced, so inline styles are the only way to specify styles.
+
 #### Combining Hints
 
 Multiple hints can be combined on a single instance. Order does not matter:
@@ -247,6 +267,12 @@ instances {
         place: (15, 8)
         rot: 180
         mirror: horizontal
+    R1: Resistor(value: 10k)
+        place: (10, 5)
+        rot: 90
+        style {
+            stroke_color: #ff0000;
+        }
 }
 ```
 
