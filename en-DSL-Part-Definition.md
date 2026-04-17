@@ -393,6 +393,24 @@ Write `U1: LM358 expand: false` on an instance to render the whole package as a 
 
 This is useful for documentation drawings, for circuits where the reader cares about the physical package, and for parts whose hand-drawn convention is a single block (logic gate ICs, connectors).
 
+### Per-Unit Placement Overrides (#137)
+
+Attach a trailing `{ Suffix: hints ... }` block to a multi-unit instance to place each unit independently. The entry's hints (`place:`, `rot:`, `mirror:`, `lock:`) replace the parent instance's hints for the targeted unit only. Units not listed inherit the parent values.
+
+```
+module M {
+    instances {
+        U1: LM358 {
+            A:    place: (0, 0)
+            B:    place: (0, 10) rot: 180
+            _PWR: place: (10, 5)
+        }
+    }
+}
+```
+
+Without the block, all expanded units share the parent's `place:` / `rot:` / `mirror:` / `lock:` (or none, in which case force-directed layout arranges them). The block is ignored when `expand: false`.
+
 ## 9. Complete Examples
 
 ### Simple Passive -- Resistor
