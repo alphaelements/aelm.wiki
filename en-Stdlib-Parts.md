@@ -622,6 +622,78 @@ module inverting_amp {
 
 ---
 
+### LM358 — Dual Operational Amplifier
+
+```
+part LM358 {
+    pins {
+        out_a: output @1
+        inm_a: input @2
+        inp_a: input @3
+        gnd: ground @4
+        inp_b: input @5
+        inm_b: input @6
+        out_b: output @7
+        vcc: power @8
+    }
+    symbol: op_amp
+    units {
+        A {
+            pins: [out_a, inm_a, inp_a, vcc, gnd]
+            symbol: op_amp
+        }
+        B {
+            pins: [out_b, inm_b, inp_b, vcc, gnd]
+            symbol: op_amp
+        }
+    }
+    footprints {
+        default: "SOIC-8"
+        alternatives: ["DIP-8"]
+    }
+}
+```
+
+**Pinout**
+
+| Pin      | Direction | Pad | Description                |
+|----------|-----------|-----|----------------------------|
+| `out_a`  | output    | @1  | Channel A output           |
+| `inm_a`  | input     | @2  | Channel A inverting input  |
+| `inp_a`  | input     | @3  | Channel A non-inverting    |
+| `gnd`    | ground    | @4  | Shared ground              |
+| `inp_b`  | input     | @5  | Channel B non-inverting    |
+| `inm_b`  | input     | @6  | Channel B inverting input  |
+| `out_b`  | output    | @7  | Channel B output           |
+| `vcc`    | power     | @8  | Shared positive supply     |
+
+**Units** — `vcc` and `gnd` are listed under both units so they fan out to each
+unit's symbol (see [DSL Part Definition §8](en-DSL-Part-Definition.md#8-units-block)).
+
+**Usage**
+
+```
+use std::ic::LM358
+
+module dual_inverter {
+    instances {
+        U1: LM358
+        R_IN_A: Resistor(value: 10k)
+        R_FB_A: Resistor(value: 100k)
+    }
+    connections {
+        R_IN_A.p2 -> U1.inm_a
+        U1.out_a -> R_FB_A.p1
+        R_FB_A.p2 -> U1.inm_a
+    }
+}
+```
+
+`U1` is drawn as **two** op-amp symbols labelled `U1A` and `U1B`. Connections
+touching `U1.vcc` or `U1.gnd` automatically reach both units.
+
+---
+
 ## Connectors (`connector.alib`)
 
 ### Connector2
@@ -768,6 +840,7 @@ module power_example {
 | NMOS         | `std::semiconductor::NMOS`     | --                   | 3    | `transistor_nmos` |
 | PMOS         | `std::semiconductor::PMOS`     | --                   | 3    | `transistor_pmos` |
 | OpAmp        | `std::ic::OpAmp`               | --                   | 5    | `op_amp`          |
+| LM358        | `std::ic::LM358`               | units A/B            | 8    | `op_amp` (×2)     |
 | Connector2   | `std::connector::Connector2`   | --                   | 2    | `connector(2)`    |
 | Connector4   | `std::connector::Connector4`   | --                   | 4    | `connector(4)`    |
 | VCC          | `std::power::VCC`              | --                   | 1    | `power_flag`      |

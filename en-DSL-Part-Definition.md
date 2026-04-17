@@ -350,9 +350,17 @@ part DualOpAmp {
 
 ### How Units Render
 
-- Each unit is placed independently on the schematic as a separate symbol.
-- Shared pins (power, ground) are attached to the first unit or shown as separate power symbols.
-- Instance naming: if the instance is `U1`, the units appear as `U1A` and `U1B`.
+- Each unit is placed independently on the schematic as a separate symbol (`U1A`, `U1B`, …).
+- Every pin listed in a unit's `pins: [ ... ]` array is drawn on that unit's symbol. There is no special case for power or ground — the user controls assignment.
+- A pin listed under multiple units (e.g. `vcc` in both `A` and `B`) fans out: both unit symbols draw the pin, and a single connection on `U1.vcc` is rewritten into one connection per unit (`U1A.vcc` and `U1B.vcc`). This is the standard pattern for shared rails.
+- A pin listed under no unit is not drawn on any unit symbol. A connection targeting that pin stays on the original `U1` instance name and produces a warning; fix the part definition to assign the pin to at least one unit.
+- Each unit may use a different `symbol:` template (e.g. for hybrid packages mixing gate shapes).
+- `rotation`, `mirror`, `lock`, `style { ... }` inline properties, and DRC suppressions on the parent instance propagate to every unit.
+- Placement hints (`place: pin_relative(U1.out_a)`) resolve to the unit that owns the referenced pin. Targeting a shared-pin anchor is ambiguous and rejected at layout time.
+
+### Instance Naming
+
+An instance declared as `U1: LM358` becomes `U1A` and `U1B` in layout and SVG output. The original reference designator (`U1`) and the suffix (`A`, `B`) are preserved in the layout result's `unit_mapping` field so downstream tools (netlist export, PCB back-annotation) can collapse the units back to a single package.
 
 ## 9. Complete Examples
 
