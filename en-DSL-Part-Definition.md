@@ -377,7 +377,7 @@ The earlier `pins: [part_pin_1, part_pin_2, ...]` array form is still accepted b
 
 - Each unit is placed independently on the schematic as a separate symbol (`U1A`, `U1B`, …).
 - Every pin declared by the unit (via the mapping form, or the legacy list) is drawn on that unit's symbol. There is no special case for power or ground — the user controls assignment.
-- A pin listed under multiple units (e.g. `vcc` in both `A` and `B`) fans out: both unit symbols draw the pin, and a single connection on `U1.vcc` is rewritten into one connection per unit (`U1A.vcc` and `U1B.vcc`). This is the standard pattern for shared rails.
+- Every part pin must belong to **exactly one** unit. Assigning the same part pin to two units is an error (`E-UNITS-DUPLICATE-PIN-ASSIGNMENT`). Shared rails (VCC/GND) should be modeled as a dedicated power-block unit with its own symbol (see the future `op_amp_signal` / `op_amp_power` split pattern tracked by #138).
 - A pin listed under no unit is not drawn on any unit symbol. A connection targeting that pin stays on the original `U1` instance name and produces a warning; fix the part definition to assign the pin to at least one unit.
 - Each unit may use a different `symbol:` template (e.g. for hybrid packages mixing gate shapes).
 - `rotation`, `mirror`, `lock`, `style { ... }` inline properties, and DRC suppressions on the parent instance propagate to every unit.

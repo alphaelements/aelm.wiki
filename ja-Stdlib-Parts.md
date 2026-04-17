@@ -653,8 +653,8 @@ part LM358 {
                 inp: inp_b
                 inm: inm_b
                 out: out_b
-                vcc: vcc
-                vee: gnd
+                // vcc/gnd は unit A 側に載せる。part pin は 1 ユニットに
+                // のみ属する。専用の power-block unit は #138 で導入予定。
             }
             symbol: op_amp
         }
@@ -679,7 +679,7 @@ part LM358 {
 | `out_b`  | output  | @7     | チャンネル B 出力           |
 | `vcc`    | power   | @8     | 共有電源（正側）            |
 
-**ユニット** — `vcc` と `gnd` は両方のユニットに列挙しているため、各ユニットのシンボルに fan-out されます。詳細は [DSL Part Definition §8](ja-DSL-Part-Definition.md#8-ユニットブロック)。
+**ユニット** — 共有の VCC/GND は現状 unit A 側に配置。各 part ピンはちょうど 1 つのユニットに所属します (詳細は [DSL Part Definition §8](ja-DSL-Part-Definition.md#8-ユニットブロック))。専用の `op_amp_signal` / `op_amp_power` 分離は #138 で対応予定です。
 
 **使用例**
 
@@ -700,7 +700,7 @@ module dual_inverter {
 }
 ```
 
-`U1` は **2 つ** のオペアンプシンボル `U1A` と `U1B` として描画されます。`U1.vcc` や `U1.gnd` への接続は自動的に両方のユニットに到達します。
+`U1` は **2 つ** のオペアンプシンボル `U1A` と `U1B` として描画されます。`U1.vcc` / `U1.gnd` は供給ピンを保持しているユニット (現状 unit A) に解決されます。#138 で専用の power-block unit に移す予定です。
 
 ---
 

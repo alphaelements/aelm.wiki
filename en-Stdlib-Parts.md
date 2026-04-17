@@ -653,8 +653,9 @@ part LM358 {
                 inp: inp_b
                 inm: inm_b
                 out: out_b
-                vcc: vcc
-                vee: gnd
+                // vcc/gnd are carried by unit A; a part pin must belong to
+                // exactly one unit. A dedicated power-block unit is tracked
+                // by #138.
             }
             symbol: op_amp
         }
@@ -679,8 +680,7 @@ part LM358 {
 | `out_b`  | output    | @7  | Channel B output           |
 | `vcc`    | power     | @8  | Shared positive supply     |
 
-**Units** — `vcc` and `gnd` are listed under both units so they fan out to each
-unit's symbol (see [DSL Part Definition §8](en-DSL-Part-Definition.md#8-units-block)).
+**Units** — Unit A carries the shared VCC/GND supply pins for now; unit B is signal-only. Each part pin belongs to exactly one unit (see [DSL Part Definition §8](en-DSL-Part-Definition.md#8-units-block)). A dedicated `op_amp_signal` / `op_amp_power` split is tracked by issue #138.
 
 **Usage**
 
@@ -701,8 +701,7 @@ module dual_inverter {
 }
 ```
 
-`U1` is drawn as **two** op-amp symbols labelled `U1A` and `U1B`. Connections
-touching `U1.vcc` or `U1.gnd` automatically reach both units.
+`U1` is drawn as **two** op-amp symbols labelled `U1A` and `U1B`. `U1.vcc` / `U1.gnd` resolve to whichever unit carries the supply pin (unit A in the current stdlib). After #138 these will move to a dedicated power-block unit.
 
 ---
 
