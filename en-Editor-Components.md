@@ -13,9 +13,11 @@ When a schematic is open in the Aelm editor, you can interact with placed compon
 
 - The component is highlighted on the canvas with a selection outline.
 - The text editor navigates to the corresponding instance line in the `.aelm` source (diagram-to-code).
-- In side-by-side mode, the code editor scrolls to and highlights the instance declaration.
+- In side-by-side mode, the code editor scrolls to and highlights the instance declaration with a subtle background color.
 
-This makes it easy to find the source definition of any component you see on the schematic.
+Conversely, when the **cursor in the code editor** lands inside an instance declaration line, the canvas highlights that component automatically (code-to-diagram sync).
+
+This bidirectional highlight makes it easy to keep canvas and source in lock-step while you read or edit a schematic.
 
 ## 3. Double-Click (Drill Down)
 

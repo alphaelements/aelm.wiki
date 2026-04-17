@@ -32,8 +32,11 @@ Wires follow **Manhattan-style routing** (horizontal and vertical segments only)
 
 **Click** on a wire segment to select it:
 
-- The **entire net** is highlighted -- all connected wire segments belonging to the same electrical net.
+- The clicked **connection** is highlighted with a bright stroke.
+- Other connections in the **same net** are dimmed so the selected connection stands out (per-connection feedback for delete and waypoint operations).
 - Connection endpoints are shown with markers to indicate which pins are connected.
+- The text editor scrolls to the matching `connections` block line and highlights it with a subtle background color (diagram-to-code).
+- Conversely, when the cursor in the code editor lands inside a connection statement, the canvas highlights that wire automatically (code-to-diagram).
 
 ## 5. Deleting Wires
 
