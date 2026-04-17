@@ -639,11 +639,23 @@ part LM358 {
     symbol: op_amp
     units {
         A {
-            pins: [out_a, inm_a, inp_a, vcc, gnd]
+            pins: {
+                inp: inp_a
+                inm: inm_a
+                out: out_a
+                vcc: vcc
+                vee: gnd
+            }
             symbol: op_amp
         }
         B {
-            pins: [out_b, inm_b, inp_b, vcc, gnd]
+            pins: {
+                inp: inp_b
+                inm: inm_b
+                out: out_b
+                vcc: vcc
+                vee: gnd
+            }
             symbol: op_amp
         }
     }

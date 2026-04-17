@@ -348,10 +348,35 @@ part DualOpAmp {
 }
 ```
 
+### Explicit Pin Mapping (recommended)
+
+Use the `pins: { symbol_pin: part_pin, ... }` form to explicitly bind each of the unit's symbol pins to a part pin. The binding order must mirror the order the unit's symbol template declares its pins.
+
+```
+units {
+    A {
+        pins: {
+            inp: inp_a     // op_amp's INP  <- part pin inp_a
+            inm: inm_a     // op_amp's INM  <- inm_a
+            out: out_a     // op_amp's OUT  <- out_a
+            vcc: vcc       // op_amp's VCC  <- vcc (shared)
+            vee: gnd       // op_amp's VEE  <- gnd (shared)
+        }
+        symbol: op_amp
+    }
+}
+```
+
+This form is deterministic: each part pin is placed at the geometric position the symbol template defines for the named symbol pin. Use this form for real multi-unit parts.
+
+### Legacy Array Form (deprecated)
+
+The earlier `pins: [part_pin_1, part_pin_2, ...]` array form is still accepted but emits a `W-UNITS-LEGACY` warning. It relies on implicit "list position = symbol pin index" ordering, which is fragile for parts whose pad numbering does not line up with the symbol template's pin order. Prefer the mapping form above.
+
 ### How Units Render
 
 - Each unit is placed independently on the schematic as a separate symbol (`U1A`, `U1B`, …).
-- Every pin listed in a unit's `pins: [ ... ]` array is drawn on that unit's symbol. There is no special case for power or ground — the user controls assignment.
+- Every pin declared by the unit (via the mapping form, or the legacy list) is drawn on that unit's symbol. There is no special case for power or ground — the user controls assignment.
 - A pin listed under multiple units (e.g. `vcc` in both `A` and `B`) fans out: both unit symbols draw the pin, and a single connection on `U1.vcc` is rewritten into one connection per unit (`U1A.vcc` and `U1B.vcc`). This is the standard pattern for shared rails.
 - A pin listed under no unit is not drawn on any unit symbol. A connection targeting that pin stays on the original `U1` instance name and produces a warning; fix the part definition to assign the pin to at least one unit.
 - Each unit may use a different `symbol:` template (e.g. for hybrid packages mixing gate shapes).
