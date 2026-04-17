@@ -443,6 +443,25 @@ part OpAmp {
 | vcc | Top         | Positive supply      |
 | vee | Bottom      | Negative supply      |
 
+### `op_amp_signal`
+
+Signal-only op-amp gate (#138). Same right-pointing triangle body as `op_amp` but with only the 3 signal pins (INP/INM/OUT) — no VCC/VEE stubs. Designed for the `units { A + B + PWR }` pattern on multi-gate op-amp ICs where the supply pins live on a dedicated power block (`op_amp_power`).
+
+| Pin | Position    | Description             |
+|-----|-------------|-------------------------|
+| INP | Left-top    | Non-inverting input (+) |
+| INM | Left-bottom | Inverting input (-)     |
+| OUT | Right       | Output                  |
+
+### `op_amp_power`
+
+Dedicated power block (#138) for a multi-unit op-amp IC. Rendered as a small rectangle with VCC on top and VEE on bottom. Paired with two or more `op_amp_signal` gates in the same package (e.g. LM358 → `U1A + U1B + U1_PWR`).
+
+| Pin | Position | Description           |
+|-----|----------|-----------------------|
+| VCC | Top      | Positive supply       |
+| VEE | Bottom   | Negative supply       |
+
 ### `crystal`
 
 Crystal oscillator -- rectangular body with flanking plates.
@@ -735,13 +754,15 @@ DIP (Dual In-line Package) numbering follows the **counter-clockwise** conventio
 | 22 | `transistor_pmos_enh` | Transistor | 3 | No |
 | 23 | `transistor_pmos_dep` | Transistor | 3 | No |
 | 24 | `op_amp` | Active | 5 | No |
-| 25 | `crystal` | Active | 2 | No |
-| 26 | `regulator_3pin` | Active | 3 | No |
-| 27 | `ic(...)` | Parametric | N | Yes |
-| 28 | `connector(...)` | Parametric | N | Yes |
-| 29 | `power_flag` | Power/Ground | 1 | No |
-| 30 | `power_arrow` | Power/Ground | 1 | No |
-| 31 | `gnd_flag` | Power/Ground | 1 | No |
-| 32 | `gnd_triangle` | Power/Ground | 1 | No |
-| 33 | `gnd_earth` | Power/Ground | 1 | No |
-| 34 | `gnd_protective` | Power/Ground | 1 | No |
+| 25 | `op_amp_signal` | Active | 3 | No |
+| 26 | `op_amp_power` | Active | 2 | No |
+| 27 | `crystal` | Active | 2 | No |
+| 28 | `regulator_3pin` | Active | 3 | No |
+| 29 | `ic(...)` | Parametric | N | Yes |
+| 30 | `connector(...)` | Parametric | N | Yes |
+| 31 | `power_flag` | Power/Ground | 1 | No |
+| 32 | `power_arrow` | Power/Ground | 1 | No |
+| 33 | `gnd_flag` | Power/Ground | 1 | No |
+| 34 | `gnd_triangle` | Power/Ground | 1 | No |
+| 35 | `gnd_earth` | Power/Ground | 1 | No |
+| 36 | `gnd_protective` | Power/Ground | 1 | No |

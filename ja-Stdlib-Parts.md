@@ -636,27 +636,30 @@ part LM358 {
         out_b: output @7
         vcc: power @8
     }
-    symbol: op_amp
+    symbol: ic(left: 4, right: 4)
     units {
         A {
             pins: {
                 inp: inp_a
                 inm: inm_a
                 out: out_a
-                vcc: vcc
-                vee: gnd
             }
-            symbol: op_amp
+            symbol: op_amp_signal
         }
         B {
             pins: {
                 inp: inp_b
                 inm: inm_b
                 out: out_b
-                // vcc/gnd は unit A 側に載せる。part pin は 1 ユニットに
-                // のみ属する。専用の power-block unit は #138 で導入予定。
             }
-            symbol: op_amp
+            symbol: op_amp_signal
+        }
+        _PWR {
+            pins: {
+                vcc: vcc
+                vee: gnd
+            }
+            symbol: op_amp_power
         }
     }
     footprints {
@@ -679,7 +682,7 @@ part LM358 {
 | `out_b`  | output  | @7     | チャンネル B 出力           |
 | `vcc`    | power   | @8     | 共有電源（正側）            |
 
-**ユニット** — 共有の VCC/GND は現状 unit A 側に配置。各 part ピンはちょうど 1 つのユニットに所属します (詳細は [DSL Part Definition §8](ja-DSL-Part-Definition.md#8-ユニットブロック))。専用の `op_amp_signal` / `op_amp_power` 分離は #138 で対応予定です。
+**ユニット** — シグナルゲート A/B は 3 ピンの `op_amp_signal` ビルトインを使用。共有電源ピンは専用の `_PWR` ユニット (2 ピン `op_amp_power` ビルトイン) に載せます。インスタンス `U1: LM358` は `U1A`, `U1B`, `U1_PWR` の 3 シンボルに展開されます。各 part ピンはちょうど 1 つのユニットに所属 (詳細は [DSL Part Definition §8](ja-DSL-Part-Definition.md#8-ユニットブロック))。パッケージ全体を 1 つの `ic(4, 4)` シンボルとして描画したい場合は `U1: LM358 expand: false` (#139)。
 
 **使用例**
 
@@ -700,7 +703,7 @@ module dual_inverter {
 }
 ```
 
-`U1` は **2 つ** のオペアンプシンボル `U1A` と `U1B` として描画されます。`U1.vcc` / `U1.gnd` は供給ピンを保持しているユニット (現状 unit A) に解決されます。#138 で専用の power-block unit に移す予定です。
+`U1` は **3 つ** のシンボル `U1A` (op-amp ゲート A) / `U1B` (op-amp ゲート B) / `U1_PWR` (共有 VCC/VEE 電源ブロック) として描画されます。`U1.vcc` / `U1.gnd` は `U1_PWR.vcc` / `U1_PWR.vee` に解決されます。
 
 ---
 

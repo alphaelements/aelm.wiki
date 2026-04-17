@@ -377,7 +377,7 @@ The earlier `pins: [part_pin_1, part_pin_2, ...]` array form is still accepted b
 
 - Each unit is placed independently on the schematic as a separate symbol (`U1A`, `U1B`, …).
 - Every pin declared by the unit (via the mapping form, or the legacy list) is drawn on that unit's symbol. There is no special case for power or ground — the user controls assignment.
-- Every part pin must belong to **exactly one** unit. Assigning the same part pin to two units is an error (`E-UNITS-DUPLICATE-PIN-ASSIGNMENT`). Shared rails (VCC/GND) should be modeled as a dedicated power-block unit with its own symbol (see the future `op_amp_signal` / `op_amp_power` split pattern tracked by #138).
+- Every part pin must belong to **exactly one** unit. Assigning the same part pin to two units is an error (`E-UNITS-DUPLICATE-PIN-ASSIGNMENT`). Shared rails (VCC/GND) are modeled as a dedicated power-block unit (see the `op_amp_power` builtin, #138).
 - A pin listed under no unit is not drawn on any unit symbol. A connection targeting that pin stays on the original `U1` instance name and produces a warning; fix the part definition to assign the pin to at least one unit.
 - Each unit may use a different `symbol:` template (e.g. for hybrid packages mixing gate shapes).
 - `rotation`, `mirror`, `lock`, `style { ... }` inline properties, and DRC suppressions on the parent instance propagate to every unit.
@@ -385,7 +385,13 @@ The earlier `pins: [part_pin_1, part_pin_2, ...]` array form is still accepted b
 
 ### Instance Naming
 
-An instance declared as `U1: LM358` becomes `U1A` and `U1B` in layout and SVG output. The original reference designator (`U1`) and the suffix (`A`, `B`) are preserved in the layout result's `unit_mapping` field so downstream tools (netlist export, PCB back-annotation) can collapse the units back to a single package.
+An instance declared as `U1: LM358` becomes `U1A`, `U1B`, `U1_PWR` in layout and SVG output (one symbol per unit). The original reference designator (`U1`) and the suffix (`A`, `B`, `_PWR`) are preserved in the layout result's `unit_mapping` field so downstream tools (netlist export, PCB back-annotation) can collapse the units back to a single package.
+
+### Disabling Expansion (`expand: false`)
+
+Write `U1: LM358 expand: false` on an instance to render the whole package as a single symbol using the part's top-level `symbol:` template (e.g. `ic(left: 4, right: 4)` for an 8-pin IC). `expand: true` or the default (no `expand:`) keeps the unit-split behavior described above.
+
+This is useful for documentation drawings, for circuits where the reader cares about the physical package, and for parts whose hand-drawn convention is a single block (logic gate ICs, connectors).
 
 ## 9. Complete Examples
 

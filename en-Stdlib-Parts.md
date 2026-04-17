@@ -636,28 +636,30 @@ part LM358 {
         out_b: output @7
         vcc: power @8
     }
-    symbol: op_amp
+    symbol: ic(left: 4, right: 4)
     units {
         A {
             pins: {
                 inp: inp_a
                 inm: inm_a
                 out: out_a
-                vcc: vcc
-                vee: gnd
             }
-            symbol: op_amp
+            symbol: op_amp_signal
         }
         B {
             pins: {
                 inp: inp_b
                 inm: inm_b
                 out: out_b
-                // vcc/gnd are carried by unit A; a part pin must belong to
-                // exactly one unit. A dedicated power-block unit is tracked
-                // by #138.
             }
-            symbol: op_amp
+            symbol: op_amp_signal
+        }
+        _PWR {
+            pins: {
+                vcc: vcc
+                vee: gnd
+            }
+            symbol: op_amp_power
         }
     }
     footprints {
@@ -680,7 +682,7 @@ part LM358 {
 | `out_b`  | output    | @7  | Channel B output           |
 | `vcc`    | power     | @8  | Shared positive supply     |
 
-**Units** — Unit A carries the shared VCC/GND supply pins for now; unit B is signal-only. Each part pin belongs to exactly one unit (see [DSL Part Definition §8](en-DSL-Part-Definition.md#8-units-block)). A dedicated `op_amp_signal` / `op_amp_power` split is tracked by issue #138.
+**Units** — Signal gates A and B use the 3-pin `op_amp_signal` builtin. A dedicated `_PWR` unit carries the shared supply pins on the 2-pin `op_amp_power` builtin. An instance `U1: LM358` therefore renders as three symbols: `U1A`, `U1B`, `U1_PWR`. Each part pin belongs to exactly one unit (see [DSL Part Definition §8](en-DSL-Part-Definition.md#8-units-block)). Use `U1: LM358 expand: false` (#139) to render the whole package as a single `ic(4, 4)` symbol instead.
 
 **Usage**
 
@@ -701,7 +703,7 @@ module dual_inverter {
 }
 ```
 
-`U1` is drawn as **two** op-amp symbols labelled `U1A` and `U1B`. `U1.vcc` / `U1.gnd` resolve to whichever unit carries the supply pin (unit A in the current stdlib). After #138 these will move to a dedicated power-block unit.
+`U1` is drawn as **three** symbols: `U1A` (op-amp gate A), `U1B` (op-amp gate B), and `U1_PWR` (the shared VCC/VEE power block). `U1.vcc` / `U1.gnd` resolve to `U1_PWR.vcc` / `U1_PWR.vee`.
 
 ---
 
