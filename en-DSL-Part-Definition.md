@@ -389,9 +389,15 @@ An instance declared as `U1: LM358` becomes `U1A`, `U1B`, `U1_PWR` in layout and
 
 ### Disabling Expansion (`expand: false`)
 
-Write `U1: LM358 expand: false` on an instance to render the whole package as a single symbol using the part's top-level `symbol:` template (e.g. `ic(left: 4, right: 4)` for an 8-pin IC). `expand: true` or the default (no `expand:`) keeps the unit-split behavior described above.
+**Default behaviour**: multi-unit parts (those with a `units {}` block) render as **a single package-level symbol** unless the instance opts into the split form. This matches the "IC is one symbol" convention; you opt into per-unit split drawings only when you need them.
 
-This is useful for documentation drawings, for circuits where the reader cares about the physical package, and for parts whose hand-drawn convention is a single block (logic gate ICs, connectors).
+To render the split form, write `expand: true` explicitly.
+
+```aelm
+U1: LM358                   // Default: one package symbol
+U2: LM358 expand: true      // Split into 3 units (U2A, U2B, U2_PWR)
+U3: LM358 expand: false     // Explicit package form (same as default)
+```
 
 ### Per-Unit Placement Overrides (#137)
 

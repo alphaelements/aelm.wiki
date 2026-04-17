@@ -682,7 +682,7 @@ part LM358 {
 | `out_b`  | output  | @7     | チャンネル B 出力           |
 | `vcc`    | power   | @8     | 共有電源（正側）            |
 
-**ユニット** — シグナルゲート A/B は 3 ピンの `op_amp_signal` ビルトインを使用。共有電源ピンは専用の `_PWR` ユニット (2 ピン `op_amp_power` ビルトイン) に載せます。インスタンス `U1: LM358` は `U1A`, `U1B`, `U1_PWR` の 3 シンボルに展開されます。各 part ピンはちょうど 1 つのユニットに所属 (詳細は [DSL Part Definition §8](ja-DSL-Part-Definition.md#8-ユニットブロック))。パッケージ全体を 1 つの `ic(4, 4)` シンボルとして描画したい場合は `U1: LM358 expand: false` (#139)。
+**ユニット** — シグナルゲート A/B は 3 ピンの `op_amp_signal` ビルトインを使用。共有電源ピンは専用の `_PWR` ユニット (2 ピン `op_amp_power` ビルトイン) に載せます。デフォルトでは `U1: LM358` はパッケージレベルの `ic(4, 4)` シンボル 1 個として描画されます。3 シンボル分割 (`U1A`, `U1B`, `U1_PWR`) にしたい場合は `U1: LM358 expand: true` と書きます。各 part ピンはちょうど 1 つのユニットに所属します (詳細は [DSL Part Definition §8](ja-DSL-Part-Definition.md#8-ユニットブロック))。
 
 **使用例**
 
@@ -703,7 +703,7 @@ module dual_inverter {
 }
 ```
 
-`U1` は **3 つ** のシンボル `U1A` (op-amp ゲート A) / `U1B` (op-amp ゲート B) / `U1_PWR` (共有 VCC/VEE 電源ブロック) として描画されます。`U1.vcc` / `U1.gnd` は `U1_PWR.vcc` / `U1_PWR.vee` に解決されます。
+`expand: true` を付けない場合、`U1` は単一の `ic(4, 4)` パッケージシンボルとして描画されます。`expand: true` を付けると `U1` は **3 つ** のシンボル `U1A` (op-amp ゲート A) / `U1B` (op-amp ゲート B) / `U1_PWR` (共有 VCC/VEE 電源ブロック) に分割されます。分割時、`U1.vcc` / `U1.gnd` は `U1_PWR.vcc` / `U1_PWR.vee` に解決されます。
 
 ---
 

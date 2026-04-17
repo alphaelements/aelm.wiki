@@ -682,7 +682,7 @@ part LM358 {
 | `out_b`  | output    | @7  | Channel B output           |
 | `vcc`    | power     | @8  | Shared positive supply     |
 
-**Units** — Signal gates A and B use the 3-pin `op_amp_signal` builtin. A dedicated `_PWR` unit carries the shared supply pins on the 2-pin `op_amp_power` builtin. An instance `U1: LM358` therefore renders as three symbols: `U1A`, `U1B`, `U1_PWR`. Each part pin belongs to exactly one unit (see [DSL Part Definition §8](en-DSL-Part-Definition.md#8-units-block)). Use `U1: LM358 expand: false` (#139) to render the whole package as a single `ic(4, 4)` symbol instead.
+**Units** — Signal gates A and B use the 3-pin `op_amp_signal` builtin. A dedicated `_PWR` unit carries the shared supply pins on the 2-pin `op_amp_power` builtin. By default `U1: LM358` renders as the package-level `ic(4, 4)` symbol; write `U1: LM358 expand: true` to render the three-symbol split (`U1A`, `U1B`, `U1_PWR`). Each part pin belongs to exactly one unit (see [DSL Part Definition §8](en-DSL-Part-Definition.md#8-units-block)).
 
 **Usage**
 
@@ -703,7 +703,7 @@ module dual_inverter {
 }
 ```
 
-`U1` is drawn as **three** symbols: `U1A` (op-amp gate A), `U1B` (op-amp gate B), and `U1_PWR` (the shared VCC/VEE power block). `U1.vcc` / `U1.gnd` resolve to `U1_PWR.vcc` / `U1_PWR.vee`.
+Without `expand: true`, `U1` renders as a single `ic(4, 4)` package symbol. With `expand: true`, `U1` becomes **three** symbols: `U1A` (op-amp gate A), `U1B` (op-amp gate B), and `U1_PWR` (the shared VCC/VEE power block). In the split form `U1.vcc` / `U1.gnd` resolve to `U1_PWR.vcc` / `U1_PWR.vee`.
 
 ---
 
