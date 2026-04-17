@@ -63,13 +63,9 @@ part Resistor {
 | p1  | Left     | Terminal 1  |
 | p2  | Right    | Terminal 2  |
 
-### `two_terminal`
-
-Alias for `resistor` (backward compatibility). Identical behavior. Use `resistor` for new code.
-
 ### `resistor_vertical`
 
-Rectangular (box) body for generic two-terminal components. `two_terminal_vertical` is a backward-compatible alias.
+Rectangular (box) body for generic two-terminal components.
 
 ```
 part GenericTwoPin {
@@ -717,36 +713,35 @@ DIP (Dual In-line Package) numbering follows the **counter-clockwise** conventio
 |---|----------|----------|------|------------|
 | 1 | `resistor` | Two-Terminal | 2 | No |
 | 2 | `resistor_vertical` | Two-Terminal | 2 | No |
-| 3 | `two_terminal` | Two-Terminal (alias) | 2 | No |
-| 4 | `capacitor` | Two-Terminal | 2 | No |
-| 5 | `capacitor_polarized` | Two-Terminal | 2 | No |
-| 6 | `inductor` | Two-Terminal | 2 | No |
-| 7 | `fuse` | Two-Terminal | 2 | No |
-| 8 | `ferrite_bead` | Two-Terminal | 2 | No |
-| 9 | `potentiometer` | Two-Terminal | 3 | No |
-| 10 | `transformer` | Two-Terminal | 4 | No |
-| 11 | `battery` | Two-Terminal | 2 | No |
-| 12 | `diode` | Diode | 2 | No |
-| 13 | `led` | Diode | 2 | No |
-| 14 | `zener` | Diode | 2 | No |
-| 15 | `schottky` | Diode | 2 | No |
-| 16 | `tvs` | Diode | 2 | No |
-| 17 | `transistor_npn` | Transistor | 3 | No |
-| 18 | `transistor_pnp` | Transistor | 3 | No |
-| 19 | `transistor_nmos` | Transistor | 3 | No |
-| 20 | `transistor_pmos` | Transistor | 3 | No |
-| 21 | `transistor_nmos_enh` | Transistor | 3 | No |
-| 22 | `transistor_nmos_dep` | Transistor | 3 | No |
-| 23 | `transistor_pmos_enh` | Transistor | 3 | No |
-| 24 | `transistor_pmos_dep` | Transistor | 3 | No |
-| 25 | `op_amp` | Active | 5 | No |
-| 26 | `crystal` | Active | 2 | No |
-| 27 | `regulator_3pin` | Active | 3 | No |
-| 28 | `ic(...)` | Parametric | N | Yes |
-| 29 | `connector(...)` | Parametric | N | Yes |
-| 30 | `power_flag` | Power/Ground | 1 | No |
-| 31 | `power_arrow` | Power/Ground | 1 | No |
-| 32 | `gnd_flag` | Power/Ground | 1 | No |
-| 33 | `gnd_triangle` | Power/Ground | 1 | No |
-| 34 | `gnd_earth` | Power/Ground | 1 | No |
-| 35 | `gnd_protective` | Power/Ground | 1 | No |
+| 3 | `capacitor` | Two-Terminal | 2 | No |
+| 4 | `capacitor_polarized` | Two-Terminal | 2 | No |
+| 5 | `inductor` | Two-Terminal | 2 | No |
+| 6 | `fuse` | Two-Terminal | 2 | No |
+| 7 | `ferrite_bead` | Two-Terminal | 2 | No |
+| 8 | `potentiometer` | Two-Terminal | 3 | No |
+| 9 | `transformer` | Two-Terminal | 4 | No |
+| 10 | `battery` | Two-Terminal | 2 | No |
+| 11 | `diode` | Diode | 2 | No |
+| 12 | `led` | Diode | 2 | No |
+| 13 | `zener` | Diode | 2 | No |
+| 14 | `schottky` | Diode | 2 | No |
+| 15 | `tvs` | Diode | 2 | No |
+| 16 | `transistor_npn` | Transistor | 3 | No |
+| 17 | `transistor_pnp` | Transistor | 3 | No |
+| 18 | `transistor_nmos` | Transistor | 3 | No |
+| 19 | `transistor_pmos` | Transistor | 3 | No |
+| 20 | `transistor_nmos_enh` | Transistor | 3 | No |
+| 21 | `transistor_nmos_dep` | Transistor | 3 | No |
+| 22 | `transistor_pmos_enh` | Transistor | 3 | No |
+| 23 | `transistor_pmos_dep` | Transistor | 3 | No |
+| 24 | `op_amp` | Active | 5 | No |
+| 25 | `crystal` | Active | 2 | No |
+| 26 | `regulator_3pin` | Active | 3 | No |
+| 27 | `ic(...)` | Parametric | N | Yes |
+| 28 | `connector(...)` | Parametric | N | Yes |
+| 29 | `power_flag` | Power/Ground | 1 | No |
+| 30 | `power_arrow` | Power/Ground | 1 | No |
+| 31 | `gnd_flag` | Power/Ground | 1 | No |
+| 32 | `gnd_triangle` | Power/Ground | 1 | No |
+| 33 | `gnd_earth` | Power/Ground | 1 | No |
+| 34 | `gnd_protective` | Power/Ground | 1 | No |

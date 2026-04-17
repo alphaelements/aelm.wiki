@@ -63,13 +63,9 @@ part Resistor {
 | p1   | 左   | 端子1 |
 | p2   | 右   | 端子2 |
 
-### `two_terminal`
-
-`resistor` のエイリアス（後方互換）。動作は同一です。新規コードでは `resistor` を使用してください。
-
 ### `resistor_vertical`
 
-矩形（ボックス）ボディ。汎用2端子部品に適しています。`two_terminal_vertical` は後方互換のエイリアスです。
+矩形（ボックス）ボディ。汎用2端子部品に適しています。
 
 ```
 part GenericTwoPin {
@@ -717,36 +713,35 @@ DIP（デュアルインラインパッケージ）番号付けは**反時計回
 |---|-------------|----------|--------|---------------|
 | 1 | `resistor` | 2端子 | 2 | いいえ |
 | 2 | `resistor_vertical` | 2端子 | 2 | いいえ |
-| 3 | `two_terminal` | 2端子（エイリアス） | 2 | いいえ |
-| 4 | `capacitor` | 2端子 | 2 | いいえ |
-| 5 | `capacitor_polarized` | 2端子 | 2 | いいえ |
-| 6 | `inductor` | 2端子 | 2 | いいえ |
-| 7 | `fuse` | 2端子 | 2 | いいえ |
-| 8 | `ferrite_bead` | 2端子 | 2 | いいえ |
-| 9 | `potentiometer` | 2端子 | 3 | いいえ |
-| 10 | `transformer` | 2端子 | 4 | いいえ |
-| 11 | `battery` | 2端子 | 2 | いいえ |
-| 12 | `diode` | ダイオード | 2 | いいえ |
-| 13 | `led` | ダイオード | 2 | いいえ |
-| 14 | `zener` | ダイオード | 2 | いいえ |
-| 15 | `schottky` | ダイオード | 2 | いいえ |
-| 16 | `tvs` | ダイオード | 2 | いいえ |
-| 17 | `transistor_npn` | トランジスタ | 3 | いいえ |
-| 18 | `transistor_pnp` | トランジスタ | 3 | いいえ |
-| 19 | `transistor_nmos` | トランジスタ | 3 | いいえ |
-| 20 | `transistor_pmos` | トランジスタ | 3 | いいえ |
-| 21 | `transistor_nmos_enh` | トランジスタ | 3 | いいえ |
-| 22 | `transistor_nmos_dep` | トランジスタ | 3 | いいえ |
-| 23 | `transistor_pmos_enh` | トランジスタ | 3 | いいえ |
-| 24 | `transistor_pmos_dep` | トランジスタ | 3 | いいえ |
-| 25 | `op_amp` | 能動部品 | 5 | いいえ |
-| 26 | `crystal` | 能動部品 | 2 | いいえ |
-| 27 | `regulator_3pin` | 能動部品 | 3 | いいえ |
-| 28 | `ic(...)` | パラメトリック | N | はい |
-| 29 | `connector(...)` | パラメトリック | N | はい |
-| 30 | `power_flag` | 電源/グランド | 1 | いいえ |
-| 31 | `power_arrow` | 電源/グランド | 1 | いいえ |
-| 32 | `gnd_flag` | 電源/グランド | 1 | いいえ |
-| 33 | `gnd_triangle` | 電源/グランド | 1 | いいえ |
-| 34 | `gnd_earth` | 電源/グランド | 1 | いいえ |
-| 35 | `gnd_protective` | 電源/グランド | 1 | いいえ |
+| 3 | `capacitor` | 2端子 | 2 | いいえ |
+| 4 | `capacitor_polarized` | 2端子 | 2 | いいえ |
+| 5 | `inductor` | 2端子 | 2 | いいえ |
+| 6 | `fuse` | 2端子 | 2 | いいえ |
+| 7 | `ferrite_bead` | 2端子 | 2 | いいえ |
+| 8 | `potentiometer` | 2端子 | 3 | いいえ |
+| 9 | `transformer` | 2端子 | 4 | いいえ |
+| 10 | `battery` | 2端子 | 2 | いいえ |
+| 11 | `diode` | ダイオード | 2 | いいえ |
+| 12 | `led` | ダイオード | 2 | いいえ |
+| 13 | `zener` | ダイオード | 2 | いいえ |
+| 14 | `schottky` | ダイオード | 2 | いいえ |
+| 15 | `tvs` | ダイオード | 2 | いいえ |
+| 16 | `transistor_npn` | トランジスタ | 3 | いいえ |
+| 17 | `transistor_pnp` | トランジスタ | 3 | いいえ |
+| 18 | `transistor_nmos` | トランジスタ | 3 | いいえ |
+| 19 | `transistor_pmos` | トランジスタ | 3 | いいえ |
+| 20 | `transistor_nmos_enh` | トランジスタ | 3 | いいえ |
+| 21 | `transistor_nmos_dep` | トランジスタ | 3 | いいえ |
+| 22 | `transistor_pmos_enh` | トランジスタ | 3 | いいえ |
+| 23 | `transistor_pmos_dep` | トランジスタ | 3 | いいえ |
+| 24 | `op_amp` | 能動部品 | 5 | いいえ |
+| 25 | `crystal` | 能動部品 | 2 | いいえ |
+| 26 | `regulator_3pin` | 能動部品 | 3 | いいえ |
+| 27 | `ic(...)` | パラメトリック | N | はい |
+| 28 | `connector(...)` | パラメトリック | N | はい |
+| 29 | `power_flag` | 電源/グランド | 1 | いいえ |
+| 30 | `power_arrow` | 電源/グランド | 1 | いいえ |
+| 31 | `gnd_flag` | 電源/グランド | 1 | いいえ |
+| 32 | `gnd_triangle` | 電源/グランド | 1 | いいえ |
+| 33 | `gnd_earth` | 電源/グランド | 1 | いいえ |
+| 34 | `gnd_protective` | 電源/グランド | 1 | いいえ |
