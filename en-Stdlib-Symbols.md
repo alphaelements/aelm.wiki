@@ -12,6 +12,8 @@ Symbol templates define the **graphical representation** of electronic component
 
 Aelm provides **35 built-in symbol templates** covering passive components, semiconductors, active devices, parametric ICs/connectors, and power/ground flags.
 
+> Need a shape that isn't built in? Declare it inline with a `symbol {}` block — see [Custom Symbol Authoring](en-Symbol-Authoring).
+
 ## 2. How to Use
 
 Reference a symbol template in your `part` definition with the `symbol:` property:

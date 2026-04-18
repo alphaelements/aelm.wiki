@@ -57,6 +57,7 @@
 * 標準ライブラリ
   * [部品カタログ](ja-Stdlib-Parts)
   * [シンボルテンプレート](ja-Stdlib-Symbols)
+  * [カスタムシンボル記述](ja-Symbol-Authoring)
 * 設計ルール
   * [DRCルール](ja-DRC-Rules)
 * エディタリファレンス
