@@ -27,6 +27,26 @@ cargo install aelm
 | フラグ | 説明 |
 |--------|------|
 | `-v` / `--verbose` | 出力の詳細度を上げる。重ね掛け可能: `-v` = Info, `-vv` = Debug, `-vvv` = Trace |
+| `-L` / `--library-dir <DIR>` | `use "..."` 解決用の追加ライブラリ検索ディレクトリを登録する。繰り返し可。`base_dir` の後、`.aproj` `libraries {}` エントリおよび `AELM_LIBRARY_PATH` の前に参照される。`~` および `${VAR}` が展開される |
+
+## 環境変数
+
+| 変数 | 説明 |
+|------|------|
+| `AELM_LIBRARY_PATH` | PATH 形式の追加ライブラリ検索ディレクトリ一覧（OS ネイティブ区切り文字: Unix は `:`、Windows は `;`）。CLI `-L` と `.aproj libraries` の後に参照される。パスには `~` と `${VAR}` が使用可能 |
+| `AELM_STDLIB_PATH` | 標準ライブラリの場所を上書きする |
+
+## ライブラリパス解決
+
+`use "..."` 文の処理時、リゾルバは以下の順序でディレクトリを検索します。最初に一致するファイルを含むディレクトリが優先されます。
+
+1. `use` 文を含むファイルのあるディレクトリ (`base_dir`)
+2. CLI `-L` / `--library-dir` エントリ（指定順）
+3. `.aproj` `libraries {}` エントリ（宣言順）
+4. `AELM_LIBRARY_PATH` を分割したパス（指定順）
+5. 標準ライブラリ (`stdlib/`)
+
+`.aproj` 構文と `library {}` ファイルヘッダについては [DSL プロジェクト設定](ja-DSL-Project-Config#ライブラリ-issue-134) を参照してください。
 
 ## コマンド
 

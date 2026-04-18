@@ -21,6 +21,32 @@ module MyCircuit {
 
 Each instance gets a unique reference designator (R1, R2, ...) while sharing the same pin layout, symbol, and footprint defined by its part template.
 
+## 1a. File-level `library {}` Header (Issue #134)
+
+A `.alib` (or `.aelm`) file that is distributed as a library may declare metadata about itself at the very top of the file, before any `use` / `part` / `module` declaration:
+
+```
+library {
+    name: "@aelm/analog-basic"
+    version: "0.1.0"
+    license: "MIT"
+    authors: ["Alice", "Bob"]
+    aelm_version: ">=0.5.0"
+}
+
+part OpAmpGeneric { ... }
+```
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `name` | string | Yes | Library identifier (e.g., `"@aelm/analog-basic"`). Informational in Phase 1 |
+| `version` | string | No | Library semantic version |
+| `license` | string | No | SPDX-style license identifier |
+| `authors` | array of strings | No | Free-form author list. Empty array is allowed |
+| `aelm_version` | string | No | Semver requirement on the Aelm toolchain. Parsed and stored; enforcement ships in a later phase |
+
+The header is optional — files without it are backward-compatible. See also [DSL Project Configuration §Libraries](en-DSL-Project-Config#libraries-issue-134) for how libraries are registered.
+
 ## 2. Basic Syntax
 
 The minimal valid part requires at least one pin and a symbol reference:

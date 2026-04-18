@@ -134,6 +134,55 @@ drc {
 | DRC-W005 | Warning | Naming | Naming convention violation |
 | DRC-W006 | Warning | Params | Missing or out-of-range parameter |
 
+## Libraries (Issue #134)
+
+The `libraries` block registers extra directories that the resolver should search when processing `use "..."` statements. This is how distributable parts libraries live outside the project tree.
+
+```aproj
+libraries {
+    analog_basic: { path: "./libs/analog-basic" }
+    digital:      { path: "${HOME}/aelm-libs/digital" }
+    vendor_xyz:   { path: "/opt/aelm/vendor/xyz" }
+}
+```
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `<name>` | identifier | — | Local identifier for the library entry. Currently informational; reserved for future `use <name>::...` syntax |
+| `path` | string | Yes | Filesystem path to the library directory. Accepts `~` (expanded to `$HOME`) and `${VAR}` references |
+
+Paths are resolved relative to the directory containing the `.aproj` file, so `./libs/analog-basic` refers to `<project_root>/libs/analog-basic`.
+
+### Resolution Precedence
+
+Import paths in `use "..."` statements are searched in this order:
+
+1. The directory of the file containing the `use` statement (`base_dir`)
+2. CLI `--library-dir` / `-L` flags (repeatable, in listed order)
+3. `.aproj` `libraries {}` entries (in declaration order)
+4. `AELM_LIBRARY_PATH` environment variable (PATH-formatted; OS-native separator)
+5. The standard library (`stdlib/`)
+
+The first directory that contains a matching file wins. Duplicate paths (after `~` / `${VAR}` expansion and absolute-path normalization) are collapsed to the first occurrence.
+
+### Entry Metadata in `.alib` Files
+
+A `.alib` file distributed through this mechanism may declare a `library {}` header at the top of the file:
+
+```
+library {
+    name: "@aelm/analog-basic"
+    version: "0.1.0"
+    license: "MIT"
+    authors: ["Alice", "Bob"]
+    aelm_version: ">=0.5.0"
+}
+
+part OpAmpGeneric { ... }
+```
+
+Phase 1 parses and stores this metadata (visible in `aelm parse` JSON output) but does not enforce semver compatibility. Enforcement of `aelm_version` against the running CLI / WASM build ships in a later phase.
+
 ## Complete Example
 
 A full `.aproj` file with all options specified:
@@ -143,6 +192,11 @@ project {
     name: "AudioAmplifier"
     version: "2.1.0"
     stdlib_version: "0.1.0"
+
+    libraries {
+        analog_basic: { path: "./libs/analog-basic" }
+        digital:      { path: "${HOME}/aelm-libs/digital" }
+    }
 
     grid {
         pitch_mm: 2.54
@@ -177,4 +231,4 @@ project {
 }
 ```
 
-This configuration sets up a project called "AudioAmplifier" with standard grid spacing, automatic routing that uses net labels for power and ground nets, 0603 as the default footprint, and all DRC checks enabled.
+This configuration sets up a project called "AudioAmplifier" with standard grid spacing, two external part libraries wired through the resolver, automatic routing that uses net labels for power and ground nets, 0603 as the default footprint, and all DRC checks enabled.

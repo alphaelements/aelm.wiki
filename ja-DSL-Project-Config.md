@@ -134,6 +134,55 @@ drc {
 | DRC-W005 | 警告 | 命名 | 命名規則違反 |
 | DRC-W006 | 警告 | パラメータ | パラメータの欠落または範囲外 |
 
+## ライブラリ (Issue #134)
+
+`libraries` ブロックは、`use "..."` 文の解決時に追加で検索するディレクトリを登録します。プロジェクト外に配布される部品ライブラリを利用する主な手段です。
+
+```aproj
+libraries {
+    analog_basic: { path: "./libs/analog-basic" }
+    digital:      { path: "${HOME}/aelm-libs/digital" }
+    vendor_xyz:   { path: "/opt/aelm/vendor/xyz" }
+}
+```
+
+| フィールド | 型 | 必須 | 説明 |
+|-----------|---|-----|------|
+| `<name>` | 識別子 | — | ライブラリエントリのローカル識別子。現在は情報目的のみで、将来 `use <name>::...` 構文のために予約されています |
+| `path` | 文字列 | はい | ライブラリディレクトリのファイルシステムパス。`~` は `$HOME` に、`${VAR}` は環境変数にそれぞれ展開されます |
+
+パスは `.aproj` ファイルのあるディレクトリからの相対で解決されます。すなわち `./libs/analog-basic` は `<project_root>/libs/analog-basic` を指します。
+
+### 解決の優先順位
+
+`use "..."` のインポートパスは次の順序で検索されます。
+
+1. `use` 文を含むファイルのあるディレクトリ (`base_dir`)
+2. CLI `--library-dir` / `-L` フラグ（繰り返し可、指定順）
+3. `.aproj` `libraries {}` のエントリ（宣言順）
+4. `AELM_LIBRARY_PATH` 環境変数（PATH 形式、OS ネイティブ区切り文字）
+5. 標準ライブラリ (`stdlib/`)
+
+最初に一致したディレクトリが優先されます。`~` / `${VAR}` 展開と絶対パス正規化の後で重複していれば、最初の出現のみが採用されます。
+
+### `.alib` ファイル側のメタデータ
+
+この仕組みを通じて配布される `.alib` ファイルは、先頭に `library {}` ヘッダを宣言できます。
+
+```
+library {
+    name: "@aelm/analog-basic"
+    version: "0.1.0"
+    license: "MIT"
+    authors: ["Alice", "Bob"]
+    aelm_version: ">=0.5.0"
+}
+
+part OpAmpGeneric { ... }
+```
+
+Phase 1 ではこのメタデータは解析・保持されるのみで（`aelm parse` の JSON 出力に含まれます）、semver 互換性チェックは行いません。`aelm_version` が実行中の CLI / WASM バージョンと整合するかどうかの強制は、後続フェーズで実装します。
+
 ## 完全な例
 
 すべてのオプションを指定した `.aproj` ファイルの完全な例：
@@ -143,6 +192,11 @@ project {
     name: "AudioAmplifier"
     version: "2.1.0"
     stdlib_version: "0.1.0"
+
+    libraries {
+        analog_basic: { path: "./libs/analog-basic" }
+        digital:      { path: "${HOME}/aelm-libs/digital" }
+    }
 
     grid {
         pitch_mm: 2.54
@@ -177,4 +231,4 @@ project {
 }
 ```
 
-この設定は「AudioAmplifier」というプロジェクトを構成し、標準グリッド間隔、電源・グランドネットにネットラベルを使用する自動配線、デフォルトフットプリントとして 0603、全 DRC チェックを有効にしています。
+この設定は「AudioAmplifier」というプロジェクトを構成し、外部ライブラリ 2 つをリゾルバに配線、標準グリッド間隔、電源・グランドネットにネットラベルを使用する自動配線、デフォルトフットプリントとして 0603、全 DRC チェックを有効にしています。

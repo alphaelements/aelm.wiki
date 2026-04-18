@@ -27,6 +27,26 @@ cargo install aelm
 | Flag | Description |
 |------|-------------|
 | `-v` / `--verbose` | Increase verbosity. Stackable: `-v` = Info, `-vv` = Debug, `-vvv` = Trace |
+| `-L` / `--library-dir <DIR>` | Register an extra library search directory for `use "..."` resolution. Repeatable. Consulted after `base_dir` but before `.aproj` `libraries {}` entries and `AELM_LIBRARY_PATH`. Accepts `~` and `${VAR}` references |
+
+## Environment Variables
+
+| Variable | Description |
+|----------|-------------|
+| `AELM_LIBRARY_PATH` | PATH-formatted list of extra library search directories (OS-native separator: `:` on Unix, `;` on Windows). Consulted after CLI `-L` flags and `.aproj` libraries. Paths may contain `~` and `${VAR}` |
+| `AELM_STDLIB_PATH` | Override the standard library location |
+
+## Library Path Resolution
+
+The resolver walks the following ordered list of directories when processing a `use "..."` statement; the first directory that contains a matching file wins:
+
+1. The directory of the file containing the `use` statement (`base_dir`)
+2. CLI `-L` / `--library-dir` entries (in listed order)
+3. `.aproj` `libraries {}` entries (in declaration order)
+4. `AELM_LIBRARY_PATH` split paths (in listed order)
+5. The standard library (`stdlib/`)
+
+See [DSL Project Configuration](en-DSL-Project-Config#libraries-issue-134) for `.aproj` syntax and the `library {}` file header.
 
 ## Commands
 
