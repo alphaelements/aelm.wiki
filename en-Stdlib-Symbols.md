@@ -12,6 +12,8 @@ Symbol templates define the **graphical representation** of electronic component
 
 Aelm provides **35 built-in symbol templates** covering passive components, semiconductors, active devices, parametric ICs/connectors, and power/ground flags.
 
+> **Symbols vs. Parts** — a symbol is just the drawing. A [part](en-DSL-Part-Definition) is a named component that *uses* a symbol and adds electrical info (pin names, footprint, parameters). [`stdlib` parts](en-Stdlib-Parts) like `Resistor` and `OpAmp` are thin wrappers that pick a built-in symbol (`resistor`, `op_amp`) and declare the pins / footprints for it. Built-in symbols are baked into the Aelm binary and are always available — you never need a `use` statement to reach them.
+
 > Need a shape that isn't built in? Declare it inline with a `symbol {}` block — see [Custom Symbol Authoring](en-Symbol-Authoring).
 
 ## 2. How to Use

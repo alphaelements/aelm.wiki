@@ -86,6 +86,8 @@ module LedDriver {
 }
 ```
 
+> **About `symbol:`** — `resistor`, `led`, `power_flag`, `gnd_flag` are **built-in symbol templates** shipped with the Aelm binary. They are always available without a `use` statement. See [Stdlib-Symbols](en-Stdlib-Symbols) for the full 35-symbol catalog. The `stdlib` *parts* (imported via `use std::...`) are thin wrappers that bundle these built-in symbols with pre-declared pin names and footprints — useful when you don't want to re-type the part definitions above.
+
 ![en-Getting-Started example 0](images/en-Getting-Started_0.svg)
 
 ### Understanding the Code

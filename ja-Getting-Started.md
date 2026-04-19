@@ -86,6 +86,8 @@ module LedDriver {
 }
 ```
 
+> **`symbol:` について** — `resistor`、`led`、`power_flag`、`gnd_flag` は Aelm バイナリに同梱される**ビルトインシンボルテンプレート**であり、`use` 文なしで常に利用可能。35 種の一覧は [Stdlib-Symbols](ja-Stdlib-Symbols) を参照。`use std::...` で import する *stdlib のパーツ* は、これらのビルトインシンボルに対して定型的なピン名とフットプリントを束ねた薄いラッパーに過ぎず、上記のような `part` 定義を毎回書かずに済ませたい時の共通化である。
+
 ![ja-Getting-Started example 0](images/ja-Getting-Started_0.svg)
 
 ### コードの解説
