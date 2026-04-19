@@ -161,22 +161,26 @@ label_anchor: ( 0, -0.8 ) anchor: center
 
 ## §7 ライブラリのパッケージング
 
-配布可能なライブラリは `.alib` 群 + ライセンスを束ねたディレクトリにすぎない:
+配布可能なライブラリは `.alib` 群 + ライセンスを束ねたディレクトリ。各 `.alib`
+は consumer 側で semver チェックできるよう `library {}` メタデータを冒頭に
+置く（#134-P3）:
 
 ```
 my-aelm-library/
 ├── README.md
-├── LICENSE                     (MIT 推奨)
-├── lib/
-│   ├── symbols.alib            # symbol {} 宣言
+├── LICENSE                     (MIT / Apache-2.0 推奨)
+├── parts/
+│   ├── symbols.alib            # symbol {} 宣言 + library {} ヘッダ
 │   └── parts.alib              # symbol を参照する part {} バインディング
 └── examples/
-    └── demo.aelm               # 消費者が描画可能なサンプル
+    └── demo.aelm               # consumer が描画可能なサンプル
 ```
 
-`.aproj` でライブラリのディレクトリをパス登録し（[DSL Project Config](ja-DSL-Project-Config) 参照）、`use "symbols.alib"` で import する。
+`.aproj` でライブラリのディレクトリをパス登録し（[DSL Project Config](ja-DSL-Project-Config) 参照）、`use "symbols.alib"` で import する。公開前に `aelm lib validate ./parts` を実行して、メタデータ欠如・グリッド外ピン・名前重複を洗い出す（[CLI リファレンス](ja-CLI-Reference.md#lib-validate-134-p3) 参照）。ベクタ編集ツールで作図する場合は `aelm lib compile vendor.svg --to-json` で変換する。
 
-エンドツーエンドのサンプルは [`examples/custom-symbols-smoke/`](https://gitlab.home:8888/apro/eda/aelm/-/tree/main/examples/custom-symbols-smoke) にある。Option A DSL のみで一般的な 10 部品を再実装している。
+命名規則・LICENSE / README テンプレ・GitHub 公開手順・consumer 側からの取り込みは [ライブラリ配布ガイド](ja-Library-Publishing-Guide.md) にまとめてある。
+
+本リポ内のサンプルは [`examples/custom-symbols-smoke/`](https://gitlab.home:8888/apro/eda/aelm/-/tree/main/examples/custom-symbols-smoke) にある。Option A DSL のみで一般的な 10 部品を再実装している。
 
 ---
 
@@ -185,7 +189,7 @@ my-aelm-library/
 - 本体図形は **スタブの根元まで含めて描画する**（2端子部品なら `line (-0.5, 0) -> (0.5, 0)` を入れる）。意図が明示され、`W_SYM_001` も抑えられる。
 - `pin_length >= 0.5` を維持する。0 だと wire が本体を貫通し、SVG 上でショートに見える。
 - シンボル内の `text` は非対話の静的テキスト。op-amp の `+` / `−` 等の内部ラベルに最適。
-- ライブラリ `.alib` 編集の hot reload は `#134-P3` で対応予定。現状は LSP を再起動するかファイルを開き直す。
+- ライブラリ `.alib` 編集の hot reload は `#134-P3` で実装済み。LSP は watched な `.aproj` / `.alib` 変更時に diagnostic を再発行するため、エディタを再起動せずに保存と同時に反映される。
 
 ---
 

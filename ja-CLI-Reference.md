@@ -161,6 +161,53 @@ aelm parse my_circuit.aelm
 aelm layout my_circuit.aelm -m PowerSupply
 ```
 
+### `lib validate` (#134-P3)
+
+`.alib` ファイル 1 つまたはディレクトリをリントして配布可能品質を検査する。
+
+```bash
+aelm lib validate <path> [--strict]
+```
+
+| フラグ | 説明 |
+|--------|------|
+| `<path>` | `.alib` ファイル、またはディレクトリ（再帰的に検索） |
+| `--strict` | メタデータ関連の警告 (L001, L002) をエラーに昇格させる |
+
+Lint ルール:
+
+| コード | 意味                                           | 既定の重大度 |
+|--------|------------------------------------------------|--------------|
+| L001   | `library {}` ヘッダが無い                      | 警告         |
+| L002   | `library.name` が空                            | 警告         |
+| L003   | カスタム symbol のピン位置がグリッド外         | エラー       |
+| L004   | カスタム symbol 名の重複                       | エラー       |
+| L005   | part 名の重複                                  | エラー       |
+| L006   | 未知の symbol テンプレートを参照する part      | エラー       |
+
+### `lib compile` (#134-P3)
+
+SVG サブセット・Aelm DrawCommand JSON・`.alib` `symbol {}` ブロック間を変換する。
+
+```bash
+aelm lib compile <src> [-o <out>] [--to-json] [--to-aelm]
+```
+
+| フラグ | 説明 |
+|--------|------|
+| `<src>` | 入力 `.svg` / `.alib` / `.json` |
+| `-o, --output` | 出力ファイル。省略時は stdout |
+| `--to-json` | Aelm DrawCommand JSON へ変換 |
+| `--to-aelm` | `.alib` `symbol {}` ブロックへ変換 |
+
+受理する SVG サブセットは `<line>` / `<rect>` / `<circle>` / `<polyline>` / `<polygon>` / `<g>` と、`http://aelm.dev/ns` 名前空間の `<aelm:pin>` / `<aelm:label-anchor>` 要素。それ以外の要素が含まれると変換は中止される。
+
+## 組み込み stdlib (#134-P3)
+
+`aelm` バイナリは `include_dir!` により標準ライブラリを内蔵している。ファイルシステム上の stdlib が見つからない場合（`.aproj` 隣接に `stdlib/` が無い、`AELM_STDLIB_PATH` も未設定、バイナリ隣接にも無い）、初回実行時に `$TMPDIR/aelm-embedded-stdlib/` へ展開され、resolver の library paths に追加される。したがって `use "stdlib/parts/passive.alib"` はそのまま動作する。
+
+ファイルシステム上の stdlib が存在する場合はそちらが優先されるため、stdlib を fork して差し替える従来の使い方も維持される。
+
 ## 終了コード
 
 | コード | 意味 |

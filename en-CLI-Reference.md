@@ -28,6 +28,7 @@ cargo install aelm
 |------|-------------|
 | `-v` / `--verbose` | Increase verbosity. Stackable: `-v` = Info, `-vv` = Debug, `-vvv` = Trace |
 | `-L` / `--library-dir <DIR>` | Register an extra library search directory for `use "..."` resolution. Repeatable. Consulted after `base_dir` but before `.aproj` `libraries {}` entries and `AELM_LIBRARY_PATH`. Accepts `~` and `${VAR}` references |
+| `--ignore-version` | Suppress `E_LIB_001` diagnostics emitted when an imported library's `library.aelm_version` requirement is not satisfied by the running Aelm (#134-P3). Malformed requirements (`E_LIB_002`) are still surfaced |
 
 ## Environment Variables
 
@@ -160,6 +161,53 @@ aelm parse my_circuit.aelm
 # Dump layout for a specific module
 aelm layout my_circuit.aelm -m PowerSupply
 ```
+
+### `lib validate` (#134-P3)
+
+Lint one or more `.alib` files for publishable-library quality.
+
+```bash
+aelm lib validate <path> [--strict]
+```
+
+| Flag | Description |
+|------|-------------|
+| `<path>` | `.alib` file, or a directory to search recursively |
+| `--strict` | Promote metadata warnings (L001, L002) to errors |
+
+Lint rules:
+
+| Code  | Meaning                                               | Default severity |
+|-------|-------------------------------------------------------|------------------|
+| L001  | missing `library {}` header                           | warning          |
+| L002  | `library.name` is empty                               | warning          |
+| L003  | custom symbol pin position is off-grid                | error            |
+| L004  | duplicate custom-symbol name                          | error            |
+| L005  | duplicate part name                                   | error            |
+| L006  | part references an unknown symbol template            | error            |
+
+### `lib compile` (#134-P3)
+
+Convert between SVG subset, Aelm DrawCommand JSON, and `.alib` `symbol {}` blocks.
+
+```bash
+aelm lib compile <src> [-o <out>] [--to-json] [--to-aelm]
+```
+
+| Flag | Description |
+|------|-------------|
+| `<src>` | Input `.svg`, `.alib`, or `.json` |
+| `-o, --output` | Output file. When omitted, writes to stdout |
+| `--to-json` | Force conversion to Aelm DrawCommand JSON |
+| `--to-aelm` | Force conversion to `.alib` `symbol {}` blocks |
+
+The SVG subset accepts `<line>`, `<rect>`, `<circle>`, `<polyline>`, `<polygon>`, and `<g>` elements plus `<aelm:pin>` / `<aelm:label-anchor>` under the `http://aelm.dev/ns` namespace. Unsupported elements abort the conversion.
+
+## Embedded Stdlib (#134-P3)
+
+The `aelm` binary ships with the standard library baked in via `include_dir!`. When no filesystem stdlib is reachable (no `stdlib/` next to `.aproj`, no `AELM_STDLIB_PATH`, no `stdlib/` adjacent to the binary), the embedded copy is materialized into `$TMPDIR/aelm-embedded-stdlib/` on first use and appended to the resolver's library paths — so bare `use "stdlib/parts/passive.alib"` imports keep working out of the box.
+
+Filesystem stdlib still wins when present, so forking the stdlib for experimentation is unchanged.
 
 ## Exit Codes
 

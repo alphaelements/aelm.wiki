@@ -19,6 +19,8 @@
 * Standard Library
   * [Parts Catalog](en-Stdlib-Parts)
   * [Symbol Templates](en-Stdlib-Symbols)
+  * [Custom Symbol Authoring](en-Symbol-Authoring)
+  * [Library Publishing Guide](en-Library-Publishing-Guide)
 * Design Rules
   * [DRC Rules](en-DRC-Rules)
 * Editor Reference
@@ -58,6 +60,7 @@
   * [部品カタログ](ja-Stdlib-Parts)
   * [シンボルテンプレート](ja-Stdlib-Symbols)
   * [カスタムシンボル記述](ja-Symbol-Authoring)
+  * [ライブラリ配布ガイド](ja-Library-Publishing-Guide)
 * 設計ルール
   * [DRCルール](ja-DRC-Rules)
 * エディタリファレンス

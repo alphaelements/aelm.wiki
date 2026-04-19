@@ -161,22 +161,36 @@ The fixes are usually local: shift the stub by adjusting `pin_length`, rename th
 
 ## §7 Packaging a Library
 
-A shareable library is just a folder of `.alib` files plus a license:
+A shareable library is a folder of `.alib` files plus a license. Each `.alib`
+starts with a `library {}` metadata header so Aelm can enforce semver on the
+consumer side (#134-P3):
 
 ```
 my-aelm-library/
 ├── README.md
-├── LICENSE                     (MIT recommended)
-├── lib/
-│   ├── symbols.alib            # symbol {} declarations
+├── LICENSE                     (MIT / Apache-2.0 recommended)
+├── parts/
+│   ├── symbols.alib            # symbol {} declarations + library {} header
 │   └── parts.alib              # part {} bindings that use the symbols
 └── examples/
     └── demo.aelm               # something a consumer can render
 ```
 
-Consumers point the `.aproj` at your library directory (see [DSL Project Config](en-DSL-Project-Config)) and then `use "symbols.alib"` as usual.
+Consumers point the `.aproj` at your library directory (see
+[DSL Project Config](en-DSL-Project-Config)) and then `use "symbols.alib"` as
+usual. Run `aelm lib validate ./parts` before publishing to surface missing
+metadata, off-grid pins, and duplicate names
+(see [CLI Reference](en-CLI-Reference.md#lib-validate-134-p3)).
+`aelm lib compile vendor.svg --to-json` converts artwork from a vector editor
+when authoring symbols visually.
 
-A working end-to-end example lives under [`examples/custom-symbols-smoke/`](https://gitlab.home:8888/apro/eda/aelm/-/tree/main/examples/custom-symbols-smoke) — it re-implements ten common parts using only the Option-A DSL.
+Full packaging recipe (naming, LICENSE / README templates, GitHub publishing,
+consumption patterns): see the
+[Library Publishing Guide](en-Library-Publishing-Guide.md).
+
+An in-repo example lives under
+[`examples/custom-symbols-smoke/`](https://gitlab.home:8888/apro/eda/aelm/-/tree/main/examples/custom-symbols-smoke) —
+it re-implements ten common parts using only the Option-A DSL.
 
 ---
 
@@ -185,7 +199,9 @@ A working end-to-end example lives under [`examples/custom-symbols-smoke/`](http
 - Draw the body **including** the stub attach points (`line (-0.5, 0) -> (0.5, 0)` on two-terminal shapes). That both documents the intent and suppresses `W_SYM_001`.
 - Keep `pin_length >= 0.5`. A zero-length stub routes wires through the body and looks like a short in the rendered SVG.
 - `text` inside a symbol renders as non-interactive static text. Use it for inside labels like `+` / `−` on op-amps.
-- Hot-reload of library `.alib` edits is on the roadmap for `#134-P3`. For now, restart the LSP or re-open the file.
+- Hot-reload of library `.alib` edits lands in `#134-P3`: the LSP re-publishes
+  diagnostics when a watched `.aproj` or `.alib` changes, so library edits
+  propagate on save without restarting the editor.
 
 ---
 
