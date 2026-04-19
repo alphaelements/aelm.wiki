@@ -65,9 +65,13 @@ Press `F12` or `Ctrl+Click` on an identifier to jump to its definition:
 | **Part name** | Jumps to the `part` definition block |
 | **Module name** | Jumps to the `module` definition block |
 | **Net name** | Jumps to the `net` declaration |
-| **`use` path** | Navigates to the resolved `.aelm` or `.alib` file |
+| **`use` path** | Navigates to the resolved `.aelm` or `.alib` file. Works for both the segment form (`use passive::{Resistor}`) and the string-literal form (`use "stdlib/parts/passive.alib"`) — the latter path is as clickable as the former (#148). |
 
 Go to Definition works **across files** for imported parts. When a part is brought in via a `use` statement, `F12` opens the source file and positions the cursor at the part definition.
+
+### `.aproj` anchoring (#147)
+
+The LSP anchors every lookup — stdlib, external libraries, `use` resolution — to the `.aproj` **in the same directory as the source file**. Ancestor directories are no longer walked. If a file contains `use` statements without an adjacent `.aproj`, the server publishes `E_PROJ_001` as a diagnostic right on the first `use` line. Builtin-only circuits keep working without a `.aproj`.
 
 ## 5. Document Symbols
 

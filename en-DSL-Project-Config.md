@@ -27,6 +27,13 @@ project {
 | `name` | string | Yes | Project name, used in titles and metadata |
 | `version` | string | Yes | Project version (semver recommended) |
 | `stdlib_version` | string | Yes | Version of the standard library (`std::`) this project depends on |
+| `use_embedded_stdlib` | boolean | No (default `true`) | Allow the binary-bundled stdlib to satisfy `use "stdlib/parts/..."` when no filesystem `stdlib/` exists next to the `.aproj`. Set to `false` to force the project to declare its stdlib via `libraries {}` or a filesystem `stdlib/`. Added in #147. |
+
+## `.aproj` is required when `use` statements are present (#147)
+
+If a source file contains one or more `use` statements, a `.aproj` must exist **in the same directory as that source file**. There is no ancestor walk-up; an `.aproj` higher up the tree does not satisfy the contract. Missing `.aproj` produces the `E_PROJ_001` diagnostic consistently from the CLI, LSP, and the VSCode extension — previously the three tools disagreed on which project file applied.
+
+Circuits that use only the built-in symbols (`resistor`, `transistor_npn`, ...) and no `use` statements keep working without an `.aproj`, preserving the Getting-Started sample UX.
 
 ## Grid Configuration
 
