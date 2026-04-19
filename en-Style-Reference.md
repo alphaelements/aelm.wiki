@@ -161,8 +161,46 @@ These properties apply to component selectors (`*`, type, and ID):
 | `font_color` | color | Text color for component labels |
 | `visible` | boolean | Toggle component visibility |
 | `rotation` | integer | Rotation in degrees (0, 90, 180, 270) |
+| `pin_labels` | boolean | Override the symbol's per-pin `show_label` default (#146). `false` hides every pin name on the matched component; `true` restores them even when the symbol was authored with `show_label: false`. |
+| `pin_numbers` | boolean | Override the symbol's per-pin `show_pin_number` default (#146). `true` surfaces pad numbers (`@N`) on the matched component. |
 
 > **Deprecated (#133)**: `position:` and `lock_level:` used to be accepted on `#Id` selectors for reverse sync. They are now replaced by the `.aelm` inline hints `place:` and `lock:` respectively. Writing them in `.astyle` emits warnings W051 / W052 and has no effect on layout.
+
+### Pin visibility cascade (#146)
+
+Custom symbols can choose whether each pin should show its name
+(`show_label:`) or pad number (`show_pin_number:`) at *authoring
+time*. For consumers who want to override that choice without forking
+the library, `.astyle` and instance-level `style { ... }` blocks
+accept `pin_labels` and `pin_numbers` on any selector:
+
+```astyle
+/* Hide pin names on every Resistor instance */
+.Resistor { pin_labels: false; }
+
+/* But keep them on R1, and add pad numbers there too */
+#R1 { pin_labels: true; pin_numbers: true; }
+```
+
+Or inline on a single instance:
+
+```aelm
+module Board {
+    instances {
+        R1: VendorResistorPart style { pin_labels: false; }
+        R2: VendorResistorPart
+    }
+}
+```
+
+Precedence (highest → lowest):
+
+1. Inline `style { ... }` block on the instance.
+2. `#Id` selector in `.astyle`.
+3. Type / class selector (`Resistor`, `.Resistor`).
+4. Universal `*` selector.
+5. The symbol definition's own `show_label` / `show_pin_number`
+   values (baseline).
 
 ### Pseudo-Element Properties
 

@@ -161,8 +161,41 @@ style {
 | `font_color` | 色 | 部品ラベルのテキスト色 |
 | `visible` | 真偽値 | 部品の表示/非表示 |
 | `rotation` | 整数 | 回転角度（0, 90, 180, 270） |
+| `pin_labels` | 真偽値 | シンボル側の `show_label` デフォルトを上書き（#146）。`false` でマッチした部品の全ピン名ラベルを非表示、`true` でシンボルが `show_label: false` でも表示に戻す |
+| `pin_numbers` | 真偽値 | シンボル側の `show_pin_number` デフォルトを上書き（#146）。`true` でパッド番号（`@N`）を表示 |
 
 > **非推奨（#133）**: `#Id` セレクタで `position:` / `lock_level:` プロパティを使用してリバースシンクを行う機能は非推奨となりました。それぞれ `.aelm` 側のインラインヒント `place:` / `lock:` に置き換えられています。`.astyle` に記述した場合は警告 W051 / W052 が表示され、レイアウトには反映されません。
+
+### ピン可視性カスケード（#146）
+
+カスタムシンボルは**定義時**にピンごとの表示（`show_label:` / `show_pin_number:`）を決めますが、ライブラリを fork せずに**呼び出し側**で上書きしたい場合は `.astyle` とインスタンスレベルの `style { ... }` ブロックで `pin_labels` / `pin_numbers` を任意のセレクタに指定できます：
+
+```astyle
+/* すべての Resistor インスタンスのピン名を非表示 */
+.Resistor { pin_labels: false; }
+
+/* ただし R1 だけは表示し、パッド番号も出す */
+#R1 { pin_labels: true; pin_numbers: true; }
+```
+
+単一インスタンスへのインライン指定:
+
+```aelm
+module Board {
+    instances {
+        R1: VendorResistorPart style { pin_labels: false; }
+        R2: VendorResistorPart
+    }
+}
+```
+
+優先順位（高 → 低）:
+
+1. インスタンス上の `style { ... }` ブロック
+2. `.astyle` の `#Id` セレクタ
+3. 型 / クラス セレクタ (`Resistor`, `.Resistor`)
+4. ユニバーサル `*` セレクタ
+5. シンボル定義側の `show_label` / `show_pin_number`（ベースライン）
 
 ### 擬似要素プロパティ
 
