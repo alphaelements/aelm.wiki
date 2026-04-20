@@ -495,10 +495,32 @@ module MixedCircuit {
 }
 ```
 
+## バンドル接続（`==`）
+
+**ポートバンドル**（I2C、SPI、PowerRail、…）を使うモジュールでは、バンドル型ポート同士を `->` ではなく `==` で結びます。IR でバンドルは信号ごとのワイヤに展開されるため、下流ステージが `==` を見ることはありません。
+
+```aelm
+connections {
+    MCU.i2c_out == SENSOR.i2c_in                // sda + scl のワイヤへ展開
+    HUB.bus     == A.bus == B.bus == C.bus      // マルチドロップチェーン
+    MCU.i2c_out.scl -> DEBUG.probe              // `.signal` アクセスで 1 信号だけ取り出し
+}
+```
+
+完全な解説は [DSL ポートバンドル](DSL-Port-Bundle) にあります（`bundle { }` 宣言、`.signal` アクセス、マルチドロップ、`bundle.{TypeName}` astyle セレクタ、診断 `E_BUNDLE_001` – `E_BUNDLE_004`）。
+
+## フローエッジと電気的 `->` の違い
+
+`connections { }` 内の `->` は常に **電気的** — 2 つの電気ピン／ポート間に 1 本のワイヤを引きます。同じ `->` 記号でも `flow { }` ブロック内では **フローエッジ**（フローチャートの矢印）を意味し、決してワイヤには展開されません。2 つのコンテキストは厳格に分離されており、`flow { }` 内でピン付きエンドポイントを使うと `E_BD_002` エラーになります。
+
+`flow { }` ブロック、ラベル付きエッジ（`->{yes}`）、`flow_node(...)` プリミティブについては [DSL ブロック図・フロー図](DSL-Block-Diagram) を参照してください。
+
 ## 関連ページ
 
 - [DSL 概要](DSL-Overview) -- ファイル種別、ドキュメント構造、基本構文
 - [モジュール定義](DSL-Module-Definition) -- モジュール定義の詳細な構文
+- [DSL ブロック図・フロー図](DSL-Block-Diagram) -- `flow { }` エッジと `stereotype:`
+- [DSL ポートバンドル](DSL-Port-Bundle) -- `bundle { }` と `==` 演算子
 - [配置ヒント](DSL-Placement-Hints) -- グリッド上のコンポーネント配置の制御
 - [DRC ルール](DRC-Rules) -- デザインルールチェックの完全なリスト
 - [回路パターン](Circuit-Patterns) -- よく使われる回路パターンとベストプラクティス

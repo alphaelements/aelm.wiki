@@ -37,15 +37,34 @@ The general structure of a module is:
 
 ```
 module ModuleName {
-    ports { ... }       // Optional: for hierarchical modules
-    style { ... }       // Optional: embedded styles
-    instances { ... }   // Component instances
-    connections { ... } // Wire connections
-    nets { ... }        // Optional: named nets
+    stereotype: circuit  // Optional: render hint (circuit | block_diagram | flow_chart)
+    ports { ... }        // Optional: for hierarchical modules
+    style { ... }        // Optional: embedded styles
+    instances { ... }    // Component instances
+    connections { ... }  // Wire connections
+    flow { ... }         // Optional: flow-chart edges
+    nets { ... }         // Optional: named nets
 }
 ```
 
-All blocks except `instances` and `connections` are optional. Blocks can appear in any order, but the conventional order shown above is recommended.
+All blocks except `instances` are optional -- a pure flow-chart module has no `connections { }` block at all. Blocks can appear in any order, but the conventional order shown above is recommended.
+
+## Stereotype Hint
+
+`stereotype:` is an optional one-liner placed at the top of a module that tells the renderer which diagram style to prefer. Allowed values are `circuit` (the default, for electrical schematics), `block_diagram`, and `flow_chart`. The hint never changes parse / IR / layout semantics -- it only biases visual defaults. See [DSL Block & Flow Diagrams](DSL-Block-Diagram) for the full surface, the `block()` / `flow_node()` primitives, and diagnostics `E_BD_001` – `E_BD_004`.
+
+```
+module PowerOnFlow {
+    stereotype: flow_chart
+    instances {
+        START: flow_node(shape: start, label: "Power On")
+        DONE:  flow_node(shape: end,   label: "Done")
+    }
+    flow {
+        START -> DONE
+    }
+}
+```
 
 ## Style Block
 

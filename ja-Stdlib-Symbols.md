@@ -773,56 +773,157 @@ DIP（デュアルインラインパッケージ）番号付けは**反時計回
 
 ---
 
-## ブロック図シンボル（Phase 4.5-G、Issue #163）
+## 12. ブロック図・フローチャート記号
 
-ブロック図／フロー図向けに追加されたビルトインシンボル群。正式な解説は Phase 4.5-J（#166）で記載する。`antenna` のみ給電ピン 1 本、それ以外はすべてピンなし。
+Aelm には **ブロック図** と **フローチャート** 専用のビルトインシンボルが 29 種追加されています。これらは `block(shape: ...)` および `flow_node(shape: ...)` プリミティブから利用します — DSL 全体像は [DSL ブロック図・フロー図](ja-DSL-Block-Diagram) を参照してください。
 
-### 基本図形（BD-SYM-011）
+共通の約束：
 
-- `block_rect` — 矩形
-- `block_rounded_rect` — 角丸矩形
-- `block_circle` — 円
-- `block_hexagon` — 六角形
-- `block_cloud` — 雲形
-- `block_parallelogram` — 平行四辺形
+- **既定でピンレス。** このセクションに列挙されるシンボルは本体のみを描画します。唯一の例外は `antenna` で、上方向 `feed` ピンを 1 本持ちます。
+- **DSL で使うシェイプ名。** ビルトインシンボル名が `block_rect` の場合、`block(shape: ...)` プリミティブには `block_` プレフィックスを付けずに指定します（`shape: rect`）。下表に両方の表記を併記しています。
+- **ラベルは省略可だが推奨。** 各 `block(...)` / `flow_node(...)` は `label:` 文字列リテラルを受け取り、シェイプ内部に描画します。
 
-### ステレオタイプ（BD-SYM-013）
+### 12.1 ブロック図シンボル
 
-- `actor` — 棒人間
-- `database` — 横置き円筒
-- `cylinder` — 縦置き円筒
-- `queue` — 矩形+右半円
-- `antenna` — 三角+波形（`feed` ピン 1 本、上方向）
-- `display_monitor` — 角丸矩形+台座
-- `sensor` — 六角形+センサアイコン
-- `server` — 矩形+横線
-- `storage_disk` — 円柱+斜線
+抽象シェイプ・ステレオタイプ部品・信号源を合わせた 19 種。
 
-### 信号源（BD-SYM-014）
+#### 12.1.1 基本図形
 
-- `oscillator_block`
-- `signal_generator`
-- `clock_source`
-- `noise_source`
+6 種の基本ブロックは汎用的な幾何コンテナです。より強い意味合いのシェイプが当てはまらない場合に使います。
 
----
+| シンボル名               | `shape:` 値          | 描画ボディ                          |
+|--------------------------|----------------------|-------------------------------------|
+| `block_rect`             | `rect`               | 矩形                                |
+| `block_rounded_rect`     | `rounded_rect`       | 角丸矩形                            |
+| `block_circle`           | `circle`             | 円                                  |
+| `block_hexagon`          | `hexagon`            | 正六角形                            |
+| `block_cloud`            | `cloud`              | 凹凸のある雲形アウトライン          |
+| `block_parallelogram`    | `parallelogram`      | 斜めの平行四辺形                    |
 
-## フローチャート記号（Phase 4.5-H, Issue #164）
+```aelm
+module Shapes {
+    stereotype: block_diagram
 
-`FOO: flow_node(shape: ...)` と `flow { A -> B }` エッジから駆動される 10 種のフローチャート記号。すべてピンなし。正式な解説は Phase 4.5-J（#166）で記載する。
+    instances {
+        A: block(shape: rect,          label: "Input")
+        B: block(shape: rounded_rect,  label: "Buffer")
+        C: block(shape: circle,        label: "Mixer")
+        D: block(shape: hexagon,       label: "Bus")
+        E: block(shape: cloud,         label: "Cloud")
+        F: block(shape: parallelogram, label: "Data")
+    }
+}
+```
 
-### 終端（BD-SYM-012）
+#### 12.1.2 ステレオタイプシェイプ
 
-- `flow_start` — 開始スタジアム
-- `flow_end` — 終了スタジアム
+UML／ネットワーク／ハードウェア図で定着した意味を持つ 9 種。
 
-### 処理（BD-SYM-012）
+| シンボル名         | `shape:` 値        | 視覚要素                                         |
+|--------------------|--------------------|--------------------------------------------------|
+| `actor`            | `actor`            | 棒人間 — 外部ユーザ／エージェント                 |
+| `database`         | `database`         | 横置き円筒 — データストア                         |
+| `cylinder`         | `cylinder`         | 縦置き円筒 — 汎用ストレージ                        |
+| `queue`            | `queue`            | 矩形＋右半円 — FIFO／キュー                        |
+| `antenna`          | `antenna`          | 三角の上に放射波                                   |
+| `display_monitor`  | `display_monitor`  | 角丸矩形＋台座 — ディスプレイ／HMI                 |
+| `sensor`           | `sensor`           | 六角形＋センサアイコン — 物理センサ                |
+| `server`           | `server`           | 矩形＋横線 — コンピュートノード                    |
+| `storage_disk`     | `storage_disk`     | 円柱＋斜線 — 回転メディア                          |
 
-- `flow_process` — 矩形
-- `flow_decision` — 菱形
-- `flow_io` — 平行四辺形
-- `flow_subprocess` — 内側縦線付き矩形
-- `flow_connector` — 小円
-- `flow_document` — 下辺波形矩形
-- `flow_delay` — D 形
-- `flow_manual` — 上底短の台形
+`antenna` には上向きの `feed` ピンが 1 本あります。RF 給電を実ネットに接続したいときに使います：
+
+```aelm
+part RfFrontEnd {
+    pins { feed: passive @1 }
+    symbol: antenna
+}
+```
+
+その他のステレオタイプシンボルはピンレスで、バンドルポート（[ポートバンドル](ja-DSL-Port-Bundle)）や `flow { }` エッジ経由で図に参加します。
+
+#### 12.1.3 信号源
+
+アナログ／RF ブロック図の上部に描かれる信号・クロック・雑音発生器 4 種。
+
+| シンボル名          | `shape:` 値         | 視覚要素                                         |
+|---------------------|---------------------|--------------------------------------------------|
+| `oscillator_block`  | `oscillator_block`  | 矩形＋小さな正弦波グリフ                          |
+| `signal_generator`  | `signal_generator`  | 矩形＋汎用波形グリフ                              |
+| `clock_source`      | `clock_source`      | 矩形＋矩形波グリフ                                |
+| `noise_source`      | `noise_source`      | 矩形＋密なランダム線グリフ                        |
+
+```aelm
+module AnalogFrontEnd {
+    stereotype: block_diagram
+
+    instances {
+        XTAL:  block(shape: oscillator_block, label: "10 MHz XO")
+        SWEEP: block(shape: signal_generator, label: "Sweep Gen")
+        CLK:   block(shape: clock_source,     label: "Sys Clock")
+        NOISE: block(shape: noise_source,     label: "Dither")
+    }
+}
+```
+
+19 種のブロックシンボルを一望できるサンプルとして `examples/block_symbol_gallery.aelm` がリポジトリに同梱されています。
+
+### 12.2 フローチャート記号
+
+`flow_node(shape: ...)` でインスタンス化する 10 種のフローチャートプリミティブ。すべてピンレスで、`flow { A -> B }` エッジで接続します（[DSL ブロック図・フロー図 §3](ja-DSL-Block-Diagram#3-flow_node-プリミティブと-flow--ブロック)）。
+
+#### 12.2.1 終端
+
+| シンボル名   | `shape:` 値 | 視覚要素                              |
+|--------------|-------------|---------------------------------------|
+| `flow_start` | `start`     | 塗りつぶし「スタジアム」 — 開始        |
+| `flow_end`   | `end`       | アウトライン「スタジアム」 — 終了      |
+
+#### 12.2.2 処理と分岐
+
+| シンボル名         | `shape:` 値     | 意味                                                          |
+|--------------------|-----------------|---------------------------------------------------------------|
+| `flow_process`     | `process`       | 矩形 — 通常のアクション／処理                                   |
+| `flow_decision`    | `decision`      | 菱形 — 条件分岐（通常 `->{yes}` / `->{no}` とセット）           |
+| `flow_io`          | `io`            | 平行四辺形 — 入出力                                            |
+| `flow_subprocess`  | `subprocess`    | 内側縦線付き矩形 — 事前定義サブルーチン                        |
+| `flow_connector`   | `connector`     | 小円 — ページオフ／ページ間コネクタ                            |
+| `flow_document`    | `document`      | 下辺波形矩形 — ドキュメント／レポート出力                      |
+| `flow_delay`       | `delay`         | D 形 — 時間遅延                                                |
+| `flow_manual`      | `manual`        | 上底短の台形 — 手動操作                                        |
+
+エンドツーエンドの例（`examples/flow-chart-power-on.aelm` にも同梱）：
+
+```aelm
+module PowerOnFlow {
+    stereotype: flow_chart
+
+    instances {
+        START:    flow_node(shape: start,      label: "Power On")
+        SELFTEST: flow_node(shape: process,    label: "Self-Test")
+        OK:       flow_node(shape: decision,   label: "Pass?")
+        LOAD:     flow_node(shape: subprocess, label: "Load Firmware")
+        LOGERR:   flow_node(shape: document,   label: "Log Error")
+        WAIT:     flow_node(shape: delay,      label: "Wait 5s")
+        RUN:      flow_node(shape: io,         label: "Run User App")
+        DONE:     flow_node(shape: end,        label: "Done")
+    }
+
+    flow {
+        START -> SELFTEST -> OK
+        OK ->{yes} LOAD -> RUN -> DONE
+        OK ->{no}  LOGERR -> WAIT -> SELFTEST
+    }
+}
+```
+
+### 12.3 診断
+
+ブロック用シェイプを `flow_node()` で指定（あるいはその逆）、または `shape:` の省略は `E_BD_003` / `E_BD_004` を発生させます（[DSL ブロック図・フロー図 §6](ja-DSL-Block-Diagram#6-診断e_bd_001--e_bd_004)）。
+
+### 12.4 関連リンク
+
+- [DSL ブロック図・フロー図](ja-DSL-Block-Diagram) — `block()` / `flow_node()` の DSL 構文
+- [ポートバンドル](ja-DSL-Port-Bundle) — `block()` スタブにバンドルポートでピンを足す方法
+- [回路パターン](ja-Circuit-Patterns) — 実行可能なブロック図・フローチャートパターン
+- [カスタムシンボル記述](ja-Symbol-Authoring) — 自前ブロックシェイプの追加方法

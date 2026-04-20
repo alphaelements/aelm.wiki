@@ -773,56 +773,157 @@ DIP (Dual In-line Package) numbering follows the **counter-clockwise** conventio
 
 ---
 
-## Block Diagram Symbols (Phase 4.5-G, Issue #163)
+## 12. Block & Flow Diagram Symbols
 
-New built-in symbols introduced for block / flow diagrams. Full descriptions land with Phase 4.5-J (#166). Each is pin-less except `antenna` (1 feed pin).
+Aelm ships 29 additional built-in symbols dedicated to **block diagrams** and **flow charts**. They are consumed via the `block(shape: ...)` and `flow_node(shape: ...)` primitives — see [DSL Block & Flow Diagrams](en-DSL-Block-Diagram) for the full DSL surface.
 
-### Basic Shapes (BD-SYM-011)
+Shared conventions:
 
-- `block_rect` — rectangle
-- `block_rounded_rect` — rounded rectangle
-- `block_circle` — circle
-- `block_hexagon` — hexagon
-- `block_cloud` — cloud shape
-- `block_parallelogram` — parallelogram
+- **Pin-less by default.** Every symbol in this section draws a body only; the sole exception is `antenna`, which exposes a single upward `feed` pin.
+- **Shape name used in the DSL.** Where the built-in symbol name is `block_rect`, the `block(shape: ...)` primitive accepts it without the `block_` prefix (`shape: rect`). The table below gives both spellings.
+- **Label is optional but encouraged.** Every `block(...)` / `flow_node(...)` takes an optional `label:` string literal rendered inside the shape.
 
-### Stereotypes (BD-SYM-013)
+### 12.1 Block Diagram Symbols
 
-- `actor` — stick figure
-- `database` — horizontal cylinder
-- `cylinder` — vertical cylinder
-- `queue` — rectangle with right semicircle
-- `antenna` — triangle + waves (1 `feed` pin, upward)
-- `display_monitor` — rounded rectangle with stand
-- `sensor` — hexagon with sensor glyph
-- `server` — rectangle with horizontal stripes
-- `storage_disk` — cylinder with diagonal stripe
+Nineteen symbols covering abstract shapes, stereotypical components, and signal sources.
 
-### Signal Sources (BD-SYM-014)
+#### 12.1.1 Basic Shapes
 
-- `oscillator_block`
-- `signal_generator`
-- `clock_source`
-- `noise_source`
+The six fundamental blocks are plain geometric containers — use them when no stronger semantic match applies.
 
----
+| Symbol name              | `shape:` value       | Rendered body                        |
+|--------------------------|----------------------|--------------------------------------|
+| `block_rect`             | `rect`               | Rectangle                            |
+| `block_rounded_rect`     | `rounded_rect`       | Rounded rectangle                    |
+| `block_circle`           | `circle`             | Circle                               |
+| `block_hexagon`          | `hexagon`            | Regular hexagon                      |
+| `block_cloud`            | `cloud`              | Bumpy cloud outline                  |
+| `block_parallelogram`    | `parallelogram`      | Slanted parallelogram                |
 
-## Flow-Chart Symbols (Phase 4.5-H, Issue #164)
+```aelm
+module Shapes {
+    stereotype: block_diagram
 
-Ten flow-chart primitives driven by `FOO: flow_node(shape: ...)` and connected via `flow { A -> B }` edges. All are pin-less. Full descriptions land with Phase 4.5-J (#166).
+    instances {
+        A: block(shape: rect,          label: "Input")
+        B: block(shape: rounded_rect,  label: "Buffer")
+        C: block(shape: circle,        label: "Mixer")
+        D: block(shape: hexagon,       label: "Bus")
+        E: block(shape: cloud,         label: "Cloud")
+        F: block(shape: parallelogram, label: "Data")
+    }
+}
+```
 
-### Terminators (BD-SYM-012)
+#### 12.1.2 Stereotyped Shapes
 
-- `flow_start` — start stadium
-- `flow_end` — end stadium
+Nine shapes carry a conventional meaning from UML / network / hardware diagrams.
 
-### Processes (BD-SYM-012)
+| Symbol name        | `shape:` value     | Visual cue                                         |
+|--------------------|--------------------|----------------------------------------------------|
+| `actor`            | `actor`            | Stick figure — external user / agent               |
+| `database`         | `database`         | Horizontal cylinder — data store                   |
+| `cylinder`         | `cylinder`         | Vertical cylinder — generic storage                |
+| `queue`            | `queue`            | Rectangle with right semicircle — FIFO / queue     |
+| `antenna`          | `antenna`          | Triangle topped with radiating waves               |
+| `display_monitor`  | `display_monitor`  | Rounded rectangle on a stand — display / HMI       |
+| `sensor`           | `sensor`           | Hexagon with sensor glyph — physical sensor        |
+| `server`           | `server`           | Rectangle with horizontal stripes — compute node   |
+| `storage_disk`     | `storage_disk`     | Cylinder with diagonal stripe — spinning media     |
 
-- `flow_process` — rectangle
-- `flow_decision` — diamond
-- `flow_io` — parallelogram
-- `flow_subprocess` — rectangle with inner rails
-- `flow_connector` — small circle
-- `flow_document` — wavy-bottom rectangle
-- `flow_delay` — D shape
-- `flow_manual` — trapezoid (short top)
+`antenna` carries a single upward-pointing `feed` pin. Use it when the RF feed needs to connect to a real electrical net:
+
+```aelm
+part RfFrontEnd {
+    pins { feed: passive @1 }
+    symbol: antenna
+}
+```
+
+All other stereotyped symbols are pin-less and participate in the diagram through bundle ports (see [Port Bundles](en-DSL-Port-Bundle)) or `flow { }` edges.
+
+#### 12.1.3 Signal Sources
+
+Four shapes represent signal / clock / noise generators typically drawn at the top of an analog or RF block diagram.
+
+| Symbol name         | `shape:` value       | Visual cue                                        |
+|---------------------|----------------------|---------------------------------------------------|
+| `oscillator_block`  | `oscillator_block`   | Rectangle with a small sine-wave glyph            |
+| `signal_generator`  | `signal_generator`   | Rectangle with a generic waveform glyph           |
+| `clock_source`      | `clock_source`       | Rectangle with a square-wave glyph                |
+| `noise_source`      | `noise_source`       | Rectangle with a dense random-line glyph          |
+
+```aelm
+module AnalogFrontEnd {
+    stereotype: block_diagram
+
+    instances {
+        XTAL:  block(shape: oscillator_block, label: "10 MHz XO")
+        SWEEP: block(shape: signal_generator, label: "Sweep Gen")
+        CLK:   block(shape: clock_source,     label: "Sys Clock")
+        NOISE: block(shape: noise_source,     label: "Dither")
+    }
+}
+```
+
+All 19 block symbols are also exhibited together in `examples/block_symbol_gallery.aelm` in the repository.
+
+### 12.2 Flow-Chart Symbols
+
+Ten flow-chart primitives instantiated with `flow_node(shape: ...)`. All are pin-less and connected via `flow { A -> B }` edges — see [DSL Block & Flow Diagrams §3](en-DSL-Block-Diagram#3-the-flow_node-primitive-and-flow-block).
+
+#### 12.2.1 Terminators
+
+| Symbol name  | `shape:` value | Visual cue                            |
+|--------------|----------------|---------------------------------------|
+| `flow_start` | `start`        | Filled "stadium" (rounded ends) — start|
+| `flow_end`   | `end`          | Outlined "stadium" — end              |
+
+#### 12.2.2 Processes and Branches
+
+| Symbol name        | `shape:` value  | Meaning                                                     |
+|--------------------|-----------------|-------------------------------------------------------------|
+| `flow_process`     | `process`       | Rectangle — a regular action / step                         |
+| `flow_decision`    | `decision`      | Diamond — conditional branch (usually with `->{yes}`/`->{no}`) |
+| `flow_io`          | `io`            | Parallelogram — input / output                              |
+| `flow_subprocess`  | `subprocess`    | Rectangle with inner rails — predefined sub-routine         |
+| `flow_connector`   | `connector`     | Small circle — off-page / cross-page connector              |
+| `flow_document`    | `document`      | Rectangle with wavy bottom — document / report output       |
+| `flow_delay`       | `delay`         | D shape — timed delay                                       |
+| `flow_manual`      | `manual`        | Trapezoid with short top — manual operation                 |
+
+End-to-end example (also available at `examples/flow-chart-power-on.aelm`):
+
+```aelm
+module PowerOnFlow {
+    stereotype: flow_chart
+
+    instances {
+        START:    flow_node(shape: start,      label: "Power On")
+        SELFTEST: flow_node(shape: process,    label: "Self-Test")
+        OK:       flow_node(shape: decision,   label: "Pass?")
+        LOAD:     flow_node(shape: subprocess, label: "Load Firmware")
+        LOGERR:   flow_node(shape: document,   label: "Log Error")
+        WAIT:     flow_node(shape: delay,      label: "Wait 5s")
+        RUN:      flow_node(shape: io,         label: "Run User App")
+        DONE:     flow_node(shape: end,        label: "Done")
+    }
+
+    flow {
+        START -> SELFTEST -> OK
+        OK ->{yes} LOAD -> RUN -> DONE
+        OK ->{no}  LOGERR -> WAIT -> SELFTEST
+    }
+}
+```
+
+### 12.3 Diagnostics
+
+Using a block shape on `flow_node()` (or vice versa), or omitting `shape:` altogether, raises `E_BD_003` / `E_BD_004`. See [DSL Block & Flow Diagrams §6](en-DSL-Block-Diagram#6-diagnostics-e_bd_001--e_bd_004).
+
+### 12.4 See Also
+
+- [DSL Block & Flow Diagrams](en-DSL-Block-Diagram) — DSL syntax for `block()` / `flow_node()`
+- [Port Bundles](en-DSL-Port-Bundle) — adding pins to a `block()` stub via bundle ports
+- [Circuit Patterns](en-Circuit-Patterns) — runnable block-diagram and flow-chart patterns
+- [Custom Symbol Authoring](en-Symbol-Authoring) — how to add your own block shape

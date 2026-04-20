@@ -39,6 +39,8 @@ DSLを使って部品、モジュール、接続、ビジュアルスタイル�
 | [Part Definition](en-DSL-Part-Definition) | [部品定義](ja-DSL-Part-Definition) |
 | [Module Definition](en-DSL-Module-Definition) | [モジュール定義](ja-DSL-Module-Definition) |
 | [Connections](en-DSL-Connections) | [接続](ja-DSL-Connections) |
+| [Block & Flow Diagrams](en-DSL-Block-Diagram) | [ブロック図・フロー図](ja-DSL-Block-Diagram) |
+| [Port Bundles](en-DSL-Port-Bundle) | [ポートバンドル](ja-DSL-Port-Bundle) |
 | [Placement Hints](en-DSL-Placement-Hints) | [配置ヒント](ja-DSL-Placement-Hints) |
 | [Expressions & Values](en-DSL-Expressions-Values) | [式と値](ja-DSL-Expressions-Values) |
 | [Project Config](en-DSL-Project-Config) | [プロジェクト設定](ja-DSL-Project-Config) |
@@ -61,6 +63,7 @@ VSCode内でライブプレビュー、配線ツール、言語サーバー機�
 | [Wiring](en-Editor-Wiring) | [配線](ja-Editor-Wiring) |
 | [Commands](en-Editor-Commands) | [コマンド](ja-Editor-Commands) |
 | [LSP Features](en-Editor-LSP) | [LSP機能](ja-Editor-LSP) |
+| [Breadcrumb Navigation](en-Editor-Breadcrumb) | [パンくずナビ](ja-Editor-Breadcrumb) |
 | [Markdown Preview](en-Editor-Markdown-Preview) | [Markdownプレビュー](ja-Editor-Markdown-Preview) |
 
 ### 3. CLI Reference / CLIリファレンス

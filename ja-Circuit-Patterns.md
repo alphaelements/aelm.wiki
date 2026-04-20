@@ -452,12 +452,140 @@ module MainBoard {
 
 ---
 
+## 9. ブロック図 -- システムレベル俯瞰
+
+ブロック図はシステム全体をサブシステム粒度でスケッチします。各ノードは `block(shape: ..., label: ...)` のインスタンスで、接続はバンドルポートまたは `flow { }` エッジ経由です。`stereotype: block_diagram` ヒントでレンダラがブロックレーン既定値に切り替わります。
+
+まだ回路を分解中の初期段階で使う定番パターンです。実行可能サンプルは `examples/block_symbol_gallery.aelm`。
+
+```aelm
+bundle I2C {
+    signals {
+        sda: bidirectional
+        scl: output
+    }
+    style { bundle_marker: slash }
+}
+
+module SensorHub {
+    stereotype: block_diagram
+
+    instances {
+        MCU:    block(shape: rect,     label: "MCU") {
+            ports {
+                i2c_out: I2C out
+            }
+        }
+        TEMP:   block(shape: sensor,   label: "Temp Sensor") {
+            ports {
+                i2c_in: I2C in
+            }
+        }
+        CLOUD:  block(shape: cloud,    label: "Cloud API")
+        RADIO:  block(shape: antenna,  label: "LTE") {
+            ports {
+                feed: passive @1
+            }
+        }
+        STORE:  block(shape: database, label: "History DB")
+    }
+
+    connections {
+        MCU.i2c_out == TEMP.i2c_in
+    }
+}
+```
+
+`MCU` と `TEMP` はバンドルポートを公開して、「この 2 チップは I2C で話す」という意図を保ちつつ図を抽象的にキープしています。`CLOUD`、`RADIO`、`STORE` はピンレスのプレースホルダのままで、今すぐ詳細を詰めなくても意図だけ伝えられます。
+
+---
+
+## 10. フローチャート -- 電源投入シーケンス
+
+フローチャートは回路ではなく *振る舞い* をモデル化します。各ステップは `flow_node(shape: ..., label: ...)` で、エッジは専用の `flow { }` ブロックに書き、`->{yes}` / `->{no}` のようなラベルを付けられます。
+
+`examples/flow-chart-power-on.aelm` と同じパターンです。
+
+```aelm
+module PowerOnFlow {
+    stereotype: flow_chart
+
+    instances {
+        START:    flow_node(shape: start,      label: "Power On")
+        SELFTEST: flow_node(shape: process,    label: "Self-Test")
+        OK:       flow_node(shape: decision,   label: "Pass?")
+        LOAD:     flow_node(shape: subprocess, label: "Load Firmware")
+        LOGERR:   flow_node(shape: document,   label: "Log Error")
+        WAIT:     flow_node(shape: delay,      label: "Wait 5s")
+        RUN:      flow_node(shape: io,         label: "Run User App")
+        DONE:     flow_node(shape: end,        label: "Done")
+    }
+
+    flow {
+        START -> SELFTEST -> OK
+        OK ->{yes} LOAD -> RUN -> DONE
+        OK ->{no}  LOGERR -> WAIT -> SELFTEST
+    }
+}
+```
+
+`OK` の判定はラベル付き矢印で分岐します。`WAIT` が `SELFTEST` に戻ることで、疑似コードに隠れがちなリトライループが図として明示されます。
+
+---
+
+## 11. 混在階層 -- 回路＋ブロック＋フロー
+
+Aelm は実電気部品・抽象ブロック・フローチャートノードを同一モジュールに置くことを許容します。レイアウトエンジンは各インスタンスを適切なレーン（electrical / block / flow）に割り当てます。ソース：`examples/mixed-hierarchy.aelm`。
+
+```aelm
+part Resistor {
+    pins {
+        a: passive @1
+        b: passive @2
+    }
+    symbol: resistor
+}
+
+module MixedHierarchy {
+    stereotype: block_diagram
+
+    instances {
+        // 従来の回路部品
+        R1: Resistor
+
+        // ブロック図の抽象シェイプ
+        MCU:  block(shape: rect,         label: "MCU")
+        MEM:  block(shape: rounded_rect, label: "Memory")
+        BUS:  block(shape: hexagon,      label: "Bus")
+
+        // フローチャートのノード
+        BOOT: flow_node(shape: start,   label: "Boot")
+        INIT: flow_node(shape: process, label: "Init Peripherals")
+        IDLE: flow_node(shape: end,     label: "Idle Loop")
+    }
+
+    connections {
+        R1.a -> R1.b          // 電気のみ
+    }
+
+    flow {
+        BOOT -> INIT -> IDLE  // フローのみ
+    }
+}
+```
+
+ファームウェアの振る舞いをそれが動くハードウェアと並べてドキュメント化する場合や、レガシーなブロック図をサブシステム単位で実回路図に段階移行する場合に使える構成です。
+
+---
+
 ## 関連ページ
 
 - [DSL 概要](DSL-Overview) -- 言語リファレンス全体
 - [DSL パート定義](DSL-Part-Definition) -- カスタムパートの定義方法
 - [DSL モジュール定義](DSL-Module-Definition) -- モジュール構文とポート
 - [DSL コネクション](DSL-Connections) -- 接続構文とネットラベル
+- [DSL ブロック図・フロー図](DSL-Block-Diagram) -- `block()` / `flow_node()` / `stereotype:`
+- [DSL ポートバンドル](DSL-Port-Bundle) -- `bundle { }` と `==` 演算子
 - [DSL 配置ヒント](DSL-Placement-Hints) -- `place:` と `rot:` の構文
 - [標準ライブラリ パーツ](Stdlib-Parts) -- 標準ライブラリコンポーネント
 - [はじめに](Getting-Started) -- Aelm の最初の一歩

@@ -11,6 +11,8 @@
   * [Part Definition](en-DSL-Part-Definition)
   * [Module Definition](en-DSL-Module-Definition)
   * [Connections](en-DSL-Connections)
+  * [Block & Flow Diagrams](en-DSL-Block-Diagram)
+  * [Port Bundles](en-DSL-Port-Bundle)
   * [Placement Hints](en-DSL-Placement-Hints)
   * [Expressions & Values](en-DSL-Expressions-Values)
   * [Project Config](en-DSL-Project-Config)
@@ -30,6 +32,7 @@
   * [Wiring](en-Editor-Wiring)
   * [Commands](en-Editor-Commands)
   * [LSP Features](en-Editor-LSP)
+  * [Breadcrumb Navigation](en-Editor-Breadcrumb)
   * [Markdown Preview](en-Editor-Markdown-Preview)
 * CLI Reference
   * [Commands](en-CLI-Reference)
@@ -51,6 +54,8 @@
   * [部品定義](ja-DSL-Part-Definition)
   * [モジュール定義](ja-DSL-Module-Definition)
   * [接続](ja-DSL-Connections)
+  * [ブロック図・フロー図](ja-DSL-Block-Diagram)
+  * [ポートバンドル](ja-DSL-Port-Bundle)
   * [配置ヒント](ja-DSL-Placement-Hints)
   * [式と値](ja-DSL-Expressions-Values)
   * [プロジェクト設定](ja-DSL-Project-Config)
@@ -70,6 +75,7 @@
   * [配線](ja-Editor-Wiring)
   * [コマンド](ja-Editor-Commands)
   * [LSP機能](ja-Editor-LSP)
+  * [パンくずナビ](ja-Editor-Breadcrumb)
   * [Markdownプレビュー](ja-Editor-Markdown-Preview)
 * CLIリファレンス
   * [コマンド](ja-CLI-Reference)

@@ -495,10 +495,32 @@ module MixedCircuit {
 }
 ```
 
+## Bundle Connections (`==`)
+
+For modules that use **port bundles** (I2C, SPI, PowerRail, ...), connect two bundle-typed ports with `==` instead of `->`. The IR expands the bundle into one wire per signal, so downstream stages never see `==`.
+
+```aelm
+connections {
+    MCU.i2c_out == SENSOR.i2c_in                // expands to sda + scl wires
+    HUB.bus     == A.bus == B.bus == C.bus      // multi-drop chain
+    MCU.i2c_out.scl -> DEBUG.probe              // pluck a single signal with `.signal` access
+}
+```
+
+Full reference: [DSL Port Bundles](DSL-Port-Bundle) covers `bundle { }` declarations, `.signal` access, multi-drop, the `bundle.{TypeName}` astyle selector, and diagnostics `E_BUNDLE_001` – `E_BUNDLE_004`.
+
+## Flow Edges vs. Electrical `->`
+
+Inside `connections { }`, the `->` operator is always **electrical** -- it draws a wire between two electrical pins or ports. The same `->` glyph inside a `flow { }` block means a **flow edge** in a flow chart; it never expands to a wire. The two contexts are strictly separated, so Aelm can enforce a pin-dotted endpoint inside `flow { }` is an error (`E_BD_002`).
+
+See [DSL Block & Flow Diagrams](DSL-Block-Diagram) for the `flow { }` block, labelled edges (`->{yes}`), and the `flow_node(...)` primitive.
+
 ## See Also
 
 - [DSL Overview](DSL-Overview) -- File types, document structure, and basic syntax
 - [Module Definition](DSL-Module-Definition) -- Detailed syntax for defining modules
+- [DSL Block & Flow Diagrams](DSL-Block-Diagram) -- `flow { }` edges and `stereotype:`
+- [DSL Port Bundles](DSL-Port-Bundle) -- `bundle { }` and the `==` operator
 - [Placement Hints](DSL-Placement-Hints) -- Controlling component placement on the grid
 - [DRC Rules](DRC-Rules) -- Complete list of design rule checks
 - [Circuit Patterns](Circuit-Patterns) -- Common circuit patterns and best practices

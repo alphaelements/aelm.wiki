@@ -452,12 +452,140 @@ The `Amplifier` module declares four ports (`inp`, `out`, `vcc`, `gnd`) that bec
 
 ---
 
+## 9. Block Diagram -- System-Level Overview
+
+A block diagram sketches an entire system at the subsystem level. Each node is a `block(shape: ..., label: ...)` instance, connections happen through bundle ports or `flow { }` edges. The `stereotype: block_diagram` hint switches the renderer to the block-lane defaults.
+
+This pattern is the canonical starting point when a full circuit is still being decomposed -- see also the runnable sample at `examples/block_symbol_gallery.aelm`.
+
+```aelm
+bundle I2C {
+    signals {
+        sda: bidirectional
+        scl: output
+    }
+    style { bundle_marker: slash }
+}
+
+module SensorHub {
+    stereotype: block_diagram
+
+    instances {
+        MCU:    block(shape: rect,     label: "MCU") {
+            ports {
+                i2c_out: I2C out
+            }
+        }
+        TEMP:   block(shape: sensor,   label: "Temp Sensor") {
+            ports {
+                i2c_in: I2C in
+            }
+        }
+        CLOUD:  block(shape: cloud,    label: "Cloud API")
+        RADIO:  block(shape: antenna,  label: "LTE") {
+            ports {
+                feed: passive @1
+            }
+        }
+        STORE:  block(shape: database, label: "History DB")
+    }
+
+    connections {
+        MCU.i2c_out == TEMP.i2c_in
+    }
+}
+```
+
+The `MCU` and `TEMP` blocks publish bundle ports, letting you keep the diagram abstract while still conveying that the two chips speak I2C. The `CLOUD`, `RADIO`, and `STORE` blocks remain pin-less placeholders -- they document intent without forcing every detail today.
+
+---
+
+## 10. Flow Chart -- Power-On Sequence
+
+Flow charts model *behaviour*, not circuits. Each step is a `flow_node(shape: ..., label: ...)` node; edges live inside a dedicated `flow { }` block and accept labels such as `->{yes}` / `->{no}`.
+
+This pattern matches `examples/flow-chart-power-on.aelm` in the repository.
+
+```aelm
+module PowerOnFlow {
+    stereotype: flow_chart
+
+    instances {
+        START:    flow_node(shape: start,      label: "Power On")
+        SELFTEST: flow_node(shape: process,    label: "Self-Test")
+        OK:       flow_node(shape: decision,   label: "Pass?")
+        LOAD:     flow_node(shape: subprocess, label: "Load Firmware")
+        LOGERR:   flow_node(shape: document,   label: "Log Error")
+        WAIT:     flow_node(shape: delay,      label: "Wait 5s")
+        RUN:      flow_node(shape: io,         label: "Run User App")
+        DONE:     flow_node(shape: end,        label: "Done")
+    }
+
+    flow {
+        START -> SELFTEST -> OK
+        OK ->{yes} LOAD -> RUN -> DONE
+        OK ->{no}  LOGERR -> WAIT -> SELFTEST
+    }
+}
+```
+
+The `OK` decision branches with labelled arrows. `WAIT` loops back to `SELFTEST`, so the retry loop is explicit rather than hidden in pseudocode.
+
+---
+
+## 11. Mixed Hierarchy -- Circuit + Block + Flow
+
+Aelm lets you put real electrical parts, abstract blocks, and flow-chart nodes in the same module. The layout engine assigns each instance to its appropriate lane (electrical / block / flow). Source: `examples/mixed-hierarchy.aelm`.
+
+```aelm
+part Resistor {
+    pins {
+        a: passive @1
+        b: passive @2
+    }
+    symbol: resistor
+}
+
+module MixedHierarchy {
+    stereotype: block_diagram
+
+    instances {
+        // Classic circuit part
+        R1: Resistor
+
+        // Block-diagram abstract shapes
+        MCU:  block(shape: rect,         label: "MCU")
+        MEM:  block(shape: rounded_rect, label: "Memory")
+        BUS:  block(shape: hexagon,      label: "Bus")
+
+        // Flow-chart nodes
+        BOOT: flow_node(shape: start,   label: "Boot")
+        INIT: flow_node(shape: process, label: "Init Peripherals")
+        IDLE: flow_node(shape: end,     label: "Idle Loop")
+    }
+
+    connections {
+        R1.a -> R1.b          // electrical only
+    }
+
+    flow {
+        BOOT -> INIT -> IDLE  // flow only
+    }
+}
+```
+
+Use this pattern when documenting firmware-level behaviour alongside the hardware that runs it, or when migrating a legacy block diagram into a real schematic one subsystem at a time.
+
+---
+
 ## See Also
 
 - [DSL Overview](DSL-Overview) -- Complete language reference
 - [DSL Part Definition](DSL-Part-Definition) -- How to define custom parts
 - [DSL Module Definition](DSL-Module-Definition) -- Module syntax and ports
 - [DSL Connections](DSL-Connections) -- Connection syntax and net labels
+- [DSL Block & Flow Diagrams](DSL-Block-Diagram) -- `block()` / `flow_node()` / `stereotype:`
+- [DSL Port Bundles](DSL-Port-Bundle) -- `bundle { }` and the `==` operator
 - [DSL Placement Hints](DSL-Placement-Hints) -- `place:` and `rot:` syntax
 - [Stdlib Parts](Stdlib-Parts) -- Standard library components
 - [Getting Started](Getting-Started) -- First steps with Aelm

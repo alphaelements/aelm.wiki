@@ -37,15 +37,34 @@ module LedDriver {
 
 ```
 module ModuleName {
-    ports { ... }       // オプション：階層モジュール用
-    style { ... }       // オプション：埋め込みスタイル
-    instances { ... }   // コンポーネントインスタンス
-    connections { ... } // 配線接続
-    nets { ... }        // オプション：名前付きネット
+    stereotype: circuit  // オプション：レンダリングヒント（circuit / block_diagram / flow_chart）
+    ports { ... }        // オプション：階層モジュール用
+    style { ... }        // オプション：埋め込みスタイル
+    instances { ... }    // コンポーネントインスタンス
+    connections { ... }  // 配線接続
+    flow { ... }         // オプション：フローチャートエッジ
+    nets { ... }         // オプション：名前付きネット
 }
 ```
 
-`instances` と `connections` 以外のブロックはすべてオプションです。ブロックの順序は自由ですが、上記の慣例的な順序を推奨します。
+`instances` 以外のブロックはすべてオプションです（純粋なフローチャートモジュールには `connections { }` が 1 つもありません）。ブロックの順序は自由ですが、上記の慣例的な順序を推奨します。
+
+## ステレオタイプヒント
+
+`stereotype:` はモジュール冒頭に書くオプションの 1 行で、レンダラに「どの図面スタイルを優先するか」を伝えます。値は `circuit`（既定、電気回路図用）、`block_diagram`、`flow_chart` の 3 種類。パース／IR／レイアウトの意味論は変わらず、あくまで視覚的な既定値の切り替えです。詳細と `block()` / `flow_node()` プリミティブ、診断 `E_BD_001` – `E_BD_004` は [DSL ブロック図・フロー図](DSL-Block-Diagram) を参照してください。
+
+```
+module PowerOnFlow {
+    stereotype: flow_chart
+    instances {
+        START: flow_node(shape: start, label: "Power On")
+        DONE:  flow_node(shape: end,   label: "Done")
+    }
+    flow {
+        START -> DONE
+    }
+}
+```
 
 ## スタイルブロック
 
