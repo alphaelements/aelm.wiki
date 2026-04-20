@@ -804,3 +804,25 @@ DIP（デュアルインラインパッケージ）番号付けは**反時計回
 - `signal_generator`
 - `clock_source`
 - `noise_source`
+
+---
+
+## フローチャート記号（Phase 4.5-H, Issue #164）
+
+`FOO: flow_node(shape: ...)` と `flow { A -> B }` エッジから駆動される 10 種のフローチャート記号。すべてピンなし。正式な解説は Phase 4.5-J（#166）で記載する。
+
+### 終端（BD-SYM-012）
+
+- `flow_start` — 開始スタジアム
+- `flow_end` — 終了スタジアム
+
+### 処理（BD-SYM-012）
+
+- `flow_process` — 矩形
+- `flow_decision` — 菱形
+- `flow_io` — 平行四辺形
+- `flow_subprocess` — 内側縦線付き矩形
+- `flow_connector` — 小円
+- `flow_document` — 下辺波形矩形
+- `flow_delay` — D 形
+- `flow_manual` — 上底短の台形

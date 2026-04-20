@@ -804,3 +804,25 @@ New built-in symbols introduced for block / flow diagrams. Full descriptions lan
 - `signal_generator`
 - `clock_source`
 - `noise_source`
+
+---
+
+## Flow-Chart Symbols (Phase 4.5-H, Issue #164)
+
+Ten flow-chart primitives driven by `FOO: flow_node(shape: ...)` and connected via `flow { A -> B }` edges. All are pin-less. Full descriptions land with Phase 4.5-J (#166).
+
+### Terminators (BD-SYM-012)
+
+- `flow_start` — start stadium
+- `flow_end` — end stadium
+
+### Processes (BD-SYM-012)
+
+- `flow_process` — rectangle
+- `flow_decision` — diamond
+- `flow_io` — parallelogram
+- `flow_subprocess` — rectangle with inner rails
+- `flow_connector` — small circle
+- `flow_document` — wavy-bottom rectangle
+- `flow_delay` — D shape
+- `flow_manual` — trapezoid (short top)
