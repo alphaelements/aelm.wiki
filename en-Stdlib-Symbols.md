@@ -770,3 +770,37 @@ DIP (Dual In-line Package) numbering follows the **counter-clockwise** conventio
 | 34 | `gnd_triangle` | Power/Ground | 1 | No |
 | 35 | `gnd_earth` | Power/Ground | 1 | No |
 | 36 | `gnd_protective` | Power/Ground | 1 | No |
+
+---
+
+## Block Diagram Symbols (Phase 4.5-G, Issue #163)
+
+New built-in symbols introduced for block / flow diagrams. Full descriptions land with Phase 4.5-J (#166). Each is pin-less except `antenna` (1 feed pin).
+
+### Basic Shapes (BD-SYM-011)
+
+- `block_rect` — rectangle
+- `block_rounded_rect` — rounded rectangle
+- `block_circle` — circle
+- `block_hexagon` — hexagon
+- `block_cloud` — cloud shape
+- `block_parallelogram` — parallelogram
+
+### Stereotypes (BD-SYM-013)
+
+- `actor` — stick figure
+- `database` — horizontal cylinder
+- `cylinder` — vertical cylinder
+- `queue` — rectangle with right semicircle
+- `antenna` — triangle + waves (1 `feed` pin, upward)
+- `display_monitor` — rounded rectangle with stand
+- `sensor` — hexagon with sensor glyph
+- `server` — rectangle with horizontal stripes
+- `storage_disk` — cylinder with diagonal stripe
+
+### Signal Sources (BD-SYM-014)
+
+- `oscillator_block`
+- `signal_generator`
+- `clock_source`
+- `noise_source`

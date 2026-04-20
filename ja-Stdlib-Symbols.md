@@ -770,3 +770,37 @@ DIP（デュアルインラインパッケージ）番号付けは**反時計回
 | 34 | `gnd_triangle` | 電源/グランド | 1 | いいえ |
 | 35 | `gnd_earth` | 電源/グランド | 1 | いいえ |
 | 36 | `gnd_protective` | 電源/グランド | 1 | いいえ |
+
+---
+
+## ブロック図シンボル（Phase 4.5-G、Issue #163）
+
+ブロック図／フロー図向けに追加されたビルトインシンボル群。正式な解説は Phase 4.5-J（#166）で記載する。`antenna` のみ給電ピン 1 本、それ以外はすべてピンなし。
+
+### 基本図形（BD-SYM-011）
+
+- `block_rect` — 矩形
+- `block_rounded_rect` — 角丸矩形
+- `block_circle` — 円
+- `block_hexagon` — 六角形
+- `block_cloud` — 雲形
+- `block_parallelogram` — 平行四辺形
+
+### ステレオタイプ（BD-SYM-013）
+
+- `actor` — 棒人間
+- `database` — 横置き円筒
+- `cylinder` — 縦置き円筒
+- `queue` — 矩形+右半円
+- `antenna` — 三角+波形（`feed` ピン 1 本、上方向）
+- `display_monitor` — 角丸矩形+台座
+- `sensor` — 六角形+センサアイコン
+- `server` — 矩形+横線
+- `storage_disk` — 円柱+斜線
+
+### 信号源（BD-SYM-014）
+
+- `oscillator_block`
+- `signal_generator`
+- `clock_source`
+- `noise_source`
