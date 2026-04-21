@@ -76,8 +76,10 @@ Target schematic-level visual elements that are not components. These are bare k
 |---------------|-------------|
 | `background` | Schematic canvas background |
 | `grid` | Grid lines |
-| `wire` | Wire connections |
+| `wire` | Wire connections (`->` / `--`) |
 | `bus` | Bus connections |
+| `bundle` | Bundle-flattened wires (`==`) |
+| `flow` | Flow-chart edges (`flow { A -> B }`) |
 | `text` | General text labels |
 | `net_label` | Net label text |
 | `pin` | Pin stubs and pin text |
@@ -356,6 +358,42 @@ Controls bus connection rendering.
 | `color` | color | `#0000ff` | Bus color |
 | `width` | length | `0.6mm` | Bus line width |
 | `visible` | boolean | `true` | Show/hide buses |
+
+### `bundle`
+
+Controls the appearance of bundle-flattened wires (the individual signals
+produced from a `MCU.i2c == SENSOR.i2c` expansion). When set, `bundle`
+overrides both the built-in bundle color and any per-bundle
+`style { line_width: ... }` block, so the `.astyle` is always authoritative.
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `color` | color | `#003c78` | Bundle line / marker color |
+| `width` | length | `0.4mm` | Bundle line width |
+
+```astyle
+bundle {
+    color: #00a0ff;
+    width: 0.5mm;
+}
+```
+
+### `flow`
+
+Controls the appearance of flow-chart edges (the cubic Bezier + arrow
+head emitted for `flow { A -> B ->{yes} C }`).
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `color` | color | `#000000` | Curve / arrow / label color |
+| `width` | length | `0.35mm` | Bezier stroke width |
+
+```astyle
+flow {
+    color: #d13f3f;
+    width: 0.5mm;
+}
+```
 
 ### `text`
 
