@@ -4,7 +4,10 @@
 
 ## 1. Overview
 
-Placement hints control where component instances appear on the schematic grid. They are specified as **instance-level properties** (outside the parameter parentheses) when declaring instances inside a `module` block. When no hints are given, the auto-layout engine determines positions automatically.
+Placement hints control where component instances appear on the schematic grid. They are specified as **instance-level properties** (outside the parameter parentheses) when declaring instances inside a `module` block.
+
+> **⚠ Design principle: Aelm does not rely on auto-layout.**
+> For every diagram kind — circuits, block diagrams, flow charts — the correct authoring style is **explicit placement**. Anchor one **key component** with an absolute `place: (x, y)`, then position every other instance **pin-relative** to that key component (or to a previously placed peer). Auto-layout exists only as a fallback when no hint is given; it is not the design target. Complaints like "the diagram spreads into a big circle" or "uses too much space" are fixed by adding `place:` hints, not by tuning the layout engine.
 
 ```
 module Amplifier {
@@ -207,14 +210,16 @@ You can mix auto-placed and manually-placed components in the same module. Manua
 
 ## 11. Best Practices
 
-1. **Place critical components first** -- Start with the main active devices (transistors, ICs) at absolute positions, then use pin-relative placement for surrounding passive components.
+1. **Anchor the key component first (most important)** -- Pick the most central instance in the module (main transistor, IC, system-under-design block, flow-chart entry node, etc.) and fix it with `place: (x, y)`. This becomes the reference point for every other placement.
 
-2. **Use pin-relative placement for dependent components** -- Resistors, capacitors, and other passives connected to an active device should reference its pins. This keeps the sub-circuit intact when the anchor is moved.
+2. **Place everything else pin-relative** -- Second and subsequent instances use `place: KeyPart.pin(dx, dy)`, or a pin-relative anchor on another already-placed peer. Do not scatter multiple absolute coordinates. Moving the key component then brings its neighbourhood along.
 
-3. **Align power rails** -- Place power symbols (`VCC`, `GND`) at consistent X coordinates along the top and bottom of the schematic.
+3. **Do not expect much from auto-layout** -- Instances without hints fall back to the force-directed auto-layout, but it is exactly that: a **fallback**. If the result looks "spread into a big circle", "wastefully wide", or "scattered", the cause is missing `place:` hints, not a bad layout algorithm — do not try to fix it by tuning the engine.
 
-4. **Use rotation for readability** -- Vertical resistors (`rot: 90`) in vertical signal paths improve schematic clarity.
+4. **Flow / block diagrams follow the same rule** -- `flow_node` and `block` instances obey the same principle. When a flow chart has a retry / back-branch edge, the author is responsible for placing the target node **on a lower (or upper) row** via `place:` so the edge does not slice through intermediate nodes. Auto-routing will not avoid intermediate geometry for you.
 
-5. **Minimize absolute coordinates** -- Over-reliance on absolute placement makes schematics brittle. Prefer pin-relative placement where possible.
+5. **Align power rails** -- Place power symbols (`VCC`, `GND`) at consistent X coordinates along the top and bottom of the schematic.
 
-6. **Group by function** -- Place components that form a functional block (e.g., a bias network, a filter stage) near each other using relative placement.
+6. **Use rotation for readability** -- Vertical resistors (`rot: 90`) in vertical signal paths improve schematic clarity.
+
+7. **Group by function** -- Place components that form a functional block (e.g., a bias network, a filter stage) near each other using relative placement.

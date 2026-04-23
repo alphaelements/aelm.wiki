@@ -8,7 +8,8 @@ This page covers:
 
 - The top-level `bundle { }` declaration
 - Using a bundle as a module / block port type
-- The `==` bundle connection operator
+- The `==` bundle connection operator (expanded per signal)
+- The `bundles { }` module block (kept as a single thick line at block-diagram level)
 - Multi-drop expansion
 - `.astyle` integration via `bundle_marker`
 - Diagnostics `E_BUNDLE_001` – `E_BUNDLE_004`
@@ -161,7 +162,53 @@ connections {
 
 Each signal (`sda`, `scl`) becomes a shared net across all four endpoints. If any signal on the bus is declared `output` on more than one endpoint, `E_BUNDLE_002` fires on the conflict.
 
-## 5. `.astyle` Integration
+## 5. `bundles { }` Block — Keep the Bundle as One Line
+
+Putting a `==` connection inside `connections { }` triggers per-signal expansion: the renderer sees **N parallel thin wires** (one per signal). That is the right picture when you are authoring an electrical schematic and want to reason about every signal.
+
+At the **block-diagram** level the author usually wants the opposite: one thick line that represents the bundle as a whole, with no per-signal wires drawn. For that case, write the same `==` connection inside a dedicated `bundles { }` block instead of `connections { }`:
+
+```aelm
+module Top {
+    stereotype: block_diagram
+
+    instances {
+        M: Master place: (0, 0)
+        S: Slave  place: M.bus(6, 0)
+    }
+
+    // Block-diagram-level bundle connection: kept as a single visual line,
+    // NOT expanded to per-signal wires.
+    bundles {
+        M.bus == S.bus
+    }
+}
+```
+
+### 5.1 How `bundles { }` Differs From `connections { }`
+
+| | `connections { A.bus == B.bus }` | `bundles { A.bus == B.bus }` |
+|---|---|---|
+| Bundle expansion pass | Runs — splits into per-signal `Wire` connections | **Skipped** — kept as one `Bundle`-operator link |
+| Module hierarchical ports | Flattened to one pin per signal (`bus_sda`, `bus_scl`) | Left as the single bundle pin (`bus`) — when the module's `stereotype:` is `block_diagram` |
+| Rendered wires | N parallel thin signal wires | One thick 0.4 mm line with the bundle style (`bundle_marker`, color) |
+| Downstream DRC / netlist | Sees every signal separately | Sees one bundle-level link; per-signal analysis is deferred to the lower-level schematic |
+
+In other words: `connections { == }` is the **electrical schematic** lens, `bundles { == }` is the **block diagram** lens. Both may coexist in the same file — the block-diagram module exposes the bundle as one line, and a more detailed child module can expand the same bundle with `connections { == }`.
+
+### 5.2 When to Use Which
+
+- Use `connections { A.bus == B.bus }` when you are authoring an electrical-level schematic and want every signal routed and DRC-checked individually.
+- Use `bundles { A.bus == B.bus }` when you are authoring a `stereotype: block_diagram` module and want the bundle to render as a single thick line between two block instances. The child module that implements the block may keep its own `connections { == }` for the detailed schematic.
+
+`bundles { }` content still honours `bundle_marker` / `line_width` / `color` from the bundle's own `style { }` and from any `.astyle` `bundle.I2C { ... }` selector, so the thick line matches the rest of your design system.
+
+### 5.3 Restrictions
+
+- `bundles { }` only accepts bundle connections (`==`). A plain `->` wire inside `bundles { }` is a parse error — write those in `connections { }`.
+- The block-diagram single-line rendering requires the top-level module to declare `stereotype: block_diagram`; otherwise the registry still flattens bundle ports for wire-level authoring compatibility.
+
+## 6. `.astyle` Integration
 
 `.astyle` files can override bundle-level visuals with a dedicated `bundle.{TypeName}` selector:
 
@@ -190,7 +237,7 @@ Supported keys on a bundle selector:
 
 When `bundle_marker: hash` is set, the renderer additionally stamps `/N` (where N is the signal count) next to the marker — matching the VHDL / Verilog convention.
 
-## 6. Diagnostics (`E_BUNDLE_001` – `E_BUNDLE_004`)
+## 7. Diagnostics (`E_BUNDLE_001` – `E_BUNDLE_004`)
 
 | Code           | Severity | Trigger                                                                                                      |
 |----------------|----------|--------------------------------------------------------------------------------------------------------------|
@@ -201,7 +248,7 @@ When `bundle_marker: hash` is set, the renderer additionally stamps `/N` (where 
 
 Each diagnostic is raised during bundle expansion and attaches to the offending `==` connection's source span, so the Problems panel points you straight at the bad line.
 
-## 7. Complete Example
+## 8. Complete Example
 
 ```aelm
 bundle I2C {
@@ -243,12 +290,12 @@ module SensorHub {
 }
 ```
 
-## 8. Current Limitations
+## 9. Current Limitations
 
 - Standard-library bundle definitions (`PowerRail`, `I2C`, `SPI`, `UART`, `CAN`, `USB2`, `Ethernet`, `ResetLine`, `ClockBus`, `DualRail`) are not yet shipped in `stdlib/`. Author your own bundle definitions for now.
 - Parametric bundles currently accept parameter declarations, but no built-in bundles make use of them yet.
 
-## 9. See Also
+## 10. See Also
 
 - [Block & Flow Diagrams](en-DSL-Block-Diagram) — `block()` stubs that publish bundle ports
 - [Connections](en-DSL-Connections) — the electrical `->` operator and other connection syntaxes

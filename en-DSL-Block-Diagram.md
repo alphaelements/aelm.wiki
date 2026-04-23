@@ -15,6 +15,9 @@ This page covers the DSL surface:
 
 See also: [Port Bundles](en-DSL-Port-Bundle) for the `==` bundle operator, [Symbol Templates](en-Stdlib-Symbols) for the 29 block / flow symbols, and [Circuit Patterns](en-Circuit-Patterns) for runnable examples.
 
+> **⚠ Placement principle: block / flow diagrams are also author-placed.**
+> `block()` and `flow_node()` follow the same rule as regular instances: **anchor a key instance at an absolute `place:`, then position the rest pin-relative.** See [DSL Placement Hints](en-DSL-Placement-Hints). Auto-layout is only a fallback when no hint is given. In particular, when a flow chart has a retry / back-branch edge, it is the author's responsibility to place the target node on a **lower row** (`place: ... (dx, dy)` with positive dy) so the edge does not slice through intermediate nodes — the layout / routing engine is not designed to work around missing placement.
+
 ## 1. The `stereotype:` Module Hint
 
 `stereotype:` is a **render-default hint** placed at the top of a module. It never changes parse / IR / layout semantics — the layout engine will still solve the same graph — it only tells the renderer which visual lane and which default shapes to bias toward.
@@ -187,6 +190,31 @@ Such a stub:
 - Can be referenced from `connections { }` and from `==` bundle connections (see [Port Bundles](en-DSL-Port-Bundle)).
 - Does **not** need a matching `module` or `part` definition at design time — the LSP F12 "Go to Definition" shows a friendly "no implementation yet" status instead of a hard error, so you can sketch a system before filling it in.
 - Is eligible for drill-down once a matching module is defined. See [Breadcrumb Navigation](en-Editor-Breadcrumb).
+
+### 5.1 Connecting Blocks With `bundles { }` (Single-Line Bundles)
+
+Block-diagram authors usually want a bundle between two blocks to render as **one** thick line, not as the N per-signal wires produced by the electrical-level expansion. Put the `==` connection inside a dedicated `bundles { }` block to skip expansion:
+
+```aelm
+module Top {
+    stereotype: block_diagram
+
+    instances {
+        MCU:    block(shape: rect,   label: "MCU")    { ports { bus: I2C out } }
+        SENSOR: block(shape: sensor, label: "Sensor") { ports { bus: I2C in } }
+    }
+
+    bundles {
+        MCU.bus == SENSOR.bus       // one thick bundle line, not 2 signal wires
+    }
+}
+```
+
+- `bundles { }` keeps each `==` link as a single bundle-level connection. No `bus_sda` / `bus_scl` sub-wires are routed; the renderer draws one 0.4 mm line with the bundle's `bundle_marker` / color.
+- The equivalent written as `connections { MCU.bus == SENSOR.bus }` would flatten to per-signal wires, which is the correct choice when you are editing the electrical layer of the same bundle.
+- A module may have both `connections { }` and `bundles { }` at the same time — use `connections { }` for electrical wires and `flow { }` edges, and `bundles { }` for block-diagram-level bundle handshakes.
+
+See [Port Bundles §5](en-DSL-Port-Bundle#5-bundles---keep-the-bundle-as-one-line) for the full comparison table.
 
 ## 6. Diagnostics (`E_BD_001` – `E_BD_004`)
 
