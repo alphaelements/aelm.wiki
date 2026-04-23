@@ -148,6 +148,41 @@ D1: LED anchor: anode place: R_LIMIT.p2(0, 2) rot: 270
 Q4: PNP place: (20, 5) mirror: horizontal rot: 90
 ```
 
+## 9a. Block and Flow Node Primitives
+
+Placement hints also apply to the `block(...)` and `flow_node(...)` primitives introduced in Phase 4.5. They use exactly the same `place:` / `rot:` / `lock:` syntax as regular instances, and the same absolute vs. pin-relative resolver runs for them.
+
+```
+module PowerOnFlow {
+    stereotype: flow_chart
+
+    instances {
+        START:    flow_node(shape: start,   label: "Power On")    place: (5, 0)
+        SELFTEST: flow_node(shape: process, label: "Self-Test")   place: START.out(0, 4)
+        OK:       flow_node(shape: decision, label: "Pass?")      place: SELFTEST.out(0, 4)
+
+        // Retry branch is authored in its own left-hand column so the
+        // back edge routes around the main flow instead of slicing
+        // through intermediate nodes.
+        LOGERR:   flow_node(shape: document, label: "Log Error")  place: OK.out(-6, 0)
+        WAIT:     flow_node(shape: delay,    label: "Wait 5s")    place: SELFTEST.out(-6, 0)
+    }
+
+    flow {
+        START -> SELFTEST -> OK
+        OK ->{yes} LOAD
+        OK ->{no} LOGERR -> WAIT -> SELFTEST
+    }
+}
+```
+
+Rules specific to block-diagram and flow-chart symbols:
+
+- `block(...)` accepts `place:`, `rot:`, and `lock:` exactly like a part instance.
+- `flow_node(...)` accepts `place:` and `lock:`, but **not** `rot:` — flow-chart symbols are orientation-fixed by the spec.
+- Pin-relative anchors reference the target instance's origin when the referenced pin name does not match an actual pin (common for bare flow nodes, which expose no pins). `OK.out(0, 4)` is therefore a shorthand for "4 grid units below OK's origin".
+- When authoring flow charts with retry / back branches, always place the back-target in its own column or row. Relying on auto layout for a back-edge will typically produce a line that slices through intermediate symbols.
+
 ## 10. Auto Layout
 
 When **no placement hints** are given, the auto-layout engine uses a **force-directed algorithm** to position components. The algorithm considers:

@@ -34,6 +34,7 @@
   * [LSP Features](en-Editor-LSP)
   * [Breadcrumb Navigation](en-Editor-Breadcrumb)
   * [Markdown Preview](en-Editor-Markdown-Preview)
+  * [Interactive Core](en-Editor-Interactive-Core)
 * CLI Reference
   * [Commands](en-CLI-Reference)
   * [Apply Commands](en-CLI-Apply-Commands)
@@ -77,6 +78,7 @@
   * [LSP機能](ja-Editor-LSP)
   * [パンくずナビ](ja-Editor-Breadcrumb)
   * [Markdownプレビュー](ja-Editor-Markdown-Preview)
+  * [インタラクティブコア](ja-Editor-Interactive-Core)
 * CLIリファレンス
   * [コマンド](ja-CLI-Reference)
   * [Applyコマンド](ja-CLI-Apply-Commands)

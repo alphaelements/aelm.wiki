@@ -148,6 +148,40 @@ D1: LED anchor: anode place: R_LIMIT.p2(0, 2) rot: 270
 Q4: PNP place: (20, 5) mirror: horizontal rot: 90
 ```
 
+## 9a. ブロック / フローノード プリミティブ
+
+配置ヒントは Phase 4.5 で導入された `block(...)` / `flow_node(...)` プリミティブにも適用できます。構文は通常のインスタンスと完全に同じ（`place:` / `rot:` / `lock:`）で、絶対配置・ピン相対配置の解決ロジックも共通です。
+
+```
+module PowerOnFlow {
+    stereotype: flow_chart
+
+    instances {
+        START:    flow_node(shape: start,   label: "Power On")    place: (5, 0)
+        SELFTEST: flow_node(shape: process, label: "Self-Test")   place: START.out(0, 4)
+        OK:       flow_node(shape: decision, label: "Pass?")      place: SELFTEST.out(0, 4)
+
+        // リトライ分岐は独立した左カラムに配置し、戻りエッジが
+        // 本線上の中間ノードを横断しないようにする。
+        LOGERR:   flow_node(shape: document, label: "Log Error")  place: OK.out(-6, 0)
+        WAIT:     flow_node(shape: delay,    label: "Wait 5s")    place: SELFTEST.out(-6, 0)
+    }
+
+    flow {
+        START -> SELFTEST -> OK
+        OK ->{yes} LOAD
+        OK ->{no} LOGERR -> WAIT -> SELFTEST
+    }
+}
+```
+
+ブロック図 / フローチャート シンボル固有のルール：
+
+- `block(...)` は `place:` / `rot:` / `lock:` を通常の part インスタンスと同じように受理します。
+- `flow_node(...)` は `place:` / `lock:` を受理しますが、`rot:` は受理しません。フローチャートシンボルは仕様で向き固定とされています。
+- ピン相対アンカーで指定したピン名が実在しない場合、対象インスタンスの原点を基準とします（フローノードはピンを持たないため、実質的に原点相対のオフセットと同じです）。`OK.out(0, 4)` は「OK の原点から 4 グリッド下」という意味になります。
+- リトライ / 戻り分岐を含むフローチャートを書くときは、戻り先を必ず独立カラムまたは独立ロウに配置してください。自動レイアウトに任せると戻りエッジが中間シンボルを横断する線になります。
+
 ## 10. 自動レイアウト
 
 **配置ヒントが指定されていない**場合、自動レイアウトエンジンは**力指向アルゴリズム**を使用してコンポーネントを配置します。アルゴリズムは以下を考慮します：
