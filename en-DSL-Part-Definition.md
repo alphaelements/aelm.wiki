@@ -43,7 +43,7 @@ part OpAmpGeneric { ... }
 | `version` | string | No | Library semantic version |
 | `license` | string | No | SPDX-style license identifier |
 | `authors` | array of strings | No | Free-form author list. Empty array is allowed |
-| `aelm_version` | string | No | Semver requirement on the Aelm toolchain. Parsed and stored; enforcement ships in a later phase |
+| `aelm_version` | string | No | Semver requirement on the AELM toolchain. Parsed and stored; enforcement ships in a later phase |
 
 The header is optional — files without it are backward-compatible. See also [DSL Project Configuration §Libraries](en-DSL-Project-Config#libraries-issue-134) for how libraries are registered.
 
@@ -151,7 +151,7 @@ pin_name: electrical_type @pad_number [side: left|right|top|bottom]
 
 ### Electrical Types
 
-Aelm defines eight electrical types. Each type carries semantic meaning used by the Design Rule Check (DRC) engine.
+AELM defines eight electrical types. Each type carries semantic meaning used by the Design Rule Check (DRC) engine.
 
 #### `input` -- Signal Input
 
@@ -233,7 +233,7 @@ When omitted, the symbol template determines pin placement automatically.
 
 ## 5. Symbol Reference
 
-The `symbol` field selects the graphical template used to render the part on the schematic. Aelm provides 35 built-in symbol templates.
+The `symbol` field selects the graphical template used to render the part on the schematic. AELM provides 35 built-in symbol templates.
 
 ### Syntax
 

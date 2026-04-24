@@ -28,7 +28,7 @@ cargo install aelm
 |------|-------------|
 | `-v` / `--verbose` | Increase verbosity. Stackable: `-v` = Info, `-vv` = Debug, `-vvv` = Trace |
 | `-L` / `--library-dir <DIR>` | Register an extra library search directory for `use "..."` resolution. Repeatable. Consulted after `base_dir` but before `.aproj` `libraries {}` entries and `AELM_LIBRARY_PATH`. Accepts `~` and `${VAR}` references |
-| `--ignore-version` | Suppress `E_LIB_001` diagnostics emitted when an imported library's `library.aelm_version` requirement is not satisfied by the running Aelm (#134-P3). Malformed requirements (`E_LIB_002`) are still surfaced |
+| `--ignore-version` | Suppress `E_LIB_001` diagnostics emitted when an imported library's `library.aelm_version` requirement is not satisfied by the running AELM (#134-P3). Malformed requirements (`E_LIB_002`) are still surfaced |
 
 ## Environment Variables
 
@@ -188,7 +188,7 @@ Lint rules:
 
 ### `lib compile` (#134-P3)
 
-Convert between SVG subset, Aelm DrawCommand JSON, and `.alib` `symbol {}` blocks.
+Convert between SVG subset, AELM DrawCommand JSON, and `.alib` `symbol {}` blocks.
 
 ```bash
 aelm lib compile <src> [-o <out>] [--to-json] [--to-aelm]
@@ -198,7 +198,7 @@ aelm lib compile <src> [-o <out>] [--to-json] [--to-aelm]
 |------|-------------|
 | `<src>` | Input `.svg`, `.alib`, or `.json` |
 | `-o, --output` | Output file. When omitted, writes to stdout |
-| `--to-json` | Force conversion to Aelm DrawCommand JSON |
+| `--to-json` | Force conversion to AELM DrawCommand JSON |
 | `--to-aelm` | Force conversion to `.alib` `symbol {}` blocks |
 
 The SVG subset accepts `<line>`, `<rect>`, `<circle>`, `<polyline>`, `<polygon>`, and `<g>` elements plus `<aelm:pin>` / `<aelm:label-anchor>` under the `http://aelm.dev/ns` namespace. Unsupported elements abort the conversion.
@@ -219,5 +219,5 @@ Filesystem stdlib still wins when present, so forking the stdlib for experimenta
 ## See Also
 
 - [CLI Apply Commands](CLI-Apply-Commands.md) — Debug commands for programmatic file modification
-- [DSL Overview](DSL-Overview.md) — Aelm DSL syntax reference
+- [DSL Overview](DSL-Overview.md) — AELM DSL syntax reference
 - [Style Reference](Style-Reference.md) — `.astyle` stylesheet format

@@ -5,7 +5,7 @@
 
 ## 1. Overview
 
-When a schematic is open in the Aelm editor, you can interact with placed components directly on the canvas. Click, double-click, drag, and keyboard shortcuts let you inspect, navigate, move, and transform components without leaving the visual editor. Every visual change is automatically synced back to the source files (reverse sync).
+When a schematic is open in the AELM editor, you can interact with placed components directly on the canvas. Click, double-click, drag, and keyboard shortcuts let you inspect, navigate, move, and transform components without leaving the visual editor. Every visual change is automatically synced back to the source files (reverse sync).
 
 ## 2. Click (Select)
 

@@ -2,7 +2,7 @@
 
 > :book: [日本語版はこちら](ja-Common-Mistakes)
 
-This guide covers the most frequent mistakes when writing Aelm circuits and how to fix them. Each section includes the relevant DRC code, a bad example, and the corrected version.
+This guide covers the most frequent mistakes when writing AELM circuits and how to fix them. Each section includes the relevant DRC code, a bad example, and the corrected version.
 
 ## 1. Missing Power and Ground Connections
 
@@ -188,7 +188,7 @@ ports {
 
 ## 9. Case Sensitivity Issues
 
-**Problem**: DRC-W005 -- Labels that differ only in letter case. Aelm is case-sensitive, so `vcc` and `VCC` are different identifiers. This can cause subtle connection bugs.
+**Problem**: DRC-W005 -- Labels that differ only in letter case. AELM is case-sensitive, so `vcc` and `VCC` are different identifiers. This can cause subtle connection bugs.
 
 ```
 // BAD: Inconsistent casing
@@ -219,7 +219,7 @@ module Good {
 ## See Also
 
 - [DRC Rules](DRC-Rules) -- Full DRC rule reference and electrical type compatibility
-- [DSL Overview](DSL-Overview) -- Aelm DSL language overview
+- [DSL Overview](DSL-Overview) -- AELM DSL language overview
 - [DSL Part Definition](DSL-Part-Definition) -- How to define parts and pin types
 - [DSL Module Definition](DSL-Module-Definition) -- Module structure including ports and instances
 - [DSL Placement Hints](DSL-Placement-Hints) -- Rotation, placement, and layout hints

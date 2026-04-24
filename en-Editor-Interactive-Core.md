@@ -2,7 +2,7 @@
 
 # Editor Interactive Core
 
-The Aelm VSCode extension exposes a unified set of canvas gestures that behave identically across every symbol kind — parts, hierarchical modules, `block(...)` primitives, `flow_node(...)` primitives, and bundle-expanded pins.
+The AELM VSCode extension exposes a unified set of canvas gestures that behave identically across every symbol kind — parts, hierarchical modules, `block(...)` primitives, `flow_node(...)` primitives, and bundle-expanded pins.
 
 Under the hood the WebView dispatches gestures against a shared **`InteractiveItem`** contract emitted by the render pipeline. Each item advertises a capability set, and each gesture only runs when the hit target declares the matching capability. This document describes the user-visible behaviour of that dispatch.
 

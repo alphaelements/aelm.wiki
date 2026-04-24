@@ -60,7 +60,7 @@ The following commands provide quick navigation (future implementation):
 
 ## 6. Coordinate System
 
-Aelm uses three coordinate systems internally:
+AELM uses three coordinate systems internally:
 
 | System | Unit | Description |
 |--------|------|-------------|

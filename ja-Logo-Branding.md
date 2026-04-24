@@ -5,23 +5,23 @@
 
 ## 1. 名称＆ビジョン
 
-**Aelm** -- **A**gent-native **E**lectronic **L**ayout **M**arkup
+**AELM** -- **A**gent-native **E**lectronic **L**ayout **M**arkup
 
 - 読み方: /エルム/（木の「楡（ニレ）」と同音）
 
-Aelm は、AI エージェントがコードで電子回路図を設計できるように作られたマークアップ言語です。ウェブにおける HTML のように、回路を宣言的なテキストとして記述します。名前はその核心的な目的を反映しています: **エージェントネイティブ** な **電子回路レイアウト** のための **マークアップ** 言語。
+AELM は、AI エージェントがコードで電子回路図を設計できるように作られたマークアップ言語です。ウェブにおける HTML のように、回路を宣言的なテキストとして記述します。名前はその核心的な目的を反映しています: **エージェントネイティブ** な **電子回路レイアウト** のための **マークアップ** 言語。
 
 回路を GUI 操作ではなく構造化されたテキストで表現することで、AI エージェントが回路設計を直接生成・修正・レビューすることを可能にします。これは従来のグラフィカル EDA ツールでは実現できなかったことです。
 
 ## 2. ロゴバリエーション
 
-Aelm ロゴは複数のバリエーションで提供されています。全ソースファイルはリポジトリの [`logo/`](https://github.com/alphaelements/aelm/tree/main/logo) ディレクトリにあります。
+AELM ロゴは複数のバリエーションで提供されています。全ソースファイルはリポジトリの [`logo/`](https://github.com/alphaelements/aelm/tree/main/logo) ディレクトリにあります。
 
 | バリエーション | プレビュー | ファイル | 用途 |
 |--------------|-----------|---------|------|
 | **アイコン** | <img src="images/aelm-icon.svg" width="48"> | `aelm-icon.svg` / `.png` | ファビコン、アプリアイコン、小サイズ表示（32px以上） |
 | **ロゴ** | <img src="images/aelm-logo.svg" width="64"> | `aelm-logo.svg` / `.png` | 標準ロゴマーク |
-| **ロゴ＋テキスト** | <img src="images/aelm-logo-text.svg" width="160"> | `aelm-logo-text.svg` / `.png` | "Aelm" テキスト付きロゴ |
+| **ロゴ＋テキスト** | <img src="images/aelm-logo-text.svg" width="160"> | `aelm-logo-text.svg` / `.png` | "AELM" テキスト付きロゴ |
 | **フルネーム** | <img src="images/aelm-fullname.svg" width="240"> | `aelm-fullname.svg` / `.png` | 正式名展開: "Agent-native Electronic Layout Markup" |
 | **マスコット** | <img src="images/aelm-mascot.svg" width="64"> | `aelm-mascot.svg` / `.png` | マスコット/スタイライズドバリエーション |
 
@@ -63,7 +63,7 @@ Aelm ロゴは複数のバリエーションで提供されています。全ソ
 
 ## 6. ライセンス
 
-Aelm はロゴ・ブランドアセットを含め、MIT ライセンスのもとで提供されています。ルートの [`LICENSE`](https://github.com/alphaelements/aelm/blob/main/LICENSE) ファイルを参照してください。
+AELM はロゴ・ブランドアセットを含め、MIT ライセンスのもとで提供されています。ルートの [`LICENSE`](https://github.com/alphaelements/aelm/blob/main/LICENSE) ファイルを参照してください。
 
 ---
 

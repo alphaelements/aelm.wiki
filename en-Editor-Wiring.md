@@ -5,7 +5,7 @@
 
 ## 1. Overview
 
-The Aelm editor lets you create and manage wire connections visually on the schematic canvas. Wires represent electrical connections between component pins. All wiring changes are automatically synced back to the `.aelm` source file (reverse sync).
+The AELM editor lets you create and manage wire connections visually on the schematic canvas. Wires represent electrical connections between component pins. All wiring changes are automatically synced back to the `.aelm` source file (reverse sync).
 
 ## 2. Creating Wires
 

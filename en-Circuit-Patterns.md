@@ -4,9 +4,9 @@
 
 ## 1. Overview
 
-This guide presents common electronic circuit patterns as complete, runnable Aelm DSL code. Each pattern includes part definitions, module wiring, and the key design equations so you can copy, adapt, and learn.
+This guide presents common electronic circuit patterns as complete, runnable AELM DSL code. Each pattern includes part definitions, module wiring, and the key design equations so you can copy, adapt, and learn.
 
-All examples are self-contained -- paste any block into a `.aelm` file and open it in the Aelm editor to see the rendered schematic.
+All examples are self-contained -- paste any block into a `.aelm` file and open it in the AELM editor to see the rendered schematic.
 
 ---
 
@@ -366,7 +366,7 @@ The inverting input (INM) is a virtual ground -- the feedback loop forces it to 
 
 ## 8. Hierarchical Design -- Reusable Sub-Modules
 
-Aelm supports hierarchical design: define a module with ports, then instantiate it in a parent module like any other component. This lets you build complex systems from tested, reusable blocks.
+AELM supports hierarchical design: define a module with ports, then instantiate it in a parent module like any other component. This lets you build complex systems from tested, reusable blocks.
 
 ```aelm
 part Resistor {
@@ -535,7 +535,7 @@ The `OK` decision branches with labelled arrows. `WAIT` loops back to `SELFTEST`
 
 ## 11. Mixed Hierarchy -- Circuit + Block + Flow
 
-Aelm lets you put real electrical parts, abstract blocks, and flow-chart nodes in the same module. The layout engine assigns each instance to its appropriate lane (electrical / block / flow). Source: `examples/mixed-hierarchy.aelm`.
+AELM lets you put real electrical parts, abstract blocks, and flow-chart nodes in the same module. The layout engine assigns each instance to its appropriate lane (electrical / block / flow). Source: `examples/mixed-hierarchy.aelm`.
 
 ```aelm
 part Resistor {
@@ -588,4 +588,4 @@ Use this pattern when documenting firmware-level behaviour alongside the hardwar
 - [DSL Port Bundles](DSL-Port-Bundle) -- `bundle { }` and the `==` operator
 - [DSL Placement Hints](DSL-Placement-Hints) -- `place:` and `rot:` syntax
 - [Stdlib Parts](Stdlib-Parts) -- Standard library components
-- [Getting Started](Getting-Started) -- First steps with Aelm
+- [Getting Started](Getting-Started) -- First steps with AELM

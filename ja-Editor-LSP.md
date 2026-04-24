@@ -5,7 +5,7 @@
 
 ## 1. 概要
 
-Aelm は [tower-lsp](https://github.com/ebkalderon/tower-lsp) ベースの組み込み Language Server を搭載しており、`.aelm` および `.alib` ファイルに対して IDE 機能を提供します。言語サーバーは VSCode 拡張機能のサブプロセスとして動作し、Language Server Protocol (LSP) を介して通信することで、回路記述を書きながらリアルタイムにフィードバックを返します。
+AELM は [tower-lsp](https://github.com/ebkalderon/tower-lsp) ベースの組み込み Language Server を搭載しており、`.aelm` および `.alib` ファイルに対して IDE 機能を提供します。言語サーバーは VSCode 拡張機能のサブプロセスとして動作し、Language Server Protocol (LSP) を介して通信することで、回路記述を書きながらリアルタイムにフィードバックを返します。
 
 ## 2. 自動補完
 
@@ -115,5 +115,5 @@ LSP はすべての検索（stdlib・外部ライブラリ・`use` の解決）�
 
 - [エディタ概要](Editor-Overview) -- エディタの基本機能と表示モード
 - [エディタコマンド](Editor-Commands) -- 利用可能なコマンドとキーバインド
-- [DSL 概要](DSL-Overview) -- Aelm 回路記述言語
+- [DSL 概要](DSL-Overview) -- AELM 回路記述言語
 - [エディタ Markdown プレビュー](Editor-Markdown-Preview) -- Markdown ファイル内での回路図レンダリング

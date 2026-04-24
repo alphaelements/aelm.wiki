@@ -1,8 +1,8 @@
-# Aelm -- Agent-native Electronic Layout Markup
+# AELM -- Agent-native Electronic Layout Markup
 
 <div align="center">
 
-<img src="images/aelm-logo-text.svg" alt="Aelm Logo" width="240">
+<img src="images/aelm-logo-text.svg" alt="AELM Logo" width="240">
 
 **Design circuits with code, not clicks.**
 
@@ -12,9 +12,9 @@
 
 ---
 
-Aelm (**A**gent-native **E**lectronic **L**ayout **M**arkup) is a text-based electronic circuit CAD tool that runs as a VSCode extension powered by Rust and WebAssembly. Define circuits using a dedicated DSL, render schematics automatically, and manage your designs with version control.
+AELM (**A**gent-native **E**lectronic **L**ayout **M**arkup) is a text-based electronic circuit CAD tool that runs as a VSCode extension powered by Rust and WebAssembly. Define circuits using a dedicated DSL, render schematics automatically, and manage your designs with version control.
 
-Aelm（**A**gent-native **E**lectronic **L**ayout **M**arkup）は、RustとWebAssemblyで構築されたVSCode拡張機能として動作する、テキストベースの電子回路CADツールです。専用DSLで回路を定義し、回路図を自動レンダリングし、バージョン管理でデザインを管理できます。
+AELM（**A**gent-native **E**lectronic **L**ayout **M**arkup）は、RustとWebAssemblyで構築されたVSCode拡張機能として動作する、テキストベースの電子回路CADツールです。専用DSLで回路を定義し、回路図を自動レンダリングし、バージョン管理でデザインを管理できます。
 
 ---
 
@@ -29,7 +29,7 @@ Aelm（**A**gent-native **E**lectronic **L**ayout **M**arkup）は、RustとWebA
 
 ### 1. DSL & Style Reference / DSL・スタイルリファレンス
 
-Define parts, modules, connections, and visual styles using Aelm's domain-specific language.
+Define parts, modules, connections, and visual styles using AELM's domain-specific language.
 
 DSLを使って部品、モジュール、接続、ビジュアルスタイルを定義します。
 
@@ -51,7 +51,7 @@ DSLを使って部品、モジュール、接続、ビジュアルスタイル�
 
 ### 2. Editor Reference / エディタリファレンス
 
-Use Aelm inside VSCode with live preview, wiring tools, and language server features.
+Use AELM inside VSCode with live preview, wiring tools, and language server features.
 
 VSCode内でライブプレビュー、配線ツール、言語サーバー機能を利用できます。
 

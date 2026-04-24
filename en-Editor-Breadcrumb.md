@@ -2,7 +2,7 @@
 
 # Breadcrumb Navigation and Drill-Down
 
-Block diagrams in Aelm are hierarchical: a `block()` in one module can be realised by another `module` further down, and users routinely need to walk up and down the hierarchy to inspect a subsystem. The Aelm VSCode extension provides a **breadcrumb bar** plus **drill-down** actions so you never lose your place.
+Block diagrams in AELM are hierarchical: a `block()` in one module can be realised by another `module` further down, and users routinely need to walk up and down the hierarchy to inspect a subsystem. The AELM VSCode extension provides a **breadcrumb bar** plus **drill-down** actions so you never lose your place.
 
 This page covers:
 
@@ -12,7 +12,7 @@ This page covers:
 - Cursor feedback and status-bar messages
 - Jumping back up the hierarchy
 
-Prerequisites: this assumes you have at least one `.aelm` file open in the Aelm Custom Editor. See [Editor Overview](en-Editor-Overview) for the general layout.
+Prerequisites: this assumes you have at least one `.aelm` file open in the AELM Custom Editor. See [Editor Overview](en-Editor-Overview) for the general layout.
 
 ## 1. The Breadcrumb Bar
 
@@ -77,14 +77,14 @@ Status-bar messages during drill-down:
 | `3 references in flow { ... }`       | F12 on a `flow_node()` — the three flow edges touching it are lit.   |
 | `Bundle I2C — 2 signals`             | F12 on a bundle port or `.signal` access.                            |
 
-The message is transient (a few seconds) and is also available in the VSCode Output panel (`Aelm Language Server`) when you need a record.
+The message is transient (a few seconds) and is also available in the VSCode Output panel (`AELM Language Server`) when you need a record.
 
 ## 4. Walking Back Up
 
 Two ways to return to a parent level:
 
 - Click any earlier segment on the breadcrumb bar.
-- Use the editor's back command — `Alt+Left` / `Ctrl+-` (same binding as VSCode's global "Go Back"), provided the Aelm Custom Editor is focused.
+- Use the editor's back command — `Alt+Left` / `Ctrl+-` (same binding as VSCode's global "Go Back"), provided the AELM Custom Editor is focused.
 
 The breadcrumb always reflects the truth of what you are looking at, so you can trust it as the canonical "where am I" indicator even after several drill-downs.
 

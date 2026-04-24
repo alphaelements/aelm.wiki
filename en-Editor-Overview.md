@@ -5,7 +5,7 @@
 
 ## 1. Overview
 
-Aelm provides a **Custom Editor** in VSCode for `.aelm` files. When you open an `.aelm` file, it renders your circuit schematic from DSL code in real-time. The editor combines the convenience of a text editor with the visual feedback of a graphical schematic tool.
+AELM provides a **Custom Editor** in VSCode for `.aelm` files. When you open an `.aelm` file, it renders your circuit schematic from DSL code in real-time. The editor combines the convenience of a text editor with the visual feedback of a graphical schematic tool.
 
 ## 2. View Modes
 
@@ -34,7 +34,7 @@ This bidirectional synchronization keeps the code and the diagram in perfect agr
 
 ## 4. File Associations
 
-Aelm registers the following file associations:
+AELM registers the following file associations:
 
 | Extension | Behavior |
 |-----------|----------|
@@ -78,5 +78,5 @@ The exported SVG preserves the full rendering -- components, wires, labels, and 
 See also:
 
 - [Editor Viewport](Editor-Viewport) -- Pan, zoom, and grid controls
-- [Getting Started](Getting-Started) -- First steps with Aelm
-- [DSL Overview](DSL-Overview) -- The Aelm circuit description language
+- [Getting Started](Getting-Started) -- First steps with AELM
+- [DSL Overview](DSL-Overview) -- The AELM circuit description language

@@ -5,23 +5,23 @@
 
 ## 1. Name & Vision
 
-**Aelm** -- **A**gent-native **E**lectronic **L**ayout **M**arkup
+**AELM** -- **A**gent-native **E**lectronic **L**ayout **M**arkup
 
 - Pronunciation: /elm/ (rhymes with "elm", the tree)
 
-Aelm is a markup language designed so that AI agents can design electronic circuit schematics through code -- just like writing HTML for the web. The name reflects its core purpose: an **agent-native** approach to **electronic layout** using a declarative **markup** language.
+AELM is a markup language designed so that AI agents can design electronic circuit schematics through code -- just like writing HTML for the web. The name reflects its core purpose: an **agent-native** approach to **electronic layout** using a declarative **markup** language.
 
-By expressing circuits as structured text rather than GUI operations, Aelm enables AI agents to directly generate, modify, and review circuit designs -- something impossible with traditional graphical EDA tools.
+By expressing circuits as structured text rather than GUI operations, AELM enables AI agents to directly generate, modify, and review circuit designs -- something impossible with traditional graphical EDA tools.
 
 ## 2. Logo Variants
 
-The Aelm logo is available in several variants. All source files are in the [`logo/`](https://github.com/alphaelements/aelm/tree/main/logo) directory of the repository.
+The AELM logo is available in several variants. All source files are in the [`logo/`](https://github.com/alphaelements/aelm/tree/main/logo) directory of the repository.
 
 | Variant | Preview | File | Usage |
 |---------|---------|------|-------|
 | **Icon** | <img src="images/aelm-icon.svg" width="48"> | `aelm-icon.svg` / `.png` | Favicon, app icon, small contexts (32px+) |
 | **Logo** | <img src="images/aelm-logo.svg" width="64"> | `aelm-logo.svg` / `.png` | Standard logo mark |
-| **Logo + Text** | <img src="images/aelm-logo-text.svg" width="160"> | `aelm-logo-text.svg` / `.png` | Logo with "Aelm" text |
+| **Logo + Text** | <img src="images/aelm-logo-text.svg" width="160"> | `aelm-logo-text.svg` / `.png` | Logo with "AELM" text |
 | **Full Name** | <img src="images/aelm-fullname.svg" width="240"> | `aelm-fullname.svg` / `.png` | Full expansion: "Agent-native Electronic Layout Markup" |
 | **Mascot** | <img src="images/aelm-mascot.svg" width="64"> | `aelm-mascot.svg` / `.png` | Mascot / stylized variant |
 
@@ -63,7 +63,7 @@ The logo uses the following primary colors:
 
 ## 6. License
 
-Aelm, including the logo and brand assets, is licensed under the MIT License. See the root [`LICENSE`](https://github.com/alphaelements/aelm/blob/main/LICENSE) file.
+AELM, including the logo and brand assets, is licensed under the MIT License. See the root [`LICENSE`](https://github.com/alphaelements/aelm/blob/main/LICENSE) file.
 
 ---
 

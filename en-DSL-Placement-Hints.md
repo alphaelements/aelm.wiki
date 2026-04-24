@@ -6,7 +6,7 @@
 
 Placement hints control where component instances appear on the schematic grid. They are specified as **instance-level properties** (outside the parameter parentheses) when declaring instances inside a `module` block.
 
-> **⚠ Design principle: Aelm does not rely on auto-layout.**
+> **⚠ Design principle: AELM does not rely on auto-layout.**
 > For every diagram kind — circuits, block diagrams, flow charts — the correct authoring style is **explicit placement**. Anchor one **key component** with an absolute `place: (x, y)`, then position every other instance **pin-relative** to that key component (or to a previously placed peer). Auto-layout exists only as a fallback when no hint is given; it is not the design target. Complaints like "the diagram spreads into a big circle" or "uses too much space" are fixed by adding `place:` hints, not by tuning the layout engine.
 
 ```
@@ -20,7 +20,7 @@ module Amplifier {
 
 ## 2. Coordinate System
 
-Aelm uses a **grid-based coordinate system**:
+AELM uses a **grid-based coordinate system**:
 
 | Property    | Value                               |
 |-------------|-------------------------------------|

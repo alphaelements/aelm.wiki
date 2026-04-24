@@ -10,9 +10,9 @@ Symbol templates define the **graphical representation** of electronic component
 - **Pin positions** -- where connection stubs appear, on an integer grid
 - **Pin labels** -- the names displayed next to each pin
 
-Aelm provides **35 built-in symbol templates** covering passive components, semiconductors, active devices, parametric ICs/connectors, and power/ground flags.
+AELM provides **35 built-in symbol templates** covering passive components, semiconductors, active devices, parametric ICs/connectors, and power/ground flags.
 
-> **Symbols vs. Parts** — a symbol is just the drawing. A [part](en-DSL-Part-Definition) is a named component that *uses* a symbol and adds electrical info (pin names, footprint, parameters). [`stdlib` parts](en-Stdlib-Parts) like `Resistor` and `OpAmp` are thin wrappers that pick a built-in symbol (`resistor`, `op_amp`) and declare the pins / footprints for it. Built-in symbols are baked into the Aelm binary and are always available — you never need a `use` statement to reach them.
+> **Symbols vs. Parts** — a symbol is just the drawing. A [part](en-DSL-Part-Definition) is a named component that *uses* a symbol and adds electrical info (pin names, footprint, parameters). [`stdlib` parts](en-Stdlib-Parts) like `Resistor` and `OpAmp` are thin wrappers that pick a built-in symbol (`resistor`, `op_amp`) and declare the pins / footprints for it. Built-in symbols are baked into the AELM binary and are always available — you never need a `use` statement to reach them.
 
 > Need a shape that isn't built in? Declare it inline with a `symbol {}` block — see [Custom Symbol Authoring](en-Symbol-Authoring).
 
@@ -775,7 +775,7 @@ DIP (Dual In-line Package) numbering follows the **counter-clockwise** conventio
 
 ## 12. Block & Flow Diagram Symbols
 
-Aelm ships 29 additional built-in symbols dedicated to **block diagrams** and **flow charts**. They are consumed via the `block(shape: ...)` and `flow_node(shape: ...)` primitives — see [DSL Block & Flow Diagrams](en-DSL-Block-Diagram) for the full DSL surface.
+AELM ships 29 additional built-in symbols dedicated to **block diagrams** and **flow charts**. They are consumed via the `block(shape: ...)` and `flow_node(shape: ...)` primitives — see [DSL Block & Flow Diagrams](en-DSL-Block-Diagram) for the full DSL surface.
 
 Shared conventions:
 

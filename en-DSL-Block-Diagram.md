@@ -2,7 +2,7 @@
 
 # DSL Block & Flow Diagrams
 
-Aelm's DSL is not limited to electrical schematics. Starting with Phase 4.5 you can also author **block diagrams** and **flow charts** in the same `.aelm` file, mix them with real circuit parts, and hand them off to the same layout / render / LSP pipeline.
+AELM's DSL is not limited to electrical schematics. Starting with Phase 4.5 you can also author **block diagrams** and **flow charts** in the same `.aelm` file, mix them with real circuit parts, and hand them off to the same layout / render / LSP pipeline.
 
 This page covers the DSL surface:
 

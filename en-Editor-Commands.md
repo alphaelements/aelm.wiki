@@ -5,11 +5,11 @@
 
 ## 1. Overview
 
-Aelm registers a set of VSCode commands and keyboard shortcuts that operate within the Custom Editor. These commands control view modes, canvas interactions, undo/redo, and export. All commands are scoped so they only activate when an `.aelm` file is open in the Custom Editor.
+AELM registers a set of VSCode commands and keyboard shortcuts that operate within the Custom Editor. These commands control view modes, canvas interactions, undo/redo, and export. All commands are scoped so they only activate when an `.aelm` file is open in the Custom Editor.
 
 ## 2. Commands
 
-The following commands are registered by the Aelm extension. Each command ID can be invoked via the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`).
+The following commands are registered by the AELM extension. Each command ID can be invoked via the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`).
 
 | Command ID | Title | Keybinding | Context |
 |------------|-------|------------|---------|
@@ -26,7 +26,7 @@ The following commands are registered by the Aelm extension. Each command ID can
 
 ## 3. Keyboard Shortcuts
 
-Global keybindings are active whenever the Aelm Custom Editor has focus. These are registered at the VSCode level and override the default text editor bindings within the custom editor context.
+Global keybindings are active whenever the AELM Custom Editor has focus. These are registered at the VSCode level and override the default text editor bindings within the custom editor context.
 
 | Shortcut | macOS | Action | Context |
 |----------|-------|--------|---------|
@@ -52,7 +52,7 @@ These keys are intercepted by the WebView and do not propagate to VSCode. They a
 
 ## 5. Undo/Redo System
 
-Aelm uses a **unified undo manager** that coordinates across `.aelm` and `.astyle` files:
+AELM uses a **unified undo manager** that coordinates across `.aelm` and `.astyle` files:
 
 - **Single timeline** -- Diagram moves (`.astyle`) and code edits (`.aelm`) share one undo stack. There is no separate undo history for each file.
 - **Ctrl+Z always undoes the most recent operation** regardless of which file it modified. If you move a component in the diagram (which writes to `.astyle`) and then edit code (which writes to `.aelm`), pressing Ctrl+Z undoes the code edit first, and pressing it again undoes the component move.
@@ -75,7 +75,7 @@ PNG export is planned for a future release. The `aelm.exportPng` command is regi
 
 ## 7. Editor Title Bar Icons
 
-The Aelm Custom Editor adds icons to the editor tab's title bar for quick access to common operations:
+The AELM Custom Editor adds icons to the editor tab's title bar for quick access to common operations:
 
 - **View mode toggle icons** -- Switch between diagram-only, code-only, and side-by-side views without using the Command Palette.
 - **Export SVG button** -- One-click export of the current schematic.
@@ -88,5 +88,5 @@ These icons are grouped in the navigation area of the editor tab and are only vi
 
 - [Editor Overview](Editor-Overview) -- View modes, file associations, and rendering pipeline
 - [Editor Viewport](Editor-Viewport) -- Pan, zoom, and grid controls
-- [Getting Started](Getting-Started) -- First steps with Aelm
+- [Getting Started](Getting-Started) -- First steps with AELM
 - [Style Reference](Style-Reference) -- Customize colors, fonts, and line widths

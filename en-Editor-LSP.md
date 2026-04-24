@@ -5,7 +5,7 @@
 
 ## 1. Overview
 
-Aelm includes a built-in Language Server based on [tower-lsp](https://github.com/ebkalderon/tower-lsp), providing IDE features for `.aelm` and `.alib` files. The language server runs as a subprocess of the VSCode extension and communicates over the Language Server Protocol (LSP), delivering real-time feedback as you write circuit descriptions.
+AELM includes a built-in Language Server based on [tower-lsp](https://github.com/ebkalderon/tower-lsp), providing IDE features for `.aelm` and `.alib` files. The language server runs as a subprocess of the VSCode extension and communicates over the Language Server Protocol (LSP), delivering real-time feedback as you write circuit descriptions.
 
 ## 2. Auto-Completion
 
@@ -115,5 +115,5 @@ See also:
 
 - [Editor Overview](Editor-Overview) -- General editor features and view modes
 - [Editor Commands](Editor-Commands) -- Available commands and keybindings
-- [DSL Overview](DSL-Overview) -- The Aelm circuit description language
+- [DSL Overview](DSL-Overview) -- The AELM circuit description language
 - [Editor Markdown Preview](Editor-Markdown-Preview) -- Rendering circuits in Markdown files

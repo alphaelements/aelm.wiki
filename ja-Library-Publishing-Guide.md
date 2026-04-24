@@ -2,7 +2,7 @@
 
 > **[English version / 英語版](en-Library-Publishing-Guide.md)**
 
-第三者が作成した parts ライブラリを Aelm 回路から `use` で参照できるように配布する手順をまとめる（#134-P3 で導入）。
+第三者が作成した parts ライブラリを AELM 回路から `use` で参照できるように配布する手順をまとめる（#134-P3 で導入）。
 
 ## 命名規則
 
@@ -18,7 +18,7 @@ library {
 }
 ```
 
-`name` は consumer が import する全ライブラリで一意である必要がある。`version` は [semver](https://semver.org/) に従う。`aelm_version` は [VersionReq](https://docs.rs/semver/latest/semver/struct.VersionReq.html) 形式で、Aelm CLI は実行中のバージョンがこれを満たさない場合に `E_LIB_001` を発行する（`--ignore-version` で一時的に抑制可能、[CLI リファレンス](ja-CLI-Reference.md#グローバルフラグ) 参照）。
+`name` は consumer が import する全ライブラリで一意である必要がある。`version` は [semver](https://semver.org/) に従う。`aelm_version` は [VersionReq](https://docs.rs/semver/latest/semver/struct.VersionReq.html) 形式で、AELM CLI は実行中のバージョンがこれを満たさない場合に `E_LIB_001` を発行する（`--ignore-version` で一時的に抑制可能、[CLI リファレンス](ja-CLI-Reference.md#グローバルフラグ) 参照）。
 
 ## フォルダ構成
 
@@ -93,7 +93,7 @@ MIT OR Apache-2.0
 
 ## ライブラリの取り込み
 
-consumer 側から Aelm にライブラリ位置を伝える 3 つの手段:
+consumer 側から AELM にライブラリ位置を伝える 3 つの手段:
 
 - CLI `-L /path/to/parts`（実行ごと）
 - `.aproj` の `libraries { my_lib: "/path/to/parts" }`（プロジェクトごと）
@@ -114,7 +114,7 @@ aelm lib validate ./parts --strict
 
 ## SVG からカスタム symbol を生成する
 
-ベクタ編集ツールで作った図版を Aelm DrawCommand に変換する:
+ベクタ編集ツールで作った図版を AELM DrawCommand に変換する:
 
 ```bash
 aelm lib compile vendor-glyph.svg -o vendor-glyph.json
@@ -129,6 +129,6 @@ aelm lib compile vendor-glyph.json --to-aelm -o vendor-glyph.alib
 
 - patch (`0.1.0` → `0.1.1`): part 名・pin 名・symbol 形状・メタデータに破壊的変更なし。全 consumer が安全に採用可能。
 - minor (`0.1.x` → `0.2.0`): 追加のみ（新 part・新 symbol バリアント）。削除・リネームなし。
-- major (`0.x.y` → `1.0.0`): 破壊的変更。新しい Aelm に依存する変更を含む場合は `aelm_version` も引き上げる。
+- major (`0.x.y` → `1.0.0`): 破壊的変更。新しい AELM に依存する変更を含む場合は `aelm_version` も引き上げる。
 
 consumer 側で再エクスポートする場合は `^0.1` または `>=0.1.0, <0.2.0` 形式の要件を自身の `library {}` ヘッダに記述する。

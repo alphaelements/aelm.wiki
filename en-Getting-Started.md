@@ -1,13 +1,13 @@
 > [!NOTE]
 > [日本語版はこちら](ja-Getting-Started)
 
-# Getting Started with Aelm
+# Getting Started with AELM
 
-<img src="images/aelm-logo-text.svg" alt="Aelm Logo" width="200">
+<img src="images/aelm-logo-text.svg" alt="AELM Logo" width="200">
 
-## 1. What is Aelm?
+## 1. What is AELM?
 
-Aelm (**A**gent-native **E**lectronic **L**ayout **M**arkup) is a **text-based electronic circuit schematic editor**. Instead of dragging and dropping components in a graphical tool, you write your circuits as code in `.aelm` files and Aelm renders them as professional-quality schematic diagrams.
+AELM (**A**gent-native **E**lectronic **L**ayout **M**arkup) is a **text-based electronic circuit schematic editor**. Instead of dragging and dropping components in a graphical tool, you write your circuits as code in `.aelm` files and AELM renders them as professional-quality schematic diagrams.
 
 Key features:
 
@@ -18,7 +18,7 @@ Key features:
 
 ## 2. File Types
 
-Aelm uses four file types:
+AELM uses four file types:
 
 | Extension | Purpose |
 |-----------|---------|
@@ -36,7 +36,7 @@ Let's build a simple LED driver circuit: a power supply drives current through a
 Create a file called `led_driver.aelm` and add the following:
 
 ```aelm
-// My first Aelm circuit -- LED driver
+// My first AELM circuit -- LED driver
 
 part Resistor {
     params {
@@ -86,7 +86,7 @@ module LedDriver {
 }
 ```
 
-> **About `symbol:`** — `resistor`, `led`, `power_flag`, `gnd_flag` are **built-in symbol templates** shipped with the Aelm binary. They are always available without a `use` statement. See [Stdlib-Symbols](en-Stdlib-Symbols) for the full 35-symbol catalog. The `stdlib` *parts* (imported via `use std::...`) are thin wrappers that bundle these built-in symbols with pre-declared pin names and footprints — useful when you don't want to re-type the part definitions above.
+> **About `symbol:`** — `resistor`, `led`, `power_flag`, `gnd_flag` are **built-in symbol templates** shipped with the AELM binary. They are always available without a `use` statement. See [Stdlib-Symbols](en-Stdlib-Symbols) for the full 35-symbol catalog. The `stdlib` *parts* (imported via `use std::...`) are thin wrappers that bundle these built-in symbols with pre-declared pin names and footprints — useful when you don't want to re-type the part definitions above.
 
 ![en-Getting-Started example 0](images/en-Getting-Started_0.svg)
 
@@ -152,7 +152,7 @@ The `->` operator chains connections left to right, forming a readable signal fl
 
 ## 4. Using the Standard Library
 
-Defining every part from scratch would be tedious. Aelm ships with a standard library of common components. Use `use` statements to import them:
+Defining every part from scratch would be tedious. AELM ships with a standard library of common components. Use `use` statements to import them:
 
 ```
 use std::passive::{Resistor, Capacitor}

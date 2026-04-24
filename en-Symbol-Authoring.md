@@ -2,7 +2,7 @@
 
 # Custom Symbol Authoring
 
-Aelm ships with 35+ built-in symbol templates covering the common schematic shapes. When you need a shape that isn't built in — a vendor-specific logo, a unique relay body, a stylised buzzer — you can declare it inline with a `symbol {}` block in any `.alib` or `.aelm` file. The geometry you author is validated at parse time and then rendered through the same pipeline as the built-ins.
+AELM ships with 35+ built-in symbol templates covering the common schematic shapes. When you need a shape that isn't built in — a vendor-specific logo, a unique relay body, a stylised buzzer — you can declare it inline with a `symbol {}` block in any `.alib` or `.aelm` file. The geometry you author is validated at parse time and then rendered through the same pipeline as the built-ins.
 
 > See the design spec [`BD-Symbol-Authoring`](https://gitlab.home:8888/apro/eda/aelm/-/blob/main/wiki/Specification/BD-Symbol-Authoring.md) for the full formal grammar and validation rule set.
 
@@ -69,7 +69,7 @@ Symbols are top-level declarations; they can sit alongside `use`, `part`, and `m
 - **`pin_length`** — length of the stub, in grid units. Defaults to 1.0.
 - **`show_label`** — draw the pin name next to the stub. Defaults to `true`.
 
-The wire-connection point is `position + direction × pin_length`. That endpoint **must land on an integer grid node**; Aelm rejects anything else with `E_SYM_003`.
+The wire-connection point is `position + direction × pin_length`. That endpoint **must land on an integer grid node**; AELM rejects anything else with `E_SYM_003`.
 
 The built-ins place body-edge pins at half-grid coordinates and use `pin_length: 0.5` to reach the grid — you can follow the same pattern.
 
@@ -162,7 +162,7 @@ The fixes are usually local: shift the stub by adjusting `pin_length`, rename th
 ## §7 Packaging a Library
 
 A shareable library is a folder of `.alib` files plus a license. Each `.alib`
-starts with a `library {}` metadata header so Aelm can enforce semver on the
+starts with a `library {}` metadata header so AELM can enforce semver on the
 consumer side (#134-P3):
 
 ```

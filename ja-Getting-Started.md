@@ -1,13 +1,13 @@
 > [!NOTE]
 > [English version](en-Getting-Started)
 
-# Aelm をはじめよう
+# AELM をはじめよう
 
-<img src="images/aelm-logo-text.svg" alt="Aelm Logo" width="200">
+<img src="images/aelm-logo-text.svg" alt="AELM Logo" width="200">
 
-## 1. Aelm とは？
+## 1. AELM とは？
 
-Aelm（**A**gent-native **E**lectronic **L**ayout **M**arkup）は**テキストベースの電子回路図エディタ**です。グラフィカルツールでコンポーネントをドラッグ＆ドロップする代わりに、`.aelm` ファイルにコードとして回路を記述すると、Aelm がプロフェッショナル品質の回路図としてレンダリングします。
+AELM（**A**gent-native **E**lectronic **L**ayout **M**arkup）は**テキストベースの電子回路図エディタ**です。グラフィカルツールでコンポーネントをドラッグ＆ドロップする代わりに、`.aelm` ファイルにコードとして回路を記述すると、AELM がプロフェッショナル品質の回路図としてレンダリングします。
 
 主な特徴:
 
@@ -18,7 +18,7 @@ Aelm（**A**gent-native **E**lectronic **L**ayout **M**arkup）は**テキスト
 
 ## 2. ファイルタイプ
 
-Aelm では4種類のファイルを使用します:
+AELM では4種類のファイルを使用します:
 
 | 拡張子    | 用途 |
 |-----------|------|
@@ -36,7 +36,7 @@ Aelm では4種類のファイルを使用します:
 `led_driver.aelm` というファイルを作成し、以下の内容を記述します:
 
 ```aelm
-// My first Aelm circuit -- LED driver
+// My first AELM circuit -- LED driver
 
 part Resistor {
     params {
@@ -86,7 +86,7 @@ module LedDriver {
 }
 ```
 
-> **`symbol:` について** — `resistor`、`led`、`power_flag`、`gnd_flag` は Aelm バイナリに同梱される**ビルトインシンボルテンプレート**であり、`use` 文なしで常に利用可能。35 種の一覧は [Stdlib-Symbols](ja-Stdlib-Symbols) を参照。`use std::...` で import する *stdlib のパーツ* は、これらのビルトインシンボルに対して定型的なピン名とフットプリントを束ねた薄いラッパーに過ぎず、上記のような `part` 定義を毎回書かずに済ませたい時の共通化である。
+> **`symbol:` について** — `resistor`、`led`、`power_flag`、`gnd_flag` は AELM バイナリに同梱される**ビルトインシンボルテンプレート**であり、`use` 文なしで常に利用可能。35 種の一覧は [Stdlib-Symbols](ja-Stdlib-Symbols) を参照。`use std::...` で import する *stdlib のパーツ* は、これらのビルトインシンボルに対して定型的なピン名とフットプリントを束ねた薄いラッパーに過ぎず、上記のような `part` 定義を毎回書かずに済ませたい時の共通化である。
 
 ![ja-Getting-Started example 0](images/ja-Getting-Started_0.svg)
 
@@ -152,7 +152,7 @@ module LedDriver {
 
 ## 4. 標準ライブラリの利用
 
-すべての部品をゼロから定義するのは手間がかかります。Aelm には一般的な電子部品の標準ライブラリが付属しています。`use` 文でインポートしましょう:
+すべての部品をゼロから定義するのは手間がかかります。AELM には一般的な電子部品の標準ライブラリが付属しています。`use` 文でインポートしましょう:
 
 ```
 use std::passive::{Resistor, Capacitor}

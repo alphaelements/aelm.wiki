@@ -2,11 +2,11 @@
 
 > :book: [日本語版はこちら](ja-DSL-Overview)
 
-Aelm uses a text-based Domain-Specific Language (DSL) to describe electronic circuits. This page provides an overview of the DSL's file types, document structure, and basic syntax.
+AELM uses a text-based Domain-Specific Language (DSL) to describe electronic circuits. This page provides an overview of the DSL's file types, document structure, and basic syntax.
 
 ## File Types
 
-Aelm projects consist of four file types:
+AELM projects consist of four file types:
 
 | Extension | Purpose | Description |
 |-----------|---------|-------------|

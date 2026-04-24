@@ -4,7 +4,7 @@
 
 ## 1. Overview
 
-The Aelm DSL supports a variety of value types and expressions for specifying component parameters, constraints, and documentation. This page covers literal types, SI value notation, parameter types, arithmetic expressions, and comment styles.
+The AELM DSL supports a variety of value types and expressions for specifying component parameters, constraints, and documentation. This page covers literal types, SI value notation, parameter types, arithmetic expressions, and comment styles.
 
 ## 2. Literal Types
 
@@ -49,7 +49,7 @@ show_refdes: false
 
 ## 3. SI Value Notation
 
-Aelm supports engineering notation with SI prefixes directly attached to numeric values. No space is required between the number and the prefix.
+AELM supports engineering notation with SI prefixes directly attached to numeric values. No space is required between the number and the prefix.
 
 ### Prefix Table
 
@@ -90,7 +90,7 @@ params {
 
 ## 4. Parameter Types
 
-Aelm defines 12 parameter types, divided into SI types (with physical dimensions) and dimensionless types.
+AELM defines 12 parameter types, divided into SI types (with physical dimensions) and dimensionless types.
 
 ### SI Types
 

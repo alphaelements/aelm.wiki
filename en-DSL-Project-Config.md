@@ -2,7 +2,7 @@
 
 > :book: [日本語版はこちら](ja-DSL-Project-Config)
 
-The `.aproj` file configures project-wide settings for an Aelm project. Each project has one `.aproj` file at its root, controlling grid layout, routing behavior, default component parameters, and Design Rule Check (DRC) policies.
+The `.aproj` file configures project-wide settings for an AELM project. Each project has one `.aproj` file at its root, controlling grid layout, routing behavior, default component parameters, and Design Rule Check (DRC) policies.
 
 ## File Format
 
@@ -55,7 +55,7 @@ grid {
 
 ## Routing Configuration
 
-The `routing` block controls how the auto-router connects nets between component pins. Aelm supports three routing strategies and provides fine-grained control over when to switch between wire connections and net labels.
+The `routing` block controls how the auto-router connects nets between component pins. AELM supports three routing strategies and provides fine-grained control over when to switch between wire connections and net labels.
 
 ```aproj
 routing {

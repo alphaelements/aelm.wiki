@@ -511,7 +511,7 @@ Full reference: [DSL Port Bundles](DSL-Port-Bundle) covers `bundle { }` declarat
 
 ## Flow Edges vs. Electrical `->`
 
-Inside `connections { }`, the `->` operator is always **electrical** -- it draws a wire between two electrical pins or ports. The same `->` glyph inside a `flow { }` block means a **flow edge** in a flow chart; it never expands to a wire. The two contexts are strictly separated, so Aelm can enforce a pin-dotted endpoint inside `flow { }` is an error (`E_BD_002`).
+Inside `connections { }`, the `->` operator is always **electrical** -- it draws a wire between two electrical pins or ports. The same `->` glyph inside a `flow { }` block means a **flow edge** in a flow chart; it never expands to a wire. The two contexts are strictly separated, so AELM can enforce a pin-dotted endpoint inside `flow { }` is an error (`E_BD_002`).
 
 See [DSL Block & Flow Diagrams](DSL-Block-Diagram) for the `flow { }` block, labelled edges (`->{yes}`), and the `flow_node(...)` primitive.
 

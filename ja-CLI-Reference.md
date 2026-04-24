@@ -187,7 +187,7 @@ Lint ルール:
 
 ### `lib compile` (#134-P3)
 
-SVG サブセット・Aelm DrawCommand JSON・`.alib` `symbol {}` ブロック間を変換する。
+SVG サブセット・AELM DrawCommand JSON・`.alib` `symbol {}` ブロック間を変換する。
 
 ```bash
 aelm lib compile <src> [-o <out>] [--to-json] [--to-aelm]
@@ -197,7 +197,7 @@ aelm lib compile <src> [-o <out>] [--to-json] [--to-aelm]
 |--------|------|
 | `<src>` | 入力 `.svg` / `.alib` / `.json` |
 | `-o, --output` | 出力ファイル。省略時は stdout |
-| `--to-json` | Aelm DrawCommand JSON へ変換 |
+| `--to-json` | AELM DrawCommand JSON へ変換 |
 | `--to-aelm` | `.alib` `symbol {}` ブロックへ変換 |
 
 受理する SVG サブセットは `<line>` / `<rect>` / `<circle>` / `<polyline>` / `<polygon>` / `<g>` と、`http://aelm.dev/ns` 名前空間の `<aelm:pin>` / `<aelm:label-anchor>` 要素。それ以外の要素が含まれると変換は中止される。
@@ -218,5 +218,5 @@ aelm lib compile <src> [-o <out>] [--to-json] [--to-aelm]
 ## 関連ページ
 
 - [CLI Apply コマンド](CLI-Apply-Commands.md) — ファイルをプログラム的に変更するデバッグコマンド
-- [DSL 概要](DSL-Overview.md) — Aelm DSL 構文リファレンス
+- [DSL 概要](DSL-Overview.md) — AELM DSL 構文リファレンス
 - [スタイルリファレンス](Style-Reference.md) — `.astyle` スタイルシートの書式

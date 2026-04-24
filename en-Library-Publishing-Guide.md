@@ -2,7 +2,7 @@
 
 > **[Japanese version / 日本語版](ja-Library-Publishing-Guide.md)**
 
-This guide describes how to publish a parts library so that third parties can install and `use` it in their Aelm circuits. Introduced in #134-P3.
+This guide describes how to publish a parts library so that third parties can install and `use` it in their AELM circuits. Introduced in #134-P3.
 
 ## Naming Convention
 
@@ -18,7 +18,7 @@ library {
 }
 ```
 
-The `name` must be unique across the libraries a consumer imports. `version` follows [semver](https://semver.org/). `aelm_version` is a [VersionReq](https://docs.rs/semver/latest/semver/struct.VersionReq.html) that the Aelm CLI enforces via `E_LIB_001` (see [CLI Reference](en-CLI-Reference.md#global-flags) — `--ignore-version` can temporarily silence it).
+The `name` must be unique across the libraries a consumer imports. `version` follows [semver](https://semver.org/). `aelm_version` is a [VersionReq](https://docs.rs/semver/latest/semver/struct.VersionReq.html) that the AELM CLI enforces via `E_LIB_001` (see [CLI Reference](en-CLI-Reference.md#global-flags) — `--ignore-version` can temporarily silence it).
 
 ## Folder Structure
 
@@ -97,11 +97,11 @@ MIT OR Apache-2.0.
 
 1. Create a repository `@aelm/<name>` on GitHub under your org.
 2. Tag releases with `v0.1.0`, `v0.1.1`, … matching `library.version`.
-3. Consumers install via `git clone` or git submodule — Aelm has no central registry in Phase 3.
+3. Consumers install via `git clone` or git submodule — AELM has no central registry in Phase 3.
 
 ## Consuming a Library
 
-Three ways a consumer can point Aelm at the library:
+Three ways a consumer can point AELM at the library:
 
 - `-L /path/to/parts` on the CLI (per-invocation).
 - `libraries { my_lib: "/path/to/parts" }` in `.aproj` (per-project).
@@ -122,7 +122,7 @@ The `--strict` flag promotes metadata warnings (missing `library {}` header, emp
 
 ## Authoring Custom Symbols from SVG
 
-Authors designing glyphs in vector tools can compile an SVG subset into Aelm DrawCommands:
+Authors designing glyphs in vector tools can compile an SVG subset into AELM DrawCommands:
 
 ```bash
 aelm lib compile vendor-glyph.svg -o vendor-glyph.json
@@ -137,6 +137,6 @@ See [Symbol Authoring](en-Symbol-Authoring.md) for the full `symbol {}` DSL.
 
 - Patch (`0.1.0` → `0.1.1`): no breaking changes to part names, pin names, symbol geometry, or metadata. Safe to adopt by any consumer.
 - Minor (`0.1.x` → `0.2.0`): additions to the library (new parts, new symbol variants) without removal or rename.
-- Major (`0.x.y` → `1.0.0`): any breaking change. Bump `aelm_version` if the change depends on a newer Aelm.
+- Major (`0.x.y` → `1.0.0`): any breaking change. Bump `aelm_version` if the change depends on a newer AELM.
 
 Consumers use `^0.1` or `>=0.1.0, <0.2.0` style requirements in their own `library {}` headers when re-exporting.
