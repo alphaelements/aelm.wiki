@@ -927,3 +927,350 @@ Using a block shape on `flow_node()` (or vice versa), or omitting `shape:` altog
 - [Port Bundles](en-DSL-Port-Bundle) — adding pins to a `block()` stub via bundle ports
 - [Circuit Patterns](en-Circuit-Patterns) — runnable block-diagram and flow-chart patterns
 - [Custom Symbol Authoring](en-Symbol-Authoring) — how to add your own block shape
+
+## 13. Phase 4.5 Stdlib Additions
+
+The following 32 templates were added in Aelm 0.2.0 to cover measurement instruments (#158), ideal sources (#157), and ideal elements / transducers / antennas (#159). All land their pin tips on the integer grid and ship with rotation-aware label anchors. See the runnable example galleries `examples/measurement-gallery.aelm`, `examples/sources-gallery.aelm`, and `examples/transducer-gallery.aelm`.
+
+
+### 13.1 Measurement Instruments (#158)
+
+Five instrument templates for inspecting a circuit non-invasively.
+
+#### `voltmeter`
+
+Circle with `V` inside; two terminals for parallel insertion across the device under test.
+
+| Pin | Position | Description |
+|-----|----------|-------------|
+| `p1` | Left | Probe input |
+| `p2` | Right | Probe input |
+
+#### `ammeter`
+
+Circle with `A` inside; two terminals for series insertion in the current path.
+
+| Pin | Position | Description |
+|-----|----------|-------------|
+| `p1` | Left | Series in |
+| `p2` | Right | Series out |
+
+#### `ohmmeter`
+
+Circle with `Ω` inside; two terminals for resistance measurement.
+
+| Pin | Position | Description |
+|-----|----------|-------------|
+| `p1` | Left | Probe |
+| `p2` | Right | Probe |
+
+#### `oscilloscope_probe`
+
+Asymmetric probe handle with a filled triangular tip and a ground clip stub.
+
+| Pin | Position | Description |
+|-----|----------|-------------|
+| `tip` | Top | Signal tip |
+| `gnd` | Side | Ground clip |
+
+#### `test_point`
+
+Single filled dot indicating a measurement-access point on the board.
+
+| Pin | Position | Description |
+|-----|----------|-------------|
+| `probe` | Down | Test access |
+
+
+### 13.2 Independent Sources (#157)
+
+Four ideal independent sources — DC / AC, voltage / current.
+
+#### `voltage_source_dc`
+
+Circle with `+` / `−` markers indicating an ideal independent DC voltage source.
+
+| Pin | Position | Description |
+|-----|----------|-------------|
+| `p_pos` | Top (+) | Positive terminal |
+| `p_neg` | Bottom (−) | Negative terminal |
+
+#### `voltage_source_ac`
+
+Circle containing a smooth sine wave indicating an independent AC voltage source.
+
+| Pin | Position | Description |
+|-----|----------|-------------|
+| `p1` | Top | Terminal 1 |
+| `p2` | Bottom | Terminal 2 |
+
+#### `current_source_dc`
+
+Circle with an upward filled arrow indicating an independent DC current source.
+
+| Pin | Position | Description |
+|-----|----------|-------------|
+| `p_in` | Bottom (tail) | Current entry |
+| `p_out` | Top (head) | Current exit |
+
+#### `current_source_ac`
+
+Circle with sine wave plus a small directional arrow — independent AC current source.
+
+| Pin | Position | Description |
+|-----|----------|-------------|
+| `p_in` | Bottom | Current entry |
+| `p_out` | Top | Current exit |
+
+
+### 13.3 Dependent (Controlled) Sources (#157)
+
+Four 4-terminal controlled sources rendered as diamonds with a `V` or `I` glyph.
+
+#### `vcvs`
+
+Diamond body with `V` inside — Voltage-Controlled Voltage Source. 4 terminals: 2 control + 2 output.
+
+| Pin | Position | Description |
+|-----|----------|-------------|
+| `ctrl_p` | Left top | Control + |
+| `ctrl_n` | Left bottom | Control − |
+| `out_p` | Right top | Output + |
+| `out_n` | Right bottom | Output − |
+
+#### `vccs`
+
+Diamond body with `I` inside — Voltage-Controlled Current Source.
+
+| Pin | Position | Description |
+|-----|----------|-------------|
+| `ctrl_p` | Left top | Control + |
+| `ctrl_n` | Left bottom | Control − |
+| `out_p` | Right top | Output + |
+| `out_n` | Right bottom | Output − |
+
+#### `ccvs`
+
+Diamond body with `V` inside — Current-Controlled Voltage Source.
+
+| Pin | Position | Description |
+|-----|----------|-------------|
+| `ctrl_p` | Left top | Control + |
+| `ctrl_n` | Left bottom | Control − |
+| `out_p` | Right top | Output + |
+| `out_n` | Right bottom | Output − |
+
+#### `cccs`
+
+Diamond body with `I` inside — Current-Controlled Current Source.
+
+| Pin | Position | Description |
+|-----|----------|-------------|
+| `ctrl_p` | Left top | Control + |
+| `ctrl_n` | Left bottom | Control − |
+| `out_p` | Right top | Output + |
+| `out_n` | Right bottom | Output − |
+
+
+### 13.4 Switches and Relays (#159)
+
+Mechanical switches plus a relay coil + contact pair.
+
+#### `switch_spst`
+
+Single-Pole Single-Throw switch — open arm between two contact dots.
+
+| Pin | Position | Description |
+|-----|----------|-------------|
+| `p1` | Left | Pole |
+| `p2` | Right | Throw |
+
+#### `switch_spdt`
+
+Single-Pole Double-Throw — common contact selectable to NO or NC.
+
+| Pin | Position | Description |
+|-----|----------|-------------|
+| `common` | Left | Common pole |
+| `no` | Right top | Normally Open |
+| `nc` | Right bottom | Normally Closed |
+
+#### `switch_dpdt`
+
+Double-Pole Double-Throw — two ganged SPDT decks linked by a dashed coupling line.
+
+| Pin | Position | Description |
+|-----|----------|-------------|
+| `a_common` | Left top | Deck A common |
+| `a_no` | Right top | Deck A NO |
+| `a_nc` | Right (mid) | Deck A NC |
+| `b_common` | Left bottom | Deck B common |
+| `b_no` | Right (mid-low) | Deck B NO |
+| `b_nc` | Right bottom | Deck B NC |
+
+#### `relay_coil`
+
+Rectangle with hatched winding — the coil half of a relay.
+
+| Pin | Position | Description |
+|-----|----------|-------------|
+| `a` | Top | Coil terminal |
+| `b` | Bottom | Coil terminal |
+
+#### `relay_contact`
+
+SPDT-style contact with a marker indicating coil coupling.
+
+| Pin | Position | Description |
+|-----|----------|-------------|
+| `common` | Left | Common pole |
+| `no` | Right top | Normally Open |
+| `nc` | Right bottom | Normally Closed |
+
+
+### 13.5 Optical (#159)
+
+Photodiode, phototransistor, and 4-terminal optocoupler.
+
+#### `photodiode`
+
+Diode triangle + cathode bar with two incoming-light arrows.
+
+| Pin | Position | Description |
+|-----|----------|-------------|
+| `a` | Left | Anode |
+| `k` | Right | Cathode |
+
+#### `phototransistor`
+
+NPN-style body without a base lead — light replaces base current. Two incoming-light arrows pointing at an internal base bar.
+
+| Pin | Position | Description |
+|-----|----------|-------------|
+| `c` | Top | Collector |
+| `e` | Bottom | Emitter |
+
+#### `optocoupler`
+
+4 × 3 isolation box containing an LED on the left and a phototransistor on the right, coupled by horizontal light arrows.
+
+| Pin | Position | Description |
+|-----|----------|-------------|
+| `a` | Left top | LED anode |
+| `k` | Left bottom | LED cathode |
+| `c` | Right top | BJT collector |
+| `e` | Right bottom | BJT emitter |
+
+
+### 13.6 Thermal (#159)
+
+NTC / PTC thermistors plus a thermocouple junction.
+
+#### `thermistor_ntc`
+
+Resistor body with a diagonal arrow and `−t°` annotation — Negative Temperature Coefficient thermistor.
+
+| Pin | Position | Description |
+|-----|----------|-------------|
+| `p1` | Left | Terminal |
+| `p2` | Right | Terminal |
+
+#### `thermistor_ptc`
+
+Resistor body with a diagonal arrow and `+t°` annotation — Positive Temperature Coefficient thermistor.
+
+| Pin | Position | Description |
+|-----|----------|-------------|
+| `p1` | Left | Terminal |
+| `p2` | Right | Terminal |
+
+#### `thermocouple`
+
+Two dissimilar wires meeting at a junction bead, drawn as a left-facing 1-grid V.
+
+| Pin | Position | Description |
+|-----|----------|-------------|
+| `p1` | Left top | Wire A |
+| `p2` | Left bottom | Wire B |
+
+
+### 13.7 Electromechanical and Acoustic Transducers (#159)
+
+Motors, speaker, buzzer, microphone.
+
+#### `motor_dc`
+
+Circle with `M` inside plus two DC bars below — DC motor.
+
+| Pin | Position | Description |
+|-----|----------|-------------|
+| `p1` | Left | Terminal |
+| `p2` | Right | Terminal |
+
+#### `motor_ac`
+
+Circle with `M` inside plus a sine wave below — AC motor.
+
+| Pin | Position | Description |
+|-----|----------|-------------|
+| `p1` | Left | Terminal |
+| `p2` | Right | Terminal |
+
+#### `speaker`
+
+Rectangle attached to a horn shape — loudspeaker / driver.
+
+| Pin | Position | Description |
+|-----|----------|-------------|
+| `p1` | Left | Voice-coil terminal |
+| `p2` | Right | Voice-coil terminal |
+
+#### `buzzer`
+
+Semicircular bell shell with a flat baseline — passive piezo buzzer.
+
+| Pin | Position | Description |
+|-----|----------|-------------|
+| `p1` | Left | Drive terminal |
+| `p2` | Right | Drive terminal |
+
+#### `microphone`
+
+Circle containing a vertical diaphragm bar.
+
+| Pin | Position | Description |
+|-----|----------|-------------|
+| `p1` | Left | Element terminal |
+| `p2` | Right | Element terminal |
+
+
+### 13.8 Antennas (#159)
+
+Schematic-level antennas (distinct from the block-diagram `antenna` stereotype).
+
+#### `antenna_monopole`
+
+Vertical mast with a small radiating-tip stub at the top and a single feed at the bottom.
+
+| Pin | Position | Description |
+|-----|----------|-------------|
+| `feed` | Bottom | Single feed |
+
+#### `antenna_dipole`
+
+Two horizontal arms separated by a balanced feed gap — dipole.
+
+| Pin | Position | Description |
+|-----|----------|-------------|
+| `feed_p` | Bottom-left | Balanced feed + |
+| `feed_n` | Bottom-right | Balanced feed − |
+
+#### `antenna_loop`
+
+Closed circular conductor with two feed terminals at the bottom — loop antenna.
+
+| Pin | Position | Description |
+|-----|----------|-------------|
+| `p1` | Bottom-left | Feed terminal |
+| `p2` | Bottom-right | Feed terminal |
+

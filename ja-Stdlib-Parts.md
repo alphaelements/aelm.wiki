@@ -865,3 +865,665 @@ module power_example {
 | CGND         | `std::power::CGND`             | --                    | 1      | `gnd_triangle`    |
 | EGND         | `std::power::EGND`             | --                    | 1      | `gnd_earth`       |
 | PGND         | `std::power::PGND`             | --                    | 1      | `gnd_protective`  |
+
+## Phase 4.5 stdlib 追加分
+
+Aelm 0.2.0 で追加された 32 シンボルテンプレートを包む part 群。ソース: `stdlib/parts/{measurement,sources,switches,optical,thermal,transducer,antenna}.alib`。各シンボル形状は [Stdlib Symbols §13](ja-Stdlib-Symbols#13-phase-45-stdlib-追加分) を参照。
+
+
+### 計測機器 (#158) — `stdlib/parts/measurement.alib`
+
+#### `Voltmeter`
+
+理想電圧計 — 素子両端に並列接続。
+
+```
+part Voltmeter {
+    pins {
+        p1: passive @1
+        p2: passive @2
+    }
+    symbol: voltmeter
+}
+```
+
+| ピン | 方向 | 役割 |
+|-----|------|------|
+| `p1` | passive | プローブ |
+| `p2` | passive | プローブ |
+
+#### `Ammeter`
+
+理想電流計 — 電流経路に直列接続。
+
+```
+part Ammeter {
+    pins {
+        p1: passive @1
+        p2: passive @2
+    }
+    symbol: ammeter
+}
+```
+
+| ピン | 方向 | 役割 |
+|-----|------|------|
+| `p1` | passive | 直列入力 |
+| `p2` | passive | 直列出力 |
+
+#### `Ohmmeter`
+
+理想抵抗計。
+
+```
+part Ohmmeter {
+    pins {
+        p1: passive @1
+        p2: passive @2
+    }
+    symbol: ohmmeter
+}
+```
+
+| ピン | 方向 | 役割 |
+|-----|------|------|
+| `p1` | passive | プローブ |
+| `p2` | passive | プローブ |
+
+#### `ScopeProbe`
+
+オシロスコーププローブ (先端 + GND クリップ)。
+
+```
+part ScopeProbe {
+    pins {
+        tip: passive @1
+        gnd: passive @2
+    }
+    symbol: oscilloscope_probe
+}
+```
+
+| ピン | 方向 | 役割 |
+|-----|------|------|
+| `tip` | passive | 信号入力 |
+| `gnd` | passive | GND クリップ |
+
+#### `TestPoint`
+
+1 端子の計測アクセス点。
+
+```
+part TestPoint {
+    pins {
+        pin: passive @1
+    }
+    symbol: test_point
+}
+```
+
+| ピン | 方向 | 役割 |
+|-----|------|------|
+| `pin` | passive | 計測アクセス |
+
+
+### 独立 / 従属電源 (#157) — `stdlib/parts/sources.alib`
+
+#### `VDC`
+
+理想独立 DC 電圧源。
+
+```
+part VDC {
+    pins {
+        p_pos: passive @1
+        p_neg: passive @2
+    }
+    symbol: voltage_source_dc
+}
+```
+
+| ピン | 方向 | 役割 |
+|-----|------|------|
+| `p_pos` | passive | 正端子 (+) |
+| `p_neg` | passive | 負端子 (−) |
+
+#### `VAC`
+
+理想独立 AC 電圧源。
+
+```
+part VAC {
+    pins {
+        p1: passive @1
+        p2: passive @2
+    }
+    symbol: voltage_source_ac
+}
+```
+
+| ピン | 方向 | 役割 |
+|-----|------|------|
+| `p1` | passive | 端子 1 |
+| `p2` | passive | 端子 2 |
+
+#### `IDC`
+
+理想独立 DC 電流源。
+
+```
+part IDC {
+    pins {
+        p_in: passive @1
+        p_out: passive @2
+    }
+    symbol: current_source_dc
+}
+```
+
+| ピン | 方向 | 役割 |
+|-----|------|------|
+| `p_in` | passive | 電流入力 |
+| `p_out` | passive | 電流出力 |
+
+#### `IAC`
+
+理想独立 AC 電流源。
+
+```
+part IAC {
+    pins {
+        p_in: passive @1
+        p_out: passive @2
+    }
+    symbol: current_source_ac
+}
+```
+
+| ピン | 方向 | 役割 |
+|-----|------|------|
+| `p_in` | passive | 電流入力 |
+| `p_out` | passive | 電流出力 |
+
+#### `VCVS`
+
+電圧制御電圧源 (SPICE `E` 素子)。
+
+```
+part VCVS {
+    pins {
+        ctrl_p: passive @1
+        ctrl_n: passive @2
+        out_p: passive @3
+        out_n: passive @4
+    }
+    symbol: vcvs
+}
+```
+
+| ピン | 方向 | 役割 |
+|-----|------|------|
+| `ctrl_p` | passive | 制御 + |
+| `ctrl_n` | passive | 制御 − |
+| `out_p` | passive | 出力 + |
+| `out_n` | passive | 出力 − |
+
+#### `VCCS`
+
+電圧制御電流源 (SPICE `G` 素子)。
+
+```
+part VCCS {
+    pins {
+        ctrl_p: passive @1
+        ctrl_n: passive @2
+        out_p: passive @3
+        out_n: passive @4
+    }
+    symbol: vccs
+}
+```
+
+| ピン | 方向 | 役割 |
+|-----|------|------|
+| `ctrl_p` | passive | 制御 + |
+| `ctrl_n` | passive | 制御 − |
+| `out_p` | passive | 出力 + |
+| `out_n` | passive | 出力 − |
+
+#### `CCVS`
+
+電流制御電圧源 (SPICE `H` 素子)。
+
+```
+part CCVS {
+    pins {
+        ctrl_p: passive @1
+        ctrl_n: passive @2
+        out_p: passive @3
+        out_n: passive @4
+    }
+    symbol: ccvs
+}
+```
+
+| ピン | 方向 | 役割 |
+|-----|------|------|
+| `ctrl_p` | passive | 制御 + |
+| `ctrl_n` | passive | 制御 − |
+| `out_p` | passive | 出力 + |
+| `out_n` | passive | 出力 − |
+
+#### `CCCS`
+
+電流制御電流源 (SPICE `F` 素子)。
+
+```
+part CCCS {
+    pins {
+        ctrl_p: passive @1
+        ctrl_n: passive @2
+        out_p: passive @3
+        out_n: passive @4
+    }
+    symbol: cccs
+}
+```
+
+| ピン | 方向 | 役割 |
+|-----|------|------|
+| `ctrl_p` | passive | 制御 + |
+| `ctrl_n` | passive | 制御 − |
+| `out_p` | passive | 出力 + |
+| `out_n` | passive | 出力 − |
+
+
+### スイッチ / リレー (#159) — `stdlib/parts/switches.alib`
+
+#### `SwitchSPST`
+
+単極単投スイッチ。
+
+```
+part SwitchSPST {
+    pins {
+        p1: passive @1
+        p2: passive @2
+    }
+    symbol: switch_spst
+}
+```
+
+| ピン | 方向 | 役割 |
+|-----|------|------|
+| `p1` | passive | ポール |
+| `p2` | passive | スロー |
+
+#### `SwitchSPDT`
+
+単極双投スイッチ。
+
+```
+part SwitchSPDT {
+    pins {
+        common: passive @1
+        no: passive @2
+        nc: passive @3
+    }
+    symbol: switch_spdt
+}
+```
+
+| ピン | 方向 | 役割 |
+|-----|------|------|
+| `common` | passive | 共通ポール |
+| `no` | passive | 常開 |
+| `nc` | passive | 常閉 |
+
+#### `SwitchDPDT`
+
+双極双投スイッチ (連動 2 デッキ)。
+
+```
+part SwitchDPDT {
+    pins {
+        a_common: passive @1
+        a_no: passive @2
+        a_nc: passive @3
+        b_common: passive @4
+        b_no: passive @5
+        b_nc: passive @6
+    }
+    symbol: switch_dpdt
+}
+```
+
+| ピン | 方向 | 役割 |
+|-----|------|------|
+| `a_common` | passive | デッキ A 共通 |
+| `a_no` | passive | デッキ A NO |
+| `a_nc` | passive | デッキ A NC |
+| `b_common` | passive | デッキ B 共通 |
+| `b_no` | passive | デッキ B NO |
+| `b_nc` | passive | デッキ B NC |
+
+#### `RelayCoil`
+
+リレーコイル (ソレノイド巻線)。
+
+```
+part RelayCoil {
+    pins {
+        a: passive @1
+        b: passive @2
+    }
+    symbol: relay_coil
+}
+```
+
+| ピン | 方向 | 役割 |
+|-----|------|------|
+| `a` | passive | コイル端子 |
+| `b` | passive | コイル端子 |
+
+#### `RelayContact`
+
+リレー接点デッキ (コイル連動マーカー付き SPDT 形)。
+
+```
+part RelayContact {
+    pins {
+        common: passive @1
+        no: passive @2
+        nc: passive @3
+    }
+    symbol: relay_contact
+}
+```
+
+| ピン | 方向 | 役割 |
+|-----|------|------|
+| `common` | passive | 共通ポール |
+| `no` | passive | 常開 |
+| `nc` | passive | 常閉 |
+
+
+### 光学 (#159) — `stdlib/parts/optical.alib`
+
+#### `Photodiode`
+
+光感応型ダイオード。
+
+```
+part Photodiode {
+    pins {
+        a: passive @1
+        k: passive @2
+    }
+    symbol: photodiode
+}
+```
+
+| ピン | 方向 | 役割 |
+|-----|------|------|
+| `a` | passive | アノード |
+| `k` | passive | カソード |
+
+#### `Phototransistor`
+
+フォトトランジスタ — 外部ベース端子なしの 2 端子 NPN。
+
+```
+part Phototransistor {
+    pins {
+        c: output @1
+        e: passive @2
+    }
+    symbol: phototransistor
+}
+```
+
+| ピン | 方向 | 役割 |
+|-----|------|------|
+| `c` | output | コレクタ |
+| `e` | passive | エミッタ |
+
+#### `Optocoupler`
+
+LED + フォトトランジスタを絶縁パッケージにまとめた 4 端子オプトカプラ。
+
+```
+part Optocoupler {
+    pins {
+        a: passive @1
+        k: passive @2
+        c: passive @3
+        e: passive @4
+    }
+    symbol: optocoupler
+}
+```
+
+| ピン | 方向 | 役割 |
+|-----|------|------|
+| `a` | passive | LED アノード |
+| `k` | passive | LED カソード |
+| `c` | passive | BJT コレクタ |
+| `e` | passive | BJT エミッタ |
+
+
+### 熱 (#159) — `stdlib/parts/thermal.alib`
+
+#### `ThermistorNTC`
+
+NTC サーミスタ (負の温度係数)。
+
+```
+part ThermistorNTC {
+    pins {
+        p1: passive @1
+        p2: passive @2
+    }
+    symbol: thermistor_ntc
+}
+```
+
+| ピン | 方向 | 役割 |
+|-----|------|------|
+| `p1` | passive | 端子 |
+| `p2` | passive | 端子 |
+
+#### `ThermistorPTC`
+
+PTC サーミスタ (正の温度係数)。
+
+```
+part ThermistorPTC {
+    pins {
+        p1: passive @1
+        p2: passive @2
+    }
+    symbol: thermistor_ptc
+}
+```
+
+| ピン | 方向 | 役割 |
+|-----|------|------|
+| `p1` | passive | 端子 |
+| `p2` | passive | 端子 |
+
+#### `Thermocouple`
+
+熱電対 (異種金属の接合点)。
+
+```
+part Thermocouple {
+    pins {
+        p1: passive @1
+        p2: passive @2
+    }
+    symbol: thermocouple
+}
+```
+
+| ピン | 方向 | 役割 |
+|-----|------|------|
+| `p1` | passive | ワイヤ A |
+| `p2` | passive | ワイヤ B |
+
+
+### 電気機械・音響トランスデューサ (#159) — `stdlib/parts/transducer.alib`
+
+#### `MotorDC`
+
+DC モータ。
+
+```
+part MotorDC {
+    pins {
+        p1: passive @1
+        p2: passive @2
+    }
+    symbol: motor_dc
+}
+```
+
+| ピン | 方向 | 役割 |
+|-----|------|------|
+| `p1` | passive | 端子 |
+| `p2` | passive | 端子 |
+
+#### `MotorAC`
+
+AC モータ。
+
+```
+part MotorAC {
+    pins {
+        p1: passive @1
+        p2: passive @2
+    }
+    symbol: motor_ac
+}
+```
+
+| ピン | 方向 | 役割 |
+|-----|------|------|
+| `p1` | passive | 端子 |
+| `p2` | passive | 端子 |
+
+#### `Speaker`
+
+スピーカ / ドライバ。
+
+```
+part Speaker {
+    pins {
+        p1: passive @1
+        p2: passive @2
+    }
+    symbol: speaker
+}
+```
+
+| ピン | 方向 | 役割 |
+|-----|------|------|
+| `p1` | passive | ボイスコイル端子 |
+| `p2` | passive | ボイスコイル端子 |
+
+#### `Buzzer`
+
+ピエゾ / 電磁ブザー。
+
+```
+part Buzzer {
+    pins {
+        p1: passive @1
+        p2: passive @2
+    }
+    symbol: buzzer
+}
+```
+
+| ピン | 方向 | 役割 |
+|-----|------|------|
+| `p1` | passive | 駆動端子 |
+| `p2` | passive | 駆動端子 |
+
+#### `Microphone`
+
+マイクロホン (カプセル素子)。
+
+```
+part Microphone {
+    pins {
+        p1: passive @1
+        p2: passive @2
+    }
+    symbol: microphone
+}
+```
+
+| ピン | 方向 | 役割 |
+|-----|------|------|
+| `p1` | passive | 素子端子 |
+| `p2` | passive | 素子端子 |
+
+
+### アンテナ (#159) — `stdlib/parts/antenna.alib`
+
+#### `AntennaMonopole`
+
+単一フィードのモノポール。
+
+```
+part AntennaMonopole {
+    pins {
+        feed: passive @1
+    }
+    symbol: antenna_monopole
+}
+```
+
+| ピン | 方向 | 役割 |
+|-----|------|------|
+| `feed` | passive | 単一フィード |
+
+#### `AntennaDipole`
+
+平衡 2 端子フィードのダイポール。
+
+```
+part AntennaDipole {
+    pins {
+        feed_p: passive @1
+        feed_n: passive @2
+    }
+    symbol: antenna_dipole
+}
+```
+
+| ピン | 方向 | 役割 |
+|-----|------|------|
+| `feed_p` | passive | フィード + |
+| `feed_n` | passive | フィード − |
+
+#### `AntennaLoop`
+
+閉ループ + 2 端子フィードのループアンテナ。
+
+```
+part AntennaLoop {
+    pins {
+        p1: passive @1
+        p2: passive @2
+    }
+    symbol: antenna_loop
+}
+```
+
+| ピン | 方向 | 役割 |
+|-----|------|------|
+| `p1` | passive | フィード端子 |
+| `p2` | passive | フィード端子 |
+

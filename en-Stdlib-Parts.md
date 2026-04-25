@@ -865,3 +865,665 @@ module power_example {
 | CGND         | `std::power::CGND`             | --                   | 1    | `gnd_triangle`    |
 | EGND         | `std::power::EGND`             | --                   | 1    | `gnd_earth`       |
 | PGND         | `std::power::PGND`             | --                   | 1    | `gnd_protective`  |
+
+## Phase 4.5 Stdlib Additions
+
+Wrappers around the 32 symbol templates added in Aelm 0.2.0. Source: `stdlib/parts/{measurement,sources,switches,optical,thermal,transducer,antenna}.alib`. See [Stdlib Symbols §13](en-Stdlib-Symbols#13-phase-45-stdlib-additions) for the underlying symbol shapes.
+
+
+### Measurement Instruments (#158) — `stdlib/parts/measurement.alib`
+
+#### `Voltmeter`
+
+Ideal voltmeter — parallel insertion across a circuit element.
+
+```
+part Voltmeter {
+    pins {
+        p1: passive @1
+        p2: passive @2
+    }
+    symbol: voltmeter
+}
+```
+
+| Pin | Direction | Description |
+|-----|-----------|-------------|
+| `p1` | passive | Probe |
+| `p2` | passive | Probe |
+
+#### `Ammeter`
+
+Ideal ammeter — series insertion in the current path.
+
+```
+part Ammeter {
+    pins {
+        p1: passive @1
+        p2: passive @2
+    }
+    symbol: ammeter
+}
+```
+
+| Pin | Direction | Description |
+|-----|-----------|-------------|
+| `p1` | passive | Series in |
+| `p2` | passive | Series out |
+
+#### `Ohmmeter`
+
+Ideal ohmmeter for resistance measurement.
+
+```
+part Ohmmeter {
+    pins {
+        p1: passive @1
+        p2: passive @2
+    }
+    symbol: ohmmeter
+}
+```
+
+| Pin | Direction | Description |
+|-----|-----------|-------------|
+| `p1` | passive | Probe |
+| `p2` | passive | Probe |
+
+#### `ScopeProbe`
+
+Oscilloscope probe — tip + ground clip.
+
+```
+part ScopeProbe {
+    pins {
+        tip: passive @1
+        gnd: passive @2
+    }
+    symbol: oscilloscope_probe
+}
+```
+
+| Pin | Direction | Description |
+|-----|-----------|-------------|
+| `tip` | passive | Signal tip |
+| `gnd` | passive | Ground clip |
+
+#### `TestPoint`
+
+Single-pin measurement access point.
+
+```
+part TestPoint {
+    pins {
+        pin: passive @1
+    }
+    symbol: test_point
+}
+```
+
+| Pin | Direction | Description |
+|-----|-----------|-------------|
+| `pin` | passive | Probe access |
+
+
+### Independent and Dependent Sources (#157) — `stdlib/parts/sources.alib`
+
+#### `VDC`
+
+Ideal independent DC voltage source.
+
+```
+part VDC {
+    pins {
+        p_pos: passive @1
+        p_neg: passive @2
+    }
+    symbol: voltage_source_dc
+}
+```
+
+| Pin | Direction | Description |
+|-----|-----------|-------------|
+| `p_pos` | passive | Positive (+) |
+| `p_neg` | passive | Negative (−) |
+
+#### `VAC`
+
+Ideal independent AC voltage source.
+
+```
+part VAC {
+    pins {
+        p1: passive @1
+        p2: passive @2
+    }
+    symbol: voltage_source_ac
+}
+```
+
+| Pin | Direction | Description |
+|-----|-----------|-------------|
+| `p1` | passive | Terminal 1 |
+| `p2` | passive | Terminal 2 |
+
+#### `IDC`
+
+Ideal independent DC current source.
+
+```
+part IDC {
+    pins {
+        p_in: passive @1
+        p_out: passive @2
+    }
+    symbol: current_source_dc
+}
+```
+
+| Pin | Direction | Description |
+|-----|-----------|-------------|
+| `p_in` | passive | Current in |
+| `p_out` | passive | Current out |
+
+#### `IAC`
+
+Ideal independent AC current source.
+
+```
+part IAC {
+    pins {
+        p_in: passive @1
+        p_out: passive @2
+    }
+    symbol: current_source_ac
+}
+```
+
+| Pin | Direction | Description |
+|-----|-----------|-------------|
+| `p_in` | passive | Current in |
+| `p_out` | passive | Current out |
+
+#### `VCVS`
+
+Voltage-controlled voltage source (SPICE `E`-element).
+
+```
+part VCVS {
+    pins {
+        ctrl_p: passive @1
+        ctrl_n: passive @2
+        out_p: passive @3
+        out_n: passive @4
+    }
+    symbol: vcvs
+}
+```
+
+| Pin | Direction | Description |
+|-----|-----------|-------------|
+| `ctrl_p` | passive | Control + |
+| `ctrl_n` | passive | Control − |
+| `out_p` | passive | Output + |
+| `out_n` | passive | Output − |
+
+#### `VCCS`
+
+Voltage-controlled current source (SPICE `G`-element).
+
+```
+part VCCS {
+    pins {
+        ctrl_p: passive @1
+        ctrl_n: passive @2
+        out_p: passive @3
+        out_n: passive @4
+    }
+    symbol: vccs
+}
+```
+
+| Pin | Direction | Description |
+|-----|-----------|-------------|
+| `ctrl_p` | passive | Control + |
+| `ctrl_n` | passive | Control − |
+| `out_p` | passive | Output + |
+| `out_n` | passive | Output − |
+
+#### `CCVS`
+
+Current-controlled voltage source (SPICE `H`-element).
+
+```
+part CCVS {
+    pins {
+        ctrl_p: passive @1
+        ctrl_n: passive @2
+        out_p: passive @3
+        out_n: passive @4
+    }
+    symbol: ccvs
+}
+```
+
+| Pin | Direction | Description |
+|-----|-----------|-------------|
+| `ctrl_p` | passive | Control + |
+| `ctrl_n` | passive | Control − |
+| `out_p` | passive | Output + |
+| `out_n` | passive | Output − |
+
+#### `CCCS`
+
+Current-controlled current source (SPICE `F`-element).
+
+```
+part CCCS {
+    pins {
+        ctrl_p: passive @1
+        ctrl_n: passive @2
+        out_p: passive @3
+        out_n: passive @4
+    }
+    symbol: cccs
+}
+```
+
+| Pin | Direction | Description |
+|-----|-----------|-------------|
+| `ctrl_p` | passive | Control + |
+| `ctrl_n` | passive | Control − |
+| `out_p` | passive | Output + |
+| `out_n` | passive | Output − |
+
+
+### Switches and Relays (#159) — `stdlib/parts/switches.alib`
+
+#### `SwitchSPST`
+
+Single-pole single-throw switch.
+
+```
+part SwitchSPST {
+    pins {
+        p1: passive @1
+        p2: passive @2
+    }
+    symbol: switch_spst
+}
+```
+
+| Pin | Direction | Description |
+|-----|-----------|-------------|
+| `p1` | passive | Pole |
+| `p2` | passive | Throw |
+
+#### `SwitchSPDT`
+
+Single-pole double-throw switch.
+
+```
+part SwitchSPDT {
+    pins {
+        common: passive @1
+        no: passive @2
+        nc: passive @3
+    }
+    symbol: switch_spdt
+}
+```
+
+| Pin | Direction | Description |
+|-----|-----------|-------------|
+| `common` | passive | Common pole |
+| `no` | passive | Normally Open |
+| `nc` | passive | Normally Closed |
+
+#### `SwitchDPDT`
+
+Double-pole double-throw switch (two ganged decks).
+
+```
+part SwitchDPDT {
+    pins {
+        a_common: passive @1
+        a_no: passive @2
+        a_nc: passive @3
+        b_common: passive @4
+        b_no: passive @5
+        b_nc: passive @6
+    }
+    symbol: switch_dpdt
+}
+```
+
+| Pin | Direction | Description |
+|-----|-----------|-------------|
+| `a_common` | passive | Deck A common |
+| `a_no` | passive | Deck A NO |
+| `a_nc` | passive | Deck A NC |
+| `b_common` | passive | Deck B common |
+| `b_no` | passive | Deck B NO |
+| `b_nc` | passive | Deck B NC |
+
+#### `RelayCoil`
+
+Relay coil (solenoid winding).
+
+```
+part RelayCoil {
+    pins {
+        a: passive @1
+        b: passive @2
+    }
+    symbol: relay_coil
+}
+```
+
+| Pin | Direction | Description |
+|-----|-----------|-------------|
+| `a` | passive | Coil terminal |
+| `b` | passive | Coil terminal |
+
+#### `RelayContact`
+
+Relay contact deck (SPDT-style with coil-coupling marker).
+
+```
+part RelayContact {
+    pins {
+        common: passive @1
+        no: passive @2
+        nc: passive @3
+    }
+    symbol: relay_contact
+}
+```
+
+| Pin | Direction | Description |
+|-----|-----------|-------------|
+| `common` | passive | Common pole |
+| `no` | passive | Normally Open |
+| `nc` | passive | Normally Closed |
+
+
+### Optical (#159) — `stdlib/parts/optical.alib`
+
+#### `Photodiode`
+
+Photodiode — light-sensitive diode.
+
+```
+part Photodiode {
+    pins {
+        a: passive @1
+        k: passive @2
+    }
+    symbol: photodiode
+}
+```
+
+| Pin | Direction | Description |
+|-----|-----------|-------------|
+| `a` | passive | Anode |
+| `k` | passive | Cathode |
+
+#### `Phototransistor`
+
+Phototransistor — 2-terminal NPN, no external base lead.
+
+```
+part Phototransistor {
+    pins {
+        c: output @1
+        e: passive @2
+    }
+    symbol: phototransistor
+}
+```
+
+| Pin | Direction | Description |
+|-----|-----------|-------------|
+| `c` | output | Collector |
+| `e` | passive | Emitter |
+
+#### `Optocoupler`
+
+Optocoupler — LED + phototransistor in an isolated 4-terminal package.
+
+```
+part Optocoupler {
+    pins {
+        a: passive @1
+        k: passive @2
+        c: passive @3
+        e: passive @4
+    }
+    symbol: optocoupler
+}
+```
+
+| Pin | Direction | Description |
+|-----|-----------|-------------|
+| `a` | passive | LED anode |
+| `k` | passive | LED cathode |
+| `c` | passive | BJT collector |
+| `e` | passive | BJT emitter |
+
+
+### Thermal (#159) — `stdlib/parts/thermal.alib`
+
+#### `ThermistorNTC`
+
+NTC thermistor (negative temperature coefficient).
+
+```
+part ThermistorNTC {
+    pins {
+        p1: passive @1
+        p2: passive @2
+    }
+    symbol: thermistor_ntc
+}
+```
+
+| Pin | Direction | Description |
+|-----|-----------|-------------|
+| `p1` | passive | Terminal |
+| `p2` | passive | Terminal |
+
+#### `ThermistorPTC`
+
+PTC thermistor (positive temperature coefficient).
+
+```
+part ThermistorPTC {
+    pins {
+        p1: passive @1
+        p2: passive @2
+    }
+    symbol: thermistor_ptc
+}
+```
+
+| Pin | Direction | Description |
+|-----|-----------|-------------|
+| `p1` | passive | Terminal |
+| `p2` | passive | Terminal |
+
+#### `Thermocouple`
+
+Thermocouple — junction of two dissimilar conductors.
+
+```
+part Thermocouple {
+    pins {
+        p1: passive @1
+        p2: passive @2
+    }
+    symbol: thermocouple
+}
+```
+
+| Pin | Direction | Description |
+|-----|-----------|-------------|
+| `p1` | passive | Wire A |
+| `p2` | passive | Wire B |
+
+
+### Electromechanical and Acoustic Transducers (#159) — `stdlib/parts/transducer.alib`
+
+#### `MotorDC`
+
+DC motor.
+
+```
+part MotorDC {
+    pins {
+        p1: passive @1
+        p2: passive @2
+    }
+    symbol: motor_dc
+}
+```
+
+| Pin | Direction | Description |
+|-----|-----------|-------------|
+| `p1` | passive | Terminal |
+| `p2` | passive | Terminal |
+
+#### `MotorAC`
+
+AC motor.
+
+```
+part MotorAC {
+    pins {
+        p1: passive @1
+        p2: passive @2
+    }
+    symbol: motor_ac
+}
+```
+
+| Pin | Direction | Description |
+|-----|-----------|-------------|
+| `p1` | passive | Terminal |
+| `p2` | passive | Terminal |
+
+#### `Speaker`
+
+Loudspeaker / driver.
+
+```
+part Speaker {
+    pins {
+        p1: passive @1
+        p2: passive @2
+    }
+    symbol: speaker
+}
+```
+
+| Pin | Direction | Description |
+|-----|-----------|-------------|
+| `p1` | passive | Voice-coil |
+| `p2` | passive | Voice-coil |
+
+#### `Buzzer`
+
+Audible piezo / electromagnetic buzzer.
+
+```
+part Buzzer {
+    pins {
+        p1: passive @1
+        p2: passive @2
+    }
+    symbol: buzzer
+}
+```
+
+| Pin | Direction | Description |
+|-----|-----------|-------------|
+| `p1` | passive | Drive terminal |
+| `p2` | passive | Drive terminal |
+
+#### `Microphone`
+
+Microphone (capsule element).
+
+```
+part Microphone {
+    pins {
+        p1: passive @1
+        p2: passive @2
+    }
+    symbol: microphone
+}
+```
+
+| Pin | Direction | Description |
+|-----|-----------|-------------|
+| `p1` | passive | Element terminal |
+| `p2` | passive | Element terminal |
+
+
+### Antennas (#159) — `stdlib/parts/antenna.alib`
+
+#### `AntennaMonopole`
+
+Monopole antenna — single feed terminal.
+
+```
+part AntennaMonopole {
+    pins {
+        feed: passive @1
+    }
+    symbol: antenna_monopole
+}
+```
+
+| Pin | Direction | Description |
+|-----|-----------|-------------|
+| `feed` | passive | Single feed |
+
+#### `AntennaDipole`
+
+Dipole antenna — balanced two-terminal feed.
+
+```
+part AntennaDipole {
+    pins {
+        feed_p: passive @1
+        feed_n: passive @2
+    }
+    symbol: antenna_dipole
+}
+```
+
+| Pin | Direction | Description |
+|-----|-----------|-------------|
+| `feed_p` | passive | Feed + |
+| `feed_n` | passive | Feed − |
+
+#### `AntennaLoop`
+
+Closed-loop antenna with two feed terminals.
+
+```
+part AntennaLoop {
+    pins {
+        p1: passive @1
+        p2: passive @2
+    }
+    symbol: antenna_loop
+}
+```
+
+| Pin | Direction | Description |
+|-----|-----------|-------------|
+| `p1` | passive | Feed terminal |
+| `p2` | passive | Feed terminal |
+
