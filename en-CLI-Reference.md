@@ -51,9 +51,31 @@ See [DSL Project Configuration](en-DSL-Project-Config#libraries-issue-134) for `
 
 ## Commands
 
+### `render`
+
+Render a circuit through the unified `Backend` trait (BD-Render-Backend §9). Native Rust path through `SvgBackend` — the same single source of truth used by the WebView and the npm `@aelm/renderer` package.
+
+```bash
+aelm render input.aelm [-o output.svg] [--theme light|dark] [--background theme|none|#RRGGBB] \
+                        [--margin 5.0] [--grid] [-m module_name] [-s style.astyle]
+```
+
+| Flag | Description |
+|------|-------------|
+| `input` | Input `.aelm` file (or `-` for stdin; omit for stdin too) |
+| `-o, --output` | Output file path (default: `<input>.svg` or stdout when reading stdin) |
+| `--theme` | `light` (default) or `dark` |
+| `--background` | `theme` (matches `--theme`), `none` (transparent), or a hex colour like `#RRGGBB` / `#RGB` |
+| `--margin` | Margin around the diagram in mm (default: `5`) |
+| `--grid` | Include the background grid (off by default — keeps file size proportional to the diagram) |
+| `-m, --module` | Render specific module (default: first module) |
+| `-s, --style` | Apply custom `.astyle` stylesheet |
+
+The `render` subcommand reaches the same `SvgBackend` implementation that `aelm export-svg`, the WASM `render_to_svg` API, and `@aelm/renderer` use. Output is byte-equivalent to those paths modulo BD-Render-Backend §3 explicit-attribute differences.
+
 ### `export-svg`
 
-Export circuit as SVG vector image.
+Export circuit as SVG vector image. Same `SvgBackend` engine as `render` — kept for shell-script compatibility.
 
 ```bash
 aelm export-svg input.aelm [-o output.svg] [--grid] [-m module_name] [-s style.astyle]
@@ -66,6 +88,8 @@ aelm export-svg input.aelm [-o output.svg] [--grid] [-m module_name] [-s style.a
 | `--grid` | Include grid lines in output |
 | `-m, --module` | Render specific module (default: first module) |
 | `-s, --style` | Apply custom `.astyle` stylesheet |
+
+**Choosing between `render` and `export-svg`**: `render` is the recommended new entry point — it adds `--theme`, `--background`, `--margin`, and stdin input. `export-svg` is preserved for existing scripts and remains supported.
 
 ### `export-png`
 
@@ -134,7 +158,16 @@ Outputs the computed layout (component positions, wire routes) as JSON to stdout
 ## Usage Examples
 
 ```bash
-# Export circuit to SVG
+# Render circuit to SVG (recommended new entry point)
+aelm render my_circuit.aelm -o my_circuit.svg
+
+# Render with dark theme
+aelm render my_circuit.aelm --theme dark -o my_circuit_dark.svg
+
+# Pipe-friendly: read source from stdin, write SVG to stdout
+cat my_circuit.aelm | aelm render - > my_circuit.svg
+
+# Legacy export-svg (same engine, fewer flags)
 aelm export-svg my_circuit.aelm -o my_circuit.svg
 
 # Export with custom style and grid

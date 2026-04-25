@@ -50,9 +50,31 @@ cargo install aelm
 
 ## コマンド
 
+### `render`
+
+統一された `Backend` trait（BD-Render-Backend §9）経由で回路をレンダリングします。`SvgBackend` を使うネイティブ Rust 実装で、WebView や npm `@aelm/renderer` パッケージと**同じ単一実装**を共有します。
+
+```bash
+aelm render input.aelm [-o output.svg] [--theme light|dark] [--background theme|none|#RRGGBB] \
+                        [--margin 5.0] [--grid] [-m module_name] [-s style.astyle]
+```
+
+| フラグ | 説明 |
+|--------|------|
+| `input` | 入力 `.aelm` ファイル（`-` または省略で標準入力から読み込み） |
+| `-o, --output` | 出力ファイルパス（デフォルト: `<input>.svg`、標準入力時は標準出力） |
+| `--theme` | `light`（デフォルト）または `dark` |
+| `--background` | `theme`（`--theme` に合わせる）、`none`（透過）、または `#RRGGBB` / `#RGB` の HEX カラー |
+| `--margin` | ダイアグラムの周囲マージン（mm 単位、デフォルト: `5`） |
+| `--grid` | 背景グリッドを含める（デフォルトはオフ — ファイルサイズをダイアグラム自体に比例させるため） |
+| `-m, --module` | 特定のモジュールをレンダリング（デフォルト: 最初のモジュール） |
+| `-s, --style` | カスタム `.astyle` スタイルシートを適用 |
+
+`render` サブコマンドは `aelm export-svg` / WASM `render_to_svg` API / `@aelm/renderer` と同じ `SvgBackend` 実装に到達します。出力は BD-Render-Backend §3 の explicit-attrs 契約による属性差分を除き、これらすべての経路と同等です。
+
 ### `export-svg`
 
-回路を SVG ベクター画像としてエクスポートします。
+回路を SVG ベクター画像としてエクスポートします。`render` と同じ `SvgBackend` エンジン — 既存シェルスクリプトとの互換性のため維持。
 
 ```bash
 aelm export-svg input.aelm [-o output.svg] [--grid] [-m module_name] [-s style.astyle]
@@ -65,6 +87,8 @@ aelm export-svg input.aelm [-o output.svg] [--grid] [-m module_name] [-s style.a
 | `--grid` | グリッド線を出力に含める |
 | `-m, --module` | 特定のモジュールをレンダリング（デフォルト: 最初のモジュール） |
 | `-s, --style` | カスタム `.astyle` スタイルシートを適用 |
+
+**`render` と `export-svg` の選び方**: `render` が新しい推奨エントリポイントです — `--theme` / `--background` / `--margin` / 標準入力を追加。`export-svg` は既存スクリプトのために維持され、引き続きサポートされます。
 
 ### `export-png`
 
@@ -134,6 +158,16 @@ aelm layout input.aelm [-m module_name]
 
 ```bash
 # 回路を SVG にエクスポート
+# 推奨される新しいエントリポイント
+aelm render my_circuit.aelm -o my_circuit.svg
+
+# ダークテーマでレンダリング
+aelm render my_circuit.aelm --theme dark -o my_circuit_dark.svg
+
+# パイプ対応: 標準入力からソースを読み、標準出力に SVG を流す
+cat my_circuit.aelm | aelm render - > my_circuit.svg
+
+# legacy export-svg (同じエンジン、フラグは少なめ)
 aelm export-svg my_circuit.aelm -o my_circuit.svg
 
 # カスタムスタイルとグリッド付きでエクスポート
