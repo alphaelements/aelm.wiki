@@ -53,17 +53,20 @@ See [DSL Project Configuration](en-DSL-Project-Config#libraries-issue-134) for `
 
 ### `render`
 
-Render a circuit through the unified `Backend` trait (BD-Render-Backend §9). Native Rust path through `SvgBackend` — the same single source of truth used by the WebView and the npm `@aelm/renderer` package.
+Render a circuit through the unified `Backend` trait (BD-Render-Backend §9). Native Rust path through `SvgBackend` (default) or `PngBackend` (`--format png`) — the same single source of truth used by the WebView and the npm `@aelm/renderer` package.
 
 ```bash
-aelm render input.aelm [-o output.svg] [--theme light|dark] [--background theme|none|#RRGGBB] \
+aelm render input.aelm [-o output.{svg,png}] [--format svg|png] [--dpi 300] \
+                        [--theme light|dark] [--background theme|none|#RRGGBB] \
                         [--margin 5.0] [--grid] [-m module_name] [-s style.astyle]
 ```
 
 | Flag | Description |
 |------|-------------|
 | `input` | Input `.aelm` file (or `-` for stdin; omit for stdin too) |
-| `-o, --output` | Output file path (default: `<input>.svg` or stdout when reading stdin) |
+| `-o, --output` | Output file path (default: `<input>.{svg,png}` based on format, or stdout when reading stdin) |
+| `--format` | `svg` (default) or `png`. PNG goes through `PngBackend` (tiny-skia direct rasterisation) |
+| `--dpi` | PNG resolution in DPI (default: `300`, only used with `--format png`) |
 | `--theme` | `light` (default) or `dark` |
 | `--background` | `theme` (matches `--theme`), `none` (transparent), or a hex colour like `#RRGGBB` / `#RGB` |
 | `--margin` | Margin around the diagram in mm (default: `5`) |
@@ -71,7 +74,7 @@ aelm render input.aelm [-o output.svg] [--theme light|dark] [--background theme|
 | `-m, --module` | Render specific module (default: first module) |
 | `-s, --style` | Apply custom `.astyle` stylesheet |
 
-The `render` subcommand reaches the same `SvgBackend` implementation that `aelm export-svg`, the WASM `render_to_svg` API, and `@aelm/renderer` use. Output is byte-equivalent to those paths modulo BD-Render-Backend §3 explicit-attribute differences.
+The `render` subcommand reaches the same `SvgBackend` / `PngBackend` implementations that `aelm export-svg`, `aelm export-png`, the WASM `render_to_svg` / `render_to_canvas` APIs, and `@aelm/renderer` use. Output is byte-equivalent to those paths modulo BD-Render-Backend §3 explicit-attribute differences.
 
 ### `export-svg`
 
@@ -160,6 +163,9 @@ Outputs the computed layout (component positions, wire routes) as JSON to stdout
 ```bash
 # Render circuit to SVG (recommended new entry point)
 aelm render my_circuit.aelm -o my_circuit.svg
+
+# Render to PNG via PngBackend (tiny-skia direct, no SVG intermediate)
+aelm render my_circuit.aelm --format png --dpi 300 -o my_circuit.png
 
 # Render with dark theme
 aelm render my_circuit.aelm --theme dark -o my_circuit_dark.svg

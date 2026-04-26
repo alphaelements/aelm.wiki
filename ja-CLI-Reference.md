@@ -52,17 +52,20 @@ cargo install aelm
 
 ### `render`
 
-統一された `Backend` trait（BD-Render-Backend §9）経由で回路をレンダリングします。`SvgBackend` を使うネイティブ Rust 実装で、WebView や npm `@aelm/renderer` パッケージと**同じ単一実装**を共有します。
+統一された `Backend` trait（BD-Render-Backend §9）経由で回路をレンダリングします。`SvgBackend`（デフォルト）または `PngBackend`（`--format png`）を使うネイティブ Rust 実装で、WebView や npm `@aelm/renderer` パッケージと**同じ単一実装**を共有します。
 
 ```bash
-aelm render input.aelm [-o output.svg] [--theme light|dark] [--background theme|none|#RRGGBB] \
+aelm render input.aelm [-o output.{svg,png}] [--format svg|png] [--dpi 300] \
+                        [--theme light|dark] [--background theme|none|#RRGGBB] \
                         [--margin 5.0] [--grid] [-m module_name] [-s style.astyle]
 ```
 
 | フラグ | 説明 |
 |--------|------|
 | `input` | 入力 `.aelm` ファイル（`-` または省略で標準入力から読み込み） |
-| `-o, --output` | 出力ファイルパス（デフォルト: `<input>.svg`、標準入力時は標準出力） |
+| `-o, --output` | 出力ファイルパス（デフォルト: フォーマットに応じて `<input>.{svg,png}`、標準入力時は標準出力） |
+| `--format` | `svg`（デフォルト）または `png`。PNG は `PngBackend`（tiny-skia 直接ラスタライズ）経由 |
+| `--dpi` | PNG の解像度 (DPI 単位、デフォルト: `300`、`--format png` のときのみ使用) |
 | `--theme` | `light`（デフォルト）または `dark` |
 | `--background` | `theme`（`--theme` に合わせる）、`none`（透過）、または `#RRGGBB` / `#RGB` の HEX カラー |
 | `--margin` | ダイアグラムの周囲マージン（mm 単位、デフォルト: `5`） |
@@ -70,7 +73,7 @@ aelm render input.aelm [-o output.svg] [--theme light|dark] [--background theme|
 | `-m, --module` | 特定のモジュールをレンダリング（デフォルト: 最初のモジュール） |
 | `-s, --style` | カスタム `.astyle` スタイルシートを適用 |
 
-`render` サブコマンドは `aelm export-svg` / WASM `render_to_svg` API / `@aelm/renderer` と同じ `SvgBackend` 実装に到達します。出力は BD-Render-Backend §3 の explicit-attrs 契約による属性差分を除き、これらすべての経路と同等です。
+`render` サブコマンドは `aelm export-svg` / `aelm export-png` / WASM `render_to_svg` / `render_to_canvas` API / `@aelm/renderer` と同じ `SvgBackend` / `PngBackend` 実装に到達します。出力は BD-Render-Backend §3 の explicit-attrs 契約による属性差分を除き、これらすべての経路と同等です。
 
 ### `export-svg`
 
@@ -160,6 +163,9 @@ aelm layout input.aelm [-m module_name]
 # 回路を SVG にエクスポート
 # 推奨される新しいエントリポイント
 aelm render my_circuit.aelm -o my_circuit.svg
+
+# PNG 出力 (PngBackend 経由、SVG を経由しない直接ラスタライズ)
+aelm render my_circuit.aelm --format png --dpi 300 -o my_circuit.png
 
 # ダークテーマでレンダリング
 aelm render my_circuit.aelm --theme dark -o my_circuit_dark.svg
