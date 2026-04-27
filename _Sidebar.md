@@ -41,6 +41,8 @@
 * Guides
   * [Circuit Patterns](en-Circuit-Patterns)
   * [Common Mistakes](en-Common-Mistakes)
+* Releases
+  * [Compatibility Matrix](en-Compatibility)
 * About
   * [Logo & Branding](en-Logo-Branding)
 
@@ -85,5 +87,7 @@
 * ガイド
   * [回路パターン](ja-Circuit-Patterns)
   * [よくある間違い](ja-Common-Mistakes)
+* リリース
+  * [互換性マトリクス](ja-Compatibility)
 * その他
   * [ロゴ＆ブランディング](ja-Logo-Branding)

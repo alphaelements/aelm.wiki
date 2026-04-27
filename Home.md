@@ -83,3 +83,15 @@ Build, check, and transform circuits from the command line.
 |---------|--------|
 | [Circuit Patterns](en-Circuit-Patterns) | [回路パターン](ja-Circuit-Patterns) |
 | [Common Mistakes](en-Common-Mistakes) | [よくある間違い](ja-Common-Mistakes) |
+
+### Releases / リリース
+
+Aelm ships as a coordinated toolchain — VSCode extension, `aelm` CLI,
+and the `@alphaelements/aelm-renderer` npm package share one version.
+
+ツールチェーン（VSCode 拡張・CLI・renderer npm）は一つに揃った
+バージョンで配布されます。
+
+| English | 日本語 |
+|---------|--------|
+| [Compatibility Matrix](en-Compatibility) | [互換性マトリクス](ja-Compatibility) |
