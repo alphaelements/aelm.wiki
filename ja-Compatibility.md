@@ -12,7 +12,8 @@ workspace・VSCode 拡張・`aelm` CLI・`@alphaelements/aelm-renderer` npm
 
 | Aelm release | VSCode Extension | `@alphaelements/aelm-renderer` (npm) | `aelm` CLI | ファイルヘッダー (`# aelm-version:`) | stdlib |
 |---|---|---|---|---|---|
-| **`0.2.1`** (現行) | `0.2.1` | `0.2.1` (初回ロックステップリリース) | `0.2.1` | `0.2.1` | 38 ビルトイン |
+| **`0.3.0`** (現行) | `0.3.0` | `0.3.0` | `0.3.0` | 必須（欠落で `E_VERSION_001` Error） | 38 ビルトイン |
+| `0.2.1` | `0.2.1` | `0.2.1` (初回ロックステップリリース) | `0.2.1` | `0.2.1`（任意、欠落で Warning） | 38 ビルトイン |
 | `0.2.0` | `0.2.0` | 未公開 | `0.2.0` | `0.2.1`（後付けヘッダー） | 38 ビルトイン |
 | `0.1.x` | `0.1.x` | 未公開 | `0.1.x` | n/a（ヘッダーは 0.2.1 で導入） | より古い stdlib |
 
@@ -47,15 +48,21 @@ module Divider {
    [`tests/conformance/baseline-0.2.1/`](https://github.com/alphaelements/aelm/tree/main/tests/conformance/baseline-0.2.1)
    のコンフォーマンスコーパスを通すことで保証されます。
 3. **wiki の [Feature Versions](ja-Feature-Versions) カタログ** が
-   *機能* → *導入バージョン* をマップするため、v0.3.0 で追加予定の
-   lefthook ゲート（BD-Versioning §3.4 phase 2）が「0.3.0 で導入された
-   機能を使うファイルは `# aelm-version: 0.3.0` 以降を宣言している」
-   ことを検証できます。
+   *機能* → *導入バージョン* をマップします。v0.3.0 から parser が
+   各ファイルの `FeatureSet` をエクスポートし、lefthook pre-push
+   ゲートが「ファイルの宣言バージョン ≥ 使用機能の最古導入バージョン」
+   を検証して違反時は push を拒否します（`E_VERSION_003`）。
 
 レガシー `.aelm` / `.alib` にヘッダーを後付けするには
-`aelm migrate <file>` を実行します。診断コードは `E_VERSION_001`
-（ヘッダー欠落 — 0.2.x では Warning、0.3.0 から Error）と
-`E_VERSION_002`（未対応 / フォーマット不正 — 常に Error）。
+`aelm migrate <file>` を実行します。診断コード：
+
+- `E_VERSION_001`（v0.3.0 から Error、v0.2.x は Warning）—
+  `# aelm-version:` ヘッダーが欠落。
+- `E_VERSION_002`（常に Error）— ヘッダーがツールチェーンの
+  認識する範囲外（toolchain より新しい、または semver 不正）。
+- `E_VERSION_003`（デフォルト Warning、`aelm check
+  --strict-feature-version` 下で Error。pre-push ゲートが使用）—
+  ヘッダーがファイル内で使われている機能の導入バージョンより古い。
 
 ## Stdlib (ビルトインシンボル) バージョン
 

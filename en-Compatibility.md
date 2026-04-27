@@ -13,7 +13,8 @@ columns in that row are the supported pairings.
 
 | Aelm release | VSCode Extension | `@alphaelements/aelm-renderer` (npm) | `aelm` CLI | File header (`# aelm-version:`) | stdlib |
 |---|---|---|---|---|---|
-| **`0.2.1`** (current) | `0.2.1` | `0.2.1` (first lockstep release) | `0.2.1` | `0.2.1` | 38 builtin templates |
+| **`0.3.0`** (current) | `0.3.0` | `0.3.0` | `0.3.0` | required (Error if missing — `E_VERSION_001` promoted) | 38 builtin templates |
+| `0.2.1` | `0.2.1` | `0.2.1` (first lockstep release) | `0.2.1` | `0.2.1` (header optional, Warning if missing) | 38 builtin templates |
 | `0.2.0` | `0.2.0` | unreleased | `0.2.0` | `0.2.1` (back-ported header) | 38 builtin templates |
 | `0.1.x` | `0.1.x` | unreleased | `0.1.x` | n/a (header introduced in 0.2.1) | earlier stdlib |
 
@@ -49,15 +50,24 @@ The header serves three roles:
    [`tests/conformance/baseline-0.2.1/`](https://github.com/alphaelements/aelm/tree/main/tests/conformance/baseline-0.2.1)
    is exercised by every release build to guarantee this.
 3. **The wiki [Feature Versions](en-Feature-Versions) catalog**
-   maps *features* → *introduction versions*, so a v0.3.0 lefthook
-   gate (planned, BD-Versioning §3.4 phase 2) can verify that a
-   file using a feature added in 0.3.0 declares
-   `# aelm-version: 0.3.0` (or later).
+   maps *features* → *introduction versions*. Since v0.3.0 the
+   parser exports a `FeatureSet` for every parsed file and a
+   lefthook pre-push gate refuses to push a `.aelm` that declares a
+   header older than the maximum `Feature::introduced_in()` of the
+   features it actually uses (`E_VERSION_003`).
 
 Run `aelm migrate <file>` to add the header to a legacy `.aelm` /
-`.alib` file. The diagnostic codes are `E_VERSION_001` (missing
-header — Warning in 0.2.x, Error from 0.3.0) and `E_VERSION_002`
-(unsupported / malformed — Error always).
+`.alib` file. Diagnostic codes:
+
+- `E_VERSION_001` (Error since `0.3.0`, was Warning in `0.2.x`) —
+  missing `# aelm-version:` header.
+- `E_VERSION_002` (Error always) — header declares a version this
+  toolchain doesn't recognise (newer than the toolchain or not a
+  valid `MAJOR.MINOR.PATCH` triple).
+- `E_VERSION_003` (Warning by default; Error under
+  `aelm check --strict-feature-version`, which the pre-push gate
+  uses) — header declares a version older than the features the
+  file uses.
 
 ## Stdlib (built-in symbol library) versions
 
