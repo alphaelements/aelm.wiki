@@ -11,24 +11,24 @@ columns in that row are the supported pairings.
 
 ## Toolchain matrix
 
-| Aelm release | VSCode Extension | `@alphaelements/aelm-renderer` (npm) | `aelm` CLI | DSL Syntax | stdlib |
+| Aelm release | VSCode Extension | `@alphaelements/aelm-renderer` (npm) | `aelm` CLI | File header (`# aelm-version:`) | stdlib |
 |---|---|---|---|---|---|
-| **`0.2.1`** (current) | `0.2.1` | `0.2.1` (first lockstep release) | `0.2.1` | `v1` | `v1` (38 builtin templates) |
-| `0.2.0` | `0.2.0` | unreleased | `0.2.0` | `v1` | `v1` |
-| `0.1.x` | `0.1.x` | unreleased | `0.1.x` | `v1` | `v1` |
+| **`0.2.1`** (current) | `0.2.1` | `0.2.1` (first lockstep release) | `0.2.1` | `0.2.1` | 38 builtin templates |
+| `0.2.0` | `0.2.0` | unreleased | `0.2.0` | `0.2.1` (back-ported header) | 38 builtin templates |
+| `0.1.x` | `0.1.x` | unreleased | `0.1.x` | n/a (header introduced in 0.2.1) | earlier stdlib |
 
 Earlier 0.x.y releases (before `0.2.1`) shipped only the VSCode
 extension and the CLI. The renderer npm package joined the lockstep
 at `0.2.1` (see
 [CHANGELOG](https://github.com/alphaelements/aelm/blob/main/web/renderer/CHANGELOG.md)).
 
-## DSL syntax versions
+## File header (`# aelm-version:`)
 
-The **DSL Syntax** column refers to the structural grammar of `.aelm`
-and `.alib` files. A file declares its syntax version with a header:
+Every `.aelm` and `.alib` file declares the AELM toolchain release
+it was authored under via a comment at the top of the file:
 
 ```aelm
-# aelm-syntax: 1
+# aelm-version: 0.2.1
 module Divider {
     instances {
         R1: Resistor(value: 10k)
@@ -40,14 +40,24 @@ module Divider {
 }
 ```
 
-| Syntax version | Introduced in | Status |
-|---|---|---|
-| `v1` | `0.2.1` | current (all `0.x.y` toolchains) |
+The header serves three roles:
 
-Future toolchain releases may add `v2`, `v3`, … and continue to
-parse all earlier syntax versions until a major release marks them
-deprecated. See [DSL Syntax Versioning](en-DSL-Syntax-Versioning) for
-the migration policy.
+1. **An older toolchain refuses a file written for a newer
+   release** (it may use features it cannot parse).
+2. **A newer toolchain still parses files written for an older
+   release** — the conformance corpus at
+   [`tests/conformance/baseline-0.2.1/`](https://github.com/alphaelements/aelm/tree/main/tests/conformance/baseline-0.2.1)
+   is exercised by every release build to guarantee this.
+3. **The wiki [Feature Versions](en-Feature-Versions) catalog**
+   maps *features* → *introduction versions*, so a v0.3.0 lefthook
+   gate (planned, BD-Versioning §3.4 phase 2) can verify that a
+   file using a feature added in 0.3.0 declares
+   `# aelm-version: 0.3.0` (or later).
+
+Run `aelm migrate <file>` to add the header to a legacy `.aelm` /
+`.alib` file. The diagnostic codes are `E_VERSION_001` (missing
+header — Warning in 0.2.x, Error from 0.3.0) and `E_VERSION_002`
+(unsupported / malformed — Error always).
 
 ## Stdlib (built-in symbol library) versions
 
@@ -62,10 +72,10 @@ under
 
 - The renderer `0.x.y` is binary-compatible with the VSCode extension
   `0.x.y` of the same `MAJOR.MINOR`. Patch versions can mix.
-- A `.aelm` file written for syntax `v1` is guaranteed to parse on
-  every `0.2.x` toolchain. The conformance corpus at
-  [`tests/conformance/syntax-v1/`](https://github.com/alphaelements/aelm/tree/main/tests/conformance/syntax-v1)
-  is exercised by every release build.
+- A `.aelm` file declaring `# aelm-version: 0.2.1` is guaranteed to
+  parse on every `0.2.x` toolchain. The
+  [`tests/conformance/baseline-0.2.1/`](https://github.com/alphaelements/aelm/tree/main/tests/conformance/baseline-0.2.1)
+  corpus is exercised by every release build.
 - Public Rust API of the published crates (`aelm-ir`, `aelm-parser`,
   `aelm-symbol`, `aelm-render`, `aelm-wasm`) is checked by
   `cargo-semver-checks` on every push, so a non-major release cannot

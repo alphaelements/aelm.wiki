@@ -10,23 +10,23 @@ workspace・VSCode 拡張・`aelm` CLI・`@alphaelements/aelm-renderer` npm
 
 ## ツールチェーンマトリクス
 
-| Aelm release | VSCode Extension | `@alphaelements/aelm-renderer` (npm) | `aelm` CLI | DSL Syntax | stdlib |
+| Aelm release | VSCode Extension | `@alphaelements/aelm-renderer` (npm) | `aelm` CLI | ファイルヘッダー (`# aelm-version:`) | stdlib |
 |---|---|---|---|---|---|
-| **`0.2.1`** (現行) | `0.2.1` | `0.2.1` (初回ロックステップリリース) | `0.2.1` | `v1` | `v1` (38 ビルトイン) |
-| `0.2.0` | `0.2.0` | 未公開 | `0.2.0` | `v1` | `v1` |
-| `0.1.x` | `0.1.x` | 未公開 | `0.1.x` | `v1` | `v1` |
+| **`0.2.1`** (現行) | `0.2.1` | `0.2.1` (初回ロックステップリリース) | `0.2.1` | `0.2.1` | 38 ビルトイン |
+| `0.2.0` | `0.2.0` | 未公開 | `0.2.0` | `0.2.1`（後付けヘッダー） | 38 ビルトイン |
+| `0.1.x` | `0.1.x` | 未公開 | `0.1.x` | n/a（ヘッダーは 0.2.1 で導入） | より古い stdlib |
 
 `0.2.1` 以前のリリースは VSCode 拡張と CLI のみ配布していました。
 renderer npm パッケージは `0.2.1` でロックステップに編入されました
 （[CHANGELOG](https://github.com/alphaelements/aelm/blob/main/web/renderer/CHANGELOG.md) 参照）。
 
-## DSL 構文バージョン
+## ファイルヘッダー (`# aelm-version:`)
 
-**DSL Syntax** 列は `.aelm` / `.alib` ファイルの構文バージョンを指します。
-ファイル先頭にヘッダーで宣言します：
+すべての `.aelm` / `.alib` ファイルは、自分が書かれた AELM ツール
+チェーンのリリースをファイル先頭のコメントで宣言します：
 
 ```aelm
-# aelm-syntax: 1
+# aelm-version: 0.2.1
 module Divider {
     instances {
         R1: Resistor(value: 10k)
@@ -38,13 +38,24 @@ module Divider {
 }
 ```
 
-| Syntax version | 導入 | 状態 |
-|---|---|---|
-| `v1` | `0.2.1` | 現行 (全 `0.x.y` ツールチェーン) |
+ヘッダーの 3 つの役割：
 
-将来 `v2`, `v3`, … を追加する場合でも、過去 syntax は major リリースで
-廃止予告するまでパース可能を維持します。移行ポリシーは
-[DSL Syntax Versioning](ja-DSL-Syntax-Versioning) を参照。
+1. **古いツールチェーンが新しいリリース向けのファイルを拒否する**
+   （その toolchain がパースできない機能が含まれる可能性があるため）。
+2. **新しいツールチェーンは古いリリース向けのファイルを今後も
+   パース可能** — 毎リリースビルドで
+   [`tests/conformance/baseline-0.2.1/`](https://github.com/alphaelements/aelm/tree/main/tests/conformance/baseline-0.2.1)
+   のコンフォーマンスコーパスを通すことで保証されます。
+3. **wiki の [Feature Versions](ja-Feature-Versions) カタログ** が
+   *機能* → *導入バージョン* をマップするため、v0.3.0 で追加予定の
+   lefthook ゲート（BD-Versioning §3.4 phase 2）が「0.3.0 で導入された
+   機能を使うファイルは `# aelm-version: 0.3.0` 以降を宣言している」
+   ことを検証できます。
+
+レガシー `.aelm` / `.alib` にヘッダーを後付けするには
+`aelm migrate <file>` を実行します。診断コードは `E_VERSION_001`
+（ヘッダー欠落 — 0.2.x では Warning、0.3.0 から Error）と
+`E_VERSION_002`（未対応 / フォーマット不正 — 常に Error）。
 
 ## Stdlib (ビルトインシンボル) バージョン
 
@@ -59,9 +70,9 @@ module Divider {
 
 - renderer `0.x.y` と VSCode 拡張 `0.x.y` は同じ `MAJOR.MINOR` で
   バイナリ互換です。patch は自由に組み合わせ可能。
-- syntax `v1` の `.aelm` ファイルはすべての `0.2.x` ツールチェーンで
-  パース可能です。
-  [`tests/conformance/syntax-v1/`](https://github.com/alphaelements/aelm/tree/main/tests/conformance/syntax-v1)
+- `# aelm-version: 0.2.1` を宣言した `.aelm` ファイルはすべての
+  `0.2.x` ツールチェーンでパース可能です。
+  [`tests/conformance/baseline-0.2.1/`](https://github.com/alphaelements/aelm/tree/main/tests/conformance/baseline-0.2.1)
   のコンフォーマンスコーパスを毎リリース実行することで保証されます。
 - 公開 Rust crate (`aelm-ir`, `aelm-parser`, `aelm-symbol`, `aelm-render`,
   `aelm-wasm`) の public API は push ごとに `cargo-semver-checks` で
