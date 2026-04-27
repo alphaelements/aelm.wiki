@@ -95,3 +95,4 @@ and the `@alphaelements/aelm-renderer` npm package share one version.
 | English | 日本語 |
 |---------|--------|
 | [Compatibility Matrix](en-Compatibility) | [互換性マトリクス](ja-Compatibility) |
+| [Feature Versions](en-Feature-Versions) | [機能バージョン](ja-Feature-Versions) |

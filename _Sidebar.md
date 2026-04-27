@@ -43,6 +43,7 @@
   * [Common Mistakes](en-Common-Mistakes)
 * Releases
   * [Compatibility Matrix](en-Compatibility)
+  * [Feature Versions](en-Feature-Versions)
 * About
   * [Logo & Branding](en-Logo-Branding)
 
@@ -89,5 +90,6 @@
   * [よくある間違い](ja-Common-Mistakes)
 * リリース
   * [互換性マトリクス](ja-Compatibility)
+  * [機能バージョン](ja-Feature-Versions)
 * その他
   * [ロゴ＆ブランディング](ja-Logo-Branding)
