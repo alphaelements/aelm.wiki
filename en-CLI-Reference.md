@@ -53,7 +53,7 @@ See [DSL Project Configuration](en-DSL-Project-Config#libraries-issue-134) for `
 
 ### `render`
 
-Render a circuit through the unified `Backend` trait (BD-Render-Backend §9). Native Rust path through `SvgBackend` (default) or `PngBackend` (`--format png`) — the same single source of truth used by the WebView and the npm `@aelm/renderer` package.
+Render a circuit through the unified `Backend` trait (BD-Render-Backend §9). Native Rust path through `SvgBackend` (default) or `PngBackend` (`--format png`) — the same single source of truth used by the WebView and the npm `@alphaelements/aelm-renderer` package.
 
 ```bash
 aelm render input.aelm [-o output.{svg,png}] [--format svg|png] [--dpi 300] \
@@ -74,7 +74,7 @@ aelm render input.aelm [-o output.{svg,png}] [--format svg|png] [--dpi 300] \
 | `-m, --module` | Render specific module (default: first module) |
 | `-s, --style` | Apply custom `.astyle` stylesheet |
 
-The `render` subcommand reaches the same `SvgBackend` / `PngBackend` implementations that `aelm export-svg`, `aelm export-png`, the WASM `render_to_svg` / `render_to_canvas` APIs, and `@aelm/renderer` use. Output is byte-equivalent to those paths modulo BD-Render-Backend §3 explicit-attribute differences.
+The `render` subcommand reaches the same `SvgBackend` / `PngBackend` implementations that `aelm export-svg`, `aelm export-png`, the WASM `render_to_svg` / `render_to_canvas` APIs, and `@alphaelements/aelm-renderer` use. Output is byte-equivalent to those paths modulo BD-Render-Backend §3 explicit-attribute differences.
 
 ### `export-svg`
 

@@ -52,7 +52,7 @@ cargo install aelm
 
 ### `render`
 
-統一された `Backend` trait（BD-Render-Backend §9）経由で回路をレンダリングします。`SvgBackend`（デフォルト）または `PngBackend`（`--format png`）を使うネイティブ Rust 実装で、WebView や npm `@aelm/renderer` パッケージと**同じ単一実装**を共有します。
+統一された `Backend` trait（BD-Render-Backend §9）経由で回路をレンダリングします。`SvgBackend`（デフォルト）または `PngBackend`（`--format png`）を使うネイティブ Rust 実装で、WebView や npm `@alphaelements/aelm-renderer` パッケージと**同じ単一実装**を共有します。
 
 ```bash
 aelm render input.aelm [-o output.{svg,png}] [--format svg|png] [--dpi 300] \
@@ -73,7 +73,7 @@ aelm render input.aelm [-o output.{svg,png}] [--format svg|png] [--dpi 300] \
 | `-m, --module` | 特定のモジュールをレンダリング（デフォルト: 最初のモジュール） |
 | `-s, --style` | カスタム `.astyle` スタイルシートを適用 |
 
-`render` サブコマンドは `aelm export-svg` / `aelm export-png` / WASM `render_to_svg` / `render_to_canvas` API / `@aelm/renderer` と同じ `SvgBackend` / `PngBackend` 実装に到達します。出力は BD-Render-Backend §3 の explicit-attrs 契約による属性差分を除き、これらすべての経路と同等です。
+`render` サブコマンドは `aelm export-svg` / `aelm export-png` / WASM `render_to_svg` / `render_to_canvas` API / `@alphaelements/aelm-renderer` と同じ `SvgBackend` / `PngBackend` 実装に到達します。出力は BD-Render-Backend §3 の explicit-attrs 契約による属性差分を除き、これらすべての経路と同等です。
 
 ### `export-svg`
 
