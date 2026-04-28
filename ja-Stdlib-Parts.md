@@ -4,7 +4,7 @@
 
 ## 概要
 
-AELM 標準ライブラリ (`stdlib/`) は、5つのカテゴリファイルに分類された27個の再利用可能な電子部品定義を提供します。受動部品、半導体、IC、コネクタ、電源・グラウンドシンボルを網羅しており、一般的な回路記述に必要な部品が揃っています。
+AELM 標準ライブラリ (`stdlib/`) は、5つのカテゴリファイルに分類された35個の再利用可能な電子部品定義を提供します。受動部品、半導体、IC、コネクタ、電源・グラウンドシンボルを網羅しており、一般的な回路記述に必要な部品が揃っています。
 
 > **パーツとビルトインシンボルの違い** — stdlib の各パーツは、形状として [ビルトインシンボル](ja-Stdlib-Symbols) を選び、その上にピン名・フットプリント・メタデータといった電気的契約を重ねた薄いラッパーに過ぎない。たとえば stdlib の `Resistor` はビルトイン `resistor` シンボルを使い、`p1`/`p2` を passive ピンとして宣言しているだけ。`use std::passive::Resistor` を書かずに、自分で `part` を定義して同じビルトインを参照することもできる（ビルトインは `use` 文なしで常に利用可能）。stdlib のパーツは、この定型的な宣言を書き直さずに済ませるための共通化である。
 
@@ -929,6 +929,250 @@ module pmos_switch {
 
 ---
 
+### Schottky (ショットキーダイオード)
+
+```
+part Schottky {
+    pins {
+        a: passive @1
+        k: passive @2
+    }
+    symbol: schottky
+    footprints {
+        default: "SOD-323"
+        alternatives: ["SOD-123", "SMA"]
+    }
+}
+```
+
+**ピン配置**
+
+| ピン | 方向    | 位置 | 説明     |
+|------|---------|------|----------|
+| `a`  | passive | @1   | アノード |
+| `k`  | passive | @2   | カソード |
+
+**使用例**
+
+```
+use std::semiconductor::Schottky
+
+module rectifier {
+    instances {
+        D1: Schottky
+    }
+}
+```
+
+---
+
+### TVS (過電圧保護ダイオード)
+
+```
+part TVS {
+    params {
+        voltage: Volt = 5.0
+    }
+    pins {
+        a: passive @1
+        k: passive @2
+    }
+    symbol: tvs
+    footprints {
+        default: "SOD-323"
+        alternatives: ["SMA", "SMB"]
+    }
+}
+```
+
+**ピン配置**
+
+| ピン | 方向    | 位置 | 説明     |
+|------|---------|------|----------|
+| `a`  | passive | @1   | アノード |
+| `k`  | passive | @2   | カソード |
+
+**使用例**
+
+```
+use std::semiconductor::TVS
+
+module esd_protection {
+    instances {
+        D1: TVS(voltage: 5.0)
+    }
+}
+```
+
+---
+
+### Crystal (水晶振動子)
+
+```
+part Crystal {
+    params {
+        frequency: Hertz = 16M
+    }
+    pins {
+        p1: passive @1
+        p2: passive @2
+    }
+    symbol: crystal
+    footprints {
+        default: "HC-49"
+        alternatives: ["SMD-3225", "SMD-5032"]
+    }
+}
+```
+
+**ピン配置**
+
+| ピン | 方向    | 位置 |
+|------|---------|------|
+| `p1` | passive | @1   |
+| `p2` | passive | @2   |
+
+**使用例**
+
+```
+use std::semiconductor::Crystal
+
+module oscillator {
+    instances {
+        X1: Crystal(frequency: 16M)
+    }
+}
+```
+
+---
+
+### NMOS_Enh (エンハンスメント N-MOSFET)
+
+```
+part NMOS_Enh {
+    pins {
+        g: input @1
+        d: output @2
+        s: passive @3
+    }
+    symbol: transistor_nmos_enh
+    footprints {
+        default: "SOT-23"
+        alternatives: ["SOT-223", "DPAK"]
+    }
+}
+```
+
+**ピン配置**
+
+| ピン | 方向   | 位置 | 説明     |
+|------|--------|------|----------|
+| `g`  | input  | @1   | ゲート   |
+| `d`  | output | @2   | ドレイン |
+| `s`  | passive| @3   | ソース   |
+
+**使用例**
+
+```
+use std::semiconductor::NMOS_Enh
+use std::power::{VCC, GND}
+
+module nmos_enh_switch {
+    instances {
+        M1: NMOS_Enh
+        PWR: VCC
+        GND0: GND
+    }
+    connections {
+        PWR.pin -- M1.d
+        M1.s -- GND0.pin
+    }
+}
+```
+
+---
+
+### NMOS_Dep (空乏型 N-MOSFET)
+
+```
+part NMOS_Dep {
+    pins {
+        g: input @1
+        d: output @2
+        s: passive @3
+    }
+    symbol: transistor_nmos_dep
+    footprints {
+        default: "SOT-23"
+        alternatives: ["SOT-223", "DPAK"]
+    }
+}
+```
+
+**ピン配置**
+
+| ピン | 方向   | 位置 | 説明     |
+|------|--------|------|----------|
+| `g`  | input  | @1   | ゲート   |
+| `d`  | output | @2   | ドレイン |
+| `s`  | passive| @3   | ソース   |
+
+---
+
+### PMOS_Enh (エンハンスメント P-MOSFET)
+
+```
+part PMOS_Enh {
+    pins {
+        g: input @1
+        d: output @2
+        s: passive @3
+    }
+    symbol: transistor_pmos_enh
+    footprints {
+        default: "SOT-23"
+        alternatives: ["SOT-223", "DPAK"]
+    }
+}
+```
+
+**ピン配置**
+
+| ピン | 方向   | 位置 | 説明     |
+|------|--------|------|----------|
+| `g`  | input  | @1   | ゲート   |
+| `d`  | output | @2   | ドレイン |
+| `s`  | passive| @3   | ソース   |
+
+---
+
+### PMOS_Dep (空乏型 P-MOSFET)
+
+```
+part PMOS_Dep {
+    pins {
+        g: input @1
+        d: output @2
+        s: passive @3
+    }
+    symbol: transistor_pmos_dep
+    footprints {
+        default: "SOT-23"
+        alternatives: ["SOT-223", "DPAK"]
+    }
+}
+```
+
+**ピン配置**
+
+| ピン | 方向   | 位置 | 説明     |
+|------|--------|------|----------|
+| `g`  | input  | @1   | ゲート   |
+| `d`  | output | @2   | ドレイン |
+| `s`  | passive| @3   | ソース   |
+
+---
+
 ## 集積回路 (`ic.alib`)
 
 ### OpAmp (オペアンプ)
@@ -1081,6 +1325,68 @@ module dual_inverter {
 
 ---
 
+### Regulator3Pin (3端子レギュレータ)
+
+```
+part Regulator3Pin {
+    params {
+        output_voltage: Volt = 5.0
+    }
+    pins {
+        vin: power @1
+        gnd: ground @2
+        vout: power @3
+    }
+    symbol: regulator_3pin
+    footprints {
+        default: "TO-220"
+        alternatives: ["TO-252", "SOT-223"]
+    }
+}
+```
+
+**ピン配置**
+
+| ピン   | 方向   | 位置 | 説明         |
+|--------|--------|------|--------------|
+| `vin`  | power  | @1   | 入力電圧     |
+| `gnd`  | ground | @2   | グランド     |
+| `vout` | power  | @3   | 出力電圧     |
+
+**フットプリント**
+
+| パッケージ | 説明                   |
+|------------|------------------------|
+| TO-220     | デフォルト、スルーホール |
+| TO-252     | DPAK、表面実装         |
+| SOT-223    | 小型表面実装           |
+
+**使用例**
+
+```
+use std::ic::Regulator3Pin
+use std::passive::{Capacitor}
+use std::power::GND
+
+module lm7805 {
+    instances {
+        U1: Regulator3Pin(output_voltage: 5.0)
+        CIN: Capacitor(value: 100n)
+        COUT: Capacitor(value: 10u)
+        GND0: GND
+    }
+    connections {
+        U1.vin -- CIN.p1
+        CIN.p2 -- GND0.pin
+        U1.vout -- COUT.p1
+        COUT.p2 -- GND0.pin
+        U1.gnd -- GND0.pin
+    }
+}
+```
+
+---
+
 ## コネクタ (`connector.alib`)
 
 ### Connector2 (2ピンコネクタ)
@@ -1219,6 +1525,14 @@ module power_example {
 | Resistor     | `std::passive::Resistor`       | `value: Ohm = 10k`    | 2      | `resistor`            |
 | Capacitor    | `std::passive::Capacitor`      | `value: Farad = 100n` | 2      | `capacitor`           |
 | Inductor     | `std::passive::Inductor`       | `value: Henry = 10u`  | 2      | `inductor`            |
+| Schottky     | `std::semiconductor::Schottky` | —                     | 2      | `schottky`            |
+| TVS          | `std::semiconductor::TVS`      | `voltage: Volt = 5.0` | 2      | `tvs`                 |
+| Crystal      | `std::semiconductor::Crystal`  | `frequency: Hertz = 16M` | 2   | `crystal`             |
+| NMOS_Enh     | `std::semiconductor::NMOS_Enh` | —                     | 3      | `transistor_nmos_enh` |
+| NMOS_Dep     | `std::semiconductor::NMOS_Dep` | —                     | 3      | `transistor_nmos_dep` |
+| PMOS_Enh     | `std::semiconductor::PMOS_Enh` | —                     | 3      | `transistor_pmos_enh` |
+| PMOS_Dep     | `std::semiconductor::PMOS_Dep` | —                     | 3      | `transistor_pmos_dep` |
+| Regulator3Pin| `std::ic::Regulator3Pin`       | `output_voltage: Volt = 5.0` | 3 | `regulator_3pin`    |
 | ResistorV    | `std::passive::ResistorV`      | `value: Ohm = 10k`    | 2      | `resistor_vertical`   |
 | CapacitorP   | `std::passive::CapacitorP`     | `value: Farad = 47u`  | 2      | `capacitor_polarized` |
 | Fuse         | `std::passive::Fuse`           | `rating: Ampere = 1`  | 2      | `fuse`                |

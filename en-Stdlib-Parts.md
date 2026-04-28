@@ -4,7 +4,7 @@
 
 ## Overview
 
-The AELM standard library (`stdlib/`) provides 27 reusable electronic component definitions across 5 category files. These parts cover passive components, semiconductors, ICs, connectors, and power/ground symbols -- everything needed to describe common circuits.
+The AELM standard library (`stdlib/`) provides 35 reusable electronic component definitions across 5 category files. These parts cover passive components, semiconductors, ICs, connectors, and power/ground symbols -- everything needed to describe common circuits.
 
 > **Parts vs. built-in symbols** — each stdlib part picks a [built-in symbol](en-Stdlib-Symbols) for its shape and adds the electrical contract on top (pin names, footprints, metadata). For example `stdlib`'s `Resistor` uses the built-in `resistor` symbol and declares `p1`/`p2` as passive pins. You can skip `use std::passive::Resistor` entirely and define your own `part` referencing the same built-in — built-ins are always available without a `use` statement. `stdlib` parts exist so you don't have to re-type those boilerplate declarations.
 
@@ -929,6 +929,250 @@ module pmos_switch {
 
 ---
 
+### Schottky
+
+```
+part Schottky {
+    pins {
+        a: passive @1
+        k: passive @2
+    }
+    symbol: schottky
+    footprints {
+        default: "SOD-323"
+        alternatives: ["SOD-123", "SMA"]
+    }
+}
+```
+
+**Pinout**
+
+| Pin | Direction | Position | Description |
+|-----|-----------|----------|-------------|
+| `a` | passive   | @1       | Anode       |
+| `k` | passive   | @2       | Cathode     |
+
+**Usage Example**
+
+```
+use std::semiconductor::Schottky
+
+module rectifier {
+    instances {
+        D1: Schottky
+    }
+}
+```
+
+---
+
+### TVS
+
+```
+part TVS {
+    params {
+        voltage: Volt = 5.0
+    }
+    pins {
+        a: passive @1
+        k: passive @2
+    }
+    symbol: tvs
+    footprints {
+        default: "SOD-323"
+        alternatives: ["SMA", "SMB"]
+    }
+}
+```
+
+**Pinout**
+
+| Pin | Direction | Position | Description |
+|-----|-----------|----------|-------------|
+| `a` | passive   | @1       | Anode       |
+| `k` | passive   | @2       | Cathode     |
+
+**Usage Example**
+
+```
+use std::semiconductor::TVS
+
+module esd_protection {
+    instances {
+        D1: TVS(voltage: 5.0)
+    }
+}
+```
+
+---
+
+### Crystal
+
+```
+part Crystal {
+    params {
+        frequency: Hertz = 16M
+    }
+    pins {
+        p1: passive @1
+        p2: passive @2
+    }
+    symbol: crystal
+    footprints {
+        default: "HC-49"
+        alternatives: ["SMD-3225", "SMD-5032"]
+    }
+}
+```
+
+**Pinout**
+
+| Pin  | Direction | Position |
+|------|-----------|----------|
+| `p1` | passive   | @1       |
+| `p2` | passive   | @2       |
+
+**Usage Example**
+
+```
+use std::semiconductor::Crystal
+
+module oscillator {
+    instances {
+        X1: Crystal(frequency: 16M)
+    }
+}
+```
+
+---
+
+### NMOS_Enh
+
+```
+part NMOS_Enh {
+    pins {
+        g: input @1
+        d: output @2
+        s: passive @3
+    }
+    symbol: transistor_nmos_enh
+    footprints {
+        default: "SOT-23"
+        alternatives: ["SOT-223", "DPAK"]
+    }
+}
+```
+
+**Pinout**
+
+| Pin | Direction | Position | Description |
+|-----|-----------|----------|-------------|
+| `g` | input     | @1       | Gate        |
+| `d` | output    | @2       | Drain       |
+| `s` | passive   | @3       | Source      |
+
+**Usage Example**
+
+```
+use std::semiconductor::NMOS_Enh
+use std::power::{VCC, GND}
+
+module nmos_enh_switch {
+    instances {
+        M1: NMOS_Enh
+        PWR: VCC
+        GND0: GND
+    }
+    connections {
+        PWR.pin -- M1.d
+        M1.s -- GND0.pin
+    }
+}
+```
+
+---
+
+### NMOS_Dep
+
+```
+part NMOS_Dep {
+    pins {
+        g: input @1
+        d: output @2
+        s: passive @3
+    }
+    symbol: transistor_nmos_dep
+    footprints {
+        default: "SOT-23"
+        alternatives: ["SOT-223", "DPAK"]
+    }
+}
+```
+
+**Pinout**
+
+| Pin | Direction | Position | Description |
+|-----|-----------|----------|-------------|
+| `g` | input     | @1       | Gate        |
+| `d` | output    | @2       | Drain       |
+| `s` | passive   | @3       | Source      |
+
+---
+
+### PMOS_Enh
+
+```
+part PMOS_Enh {
+    pins {
+        g: input @1
+        d: output @2
+        s: passive @3
+    }
+    symbol: transistor_pmos_enh
+    footprints {
+        default: "SOT-23"
+        alternatives: ["SOT-223", "DPAK"]
+    }
+}
+```
+
+**Pinout**
+
+| Pin | Direction | Position | Description |
+|-----|-----------|----------|-------------|
+| `g` | input     | @1       | Gate        |
+| `d` | output    | @2       | Drain       |
+| `s` | passive   | @3       | Source      |
+
+---
+
+### PMOS_Dep
+
+```
+part PMOS_Dep {
+    pins {
+        g: input @1
+        d: output @2
+        s: passive @3
+    }
+    symbol: transistor_pmos_dep
+    footprints {
+        default: "SOT-23"
+        alternatives: ["SOT-223", "DPAK"]
+    }
+}
+```
+
+**Pinout**
+
+| Pin | Direction | Position | Description |
+|-----|-----------|----------|-------------|
+| `g` | input     | @1       | Gate        |
+| `d` | output    | @2       | Drain       |
+| `s` | passive   | @3       | Source      |
+
+---
+
 ## Integrated Circuits (`ic.alib`)
 
 ### OpAmp
@@ -1078,6 +1322,68 @@ module dual_inverter {
 ```
 
 Without `expand: true`, `U1` renders as a single `ic(4, 4)` package symbol. With `expand: true`, `U1` becomes **three** symbols: `U1A` (op-amp gate A), `U1B` (op-amp gate B), and `U1_PWR` (the shared VCC/VEE power block). In the split form `U1.vcc` / `U1.gnd` resolve to `U1_PWR.vcc` / `U1_PWR.vee`.
+
+---
+
+### Regulator3Pin
+
+```
+part Regulator3Pin {
+    params {
+        output_voltage: Volt = 5.0
+    }
+    pins {
+        vin: power @1
+        gnd: ground @2
+        vout: power @3
+    }
+    symbol: regulator_3pin
+    footprints {
+        default: "TO-220"
+        alternatives: ["TO-252", "SOT-223"]
+    }
+}
+```
+
+**Pinout**
+
+| Pin    | Direction | Position | Description    |
+|--------|-----------|----------|----------------|
+| `vin`  | power     | @1       | Input voltage  |
+| `gnd`  | ground    | @2       | Ground         |
+| `vout` | power     | @3       | Output voltage |
+
+**Footprints**
+
+| Package | Description              |
+|---------|--------------------------|
+| TO-220  | Default, through-hole    |
+| TO-252  | DPAK, surface mount      |
+| SOT-223 | Compact surface mount    |
+
+**Usage Example**
+
+```
+use std::ic::Regulator3Pin
+use std::passive::Capacitor
+use std::power::GND
+
+module lm7805 {
+    instances {
+        U1: Regulator3Pin(output_voltage: 5.0)
+        CIN: Capacitor(value: 100n)
+        COUT: Capacitor(value: 10u)
+        GND0: GND
+    }
+    connections {
+        U1.vin -- CIN.p1
+        CIN.p2 -- GND0.pin
+        U1.vout -- COUT.p1
+        COUT.p2 -- GND0.pin
+        U1.gnd -- GND0.pin
+    }
+}
+```
 
 ---
 
@@ -1233,8 +1539,16 @@ module power_example {
 | PNP          | `std::semiconductor::PNP`      | --                   | 3    | `transistor_pnp`  |
 | NMOS         | `std::semiconductor::NMOS`     | --                   | 3    | `transistor_nmos` |
 | PMOS         | `std::semiconductor::PMOS`     | --                   | 3    | `transistor_pmos` |
+| Schottky     | `std::semiconductor::Schottky` | --                   | 2    | `schottky`            |
+| TVS          | `std::semiconductor::TVS`      | `voltage: Volt = 5.0` | 2   | `tvs`                 |
+| Crystal      | `std::semiconductor::Crystal`  | `frequency: Hertz = 16M` | 2 | `crystal`             |
+| NMOS_Enh     | `std::semiconductor::NMOS_Enh` | --                   | 3    | `transistor_nmos_enh` |
+| NMOS_Dep     | `std::semiconductor::NMOS_Dep` | --                   | 3    | `transistor_nmos_dep` |
+| PMOS_Enh     | `std::semiconductor::PMOS_Enh` | --                   | 3    | `transistor_pmos_enh` |
+| PMOS_Dep     | `std::semiconductor::PMOS_Dep` | --                   | 3    | `transistor_pmos_dep` |
 | OpAmp        | `std::ic::OpAmp`               | --                   | 5    | `op_amp`          |
 | LM358        | `std::ic::LM358`               | units A/B            | 8    | `op_amp` (×2)     |
+| Regulator3Pin| `std::ic::Regulator3Pin`       | `output_voltage: Volt = 5.0` | 3 | `regulator_3pin` |
 | Connector2   | `std::connector::Connector2`   | --                   | 2    | `connector(2)`    |
 | Connector4   | `std::connector::Connector4`   | --                   | 4    | `connector(4)`    |
 | VCC          | `std::power::VCC`              | --                   | 1    | `power_flag`      |
