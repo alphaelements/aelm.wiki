@@ -4,7 +4,7 @@
 
 ## 概要
 
-AELM 標準ライブラリ (`stdlib/`) は、5つのカテゴリファイルに分類された20個の再利用可能な電子部品定義を提供します。受動部品、半導体、IC、コネクタ、電源・グラウンドシンボルを網羅しており、一般的な回路記述に必要な部品が揃っています。
+AELM 標準ライブラリ (`stdlib/`) は、5つのカテゴリファイルに分類された27個の再利用可能な電子部品定義を提供します。受動部品、半導体、IC、コネクタ、電源・グラウンドシンボルを網羅しており、一般的な回路記述に必要な部品が揃っています。
 
 > **パーツとビルトインシンボルの違い** — stdlib の各パーツは、形状として [ビルトインシンボル](ja-Stdlib-Symbols) を選び、その上にピン名・フットプリント・メタデータといった電気的契約を重ねた薄いラッパーに過ぎない。たとえば stdlib の `Resistor` はビルトイン `resistor` シンボルを使い、`p1`/`p2` を passive ピンとして宣言しているだけ。`use std::passive::Resistor` を書かずに、自分で `part` を定義して同じビルトインを参照することもできる（ビルトインは `use` 文なしで常に利用可能）。stdlib のパーツは、この定型的な宣言を書き直さずに済ませるための共通化である。
 
@@ -202,6 +202,378 @@ module lc_filter {
     }
     connections {
         L1.p2 -- C1.p1
+    }
+}
+```
+
+---
+
+### ResistorV (縦置き抵抗)
+
+```
+part ResistorV {
+    params {
+        value: Ohm = 10k
+    }
+    pins {
+        p1: passive @1
+        p2: passive @2
+    }
+    symbol: resistor_vertical
+    footprints {
+        default: "0603"
+        alternatives: ["0402", "0805", "1206"]
+    }
+}
+```
+
+**ピン配置**
+
+| ピン | 方向    | 位置 |
+|------|---------|------|
+| `p1` | passive | @1   |
+| `p2` | passive | @2   |
+
+**フットプリント**
+
+| パッケージ | 説明                |
+|------------|---------------------|
+| 0603       | デフォルト、0.6x0.3 mm |
+| 0402       | 小型                |
+| 0805       | 標準                |
+| 1206       | 電力用              |
+
+**使用例**
+
+```
+use std::passive::ResistorV
+
+module vertical_pullup {
+    instances {
+        R1: ResistorV(value: 10k)
+    }
+}
+```
+
+---
+
+### CapacitorP (極性付きコンデンサ)
+
+```
+part CapacitorP {
+    params {
+        value: Farad = 47u
+    }
+    pins {
+        p1: passive @1
+        p2: passive @2
+    }
+    symbol: capacitor_polarized
+    footprints {
+        default: "0603"
+        alternatives: ["0402", "0805", "1206"]
+    }
+}
+```
+
+**ピン配置**
+
+| ピン | 方向    | 位置 | 説明         |
+|------|---------|------|--------------|
+| `p1` | passive | @1   | + (アノード) |
+| `p2` | passive | @2   | − (カソード) |
+
+**フットプリント**
+
+| パッケージ | 説明                |
+|------------|---------------------|
+| 0603       | デフォルト、0.6x0.3 mm |
+| 0402       | 小型                |
+| 0805       | 標準                |
+| 1206       | 電力用              |
+
+**使用例**
+
+```
+use std::passive::CapacitorP
+use std::power::{VCC, GND}
+
+module bulk_cap {
+    instances {
+        C1: CapacitorP(value: 100u)
+        PWR: VCC
+        GND0: GND
+    }
+    connections {
+        PWR.pin -- C1.p1
+        C1.p2 -- GND0.pin
+    }
+}
+```
+
+---
+
+### Fuse (ヒューズ)
+
+```
+part Fuse {
+    params {
+        rating: Ampere = 1
+    }
+    pins {
+        p1: passive @1
+        p2: passive @2
+    }
+    symbol: fuse
+    footprints {
+        default: "1206FF"
+        alternatives: ["0805FF", "2410FF"]
+    }
+}
+```
+
+**ピン配置**
+
+| ピン | 方向    | 位置 |
+|------|---------|------|
+| `p1` | passive | @1   |
+| `p2` | passive | @2   |
+
+**フットプリント**
+
+| パッケージ | 説明             |
+|------------|------------------|
+| 1206FF     | デフォルト、ヒューズ用 1206 |
+| 0805FF     | 小型ヒューズ     |
+| 2410FF     | 大電流ヒューズ   |
+
+**使用例**
+
+```
+use std::passive::Fuse
+
+module fused_input {
+    instances {
+        F1: Fuse(rating: 500m)
+    }
+}
+```
+
+---
+
+### FerriteBead (フェライトビーズ)
+
+```
+part FerriteBead {
+    params {
+        impedance: Ohm = 60
+    }
+    pins {
+        p1: passive @1
+        p2: passive @2
+    }
+    symbol: ferrite_bead
+    footprints {
+        default: "0603"
+        alternatives: ["0402", "0805"]
+    }
+}
+```
+
+**ピン配置**
+
+| ピン | 方向    | 位置 |
+|------|---------|------|
+| `p1` | passive | @1   |
+| `p2` | passive | @2   |
+
+**フットプリント**
+
+| パッケージ | 説明                |
+|------------|---------------------|
+| 0603       | デフォルト、0.6x0.3 mm |
+| 0402       | 小型                |
+| 0805       | 標準                |
+
+**使用例**
+
+```
+use std::passive::FerriteBead
+use std::power::{VCC, GND}
+
+module emi_filter {
+    instances {
+        FB1: FerriteBead(impedance: 600)
+        PWR: VCC
+        GND0: GND
+    }
+    connections {
+        PWR.pin -- FB1.p1
+        FB1.p2 -- GND0.pin
+    }
+}
+```
+
+---
+
+### Potentiometer (ポテンショメータ)
+
+```
+part Potentiometer {
+    params {
+        value: Ohm = 10k
+    }
+    pins {
+        p1: passive @1
+        p2: passive @2
+        wiper: passive @3
+    }
+    symbol: potentiometer
+    footprints {
+        default: "3386P"
+        alternatives: ["3296W", "RK09L"]
+    }
+}
+```
+
+**ピン配置**
+
+| ピン    | 方向    | 位置 | 説明           |
+|---------|---------|------|----------------|
+| `p1`    | passive | @1   | 抵抗体端子 1   |
+| `p2`    | passive | @2   | 抵抗体端子 2   |
+| `wiper` | passive | @3   | ワイパー (可変点) |
+
+**フットプリント**
+
+| パッケージ | 説明           |
+|------------|----------------|
+| 3386P      | デフォルト、トリマ |
+| 3296W      | 精密トリマ     |
+| RK09L      | パネル取付用   |
+
+**使用例**
+
+```
+use std::passive::Potentiometer
+
+module volume_control {
+    instances {
+        POT1: Potentiometer(value: 10k)
+    }
+    connections {
+        POT1.wiper -- output_net
+    }
+}
+```
+
+---
+
+### Transformer (トランス)
+
+```
+part Transformer {
+    params {
+        ratio: Float = 1.0
+    }
+    pins {
+        pri1: passive @1
+        pri2: passive @2
+        sec1: passive @3
+        sec2: passive @4
+    }
+    symbol: transformer
+    footprints {
+        default: "EE16"
+        alternatives: ["EE13", "EE19"]
+    }
+}
+```
+
+**ピン配置**
+
+| ピン   | 方向    | 位置 | 説明       |
+|--------|---------|------|------------|
+| `pri1` | passive | @1   | 1次巻線 1  |
+| `pri2` | passive | @2   | 1次巻線 2  |
+| `sec1` | passive | @3   | 2次巻線 1  |
+| `sec2` | passive | @4   | 2次巻線 2  |
+
+**フットプリント**
+
+| パッケージ | 説明           |
+|------------|----------------|
+| EE16       | デフォルト、EE16 コア |
+| EE13       | 小型           |
+| EE19       | 中型           |
+
+**使用例**
+
+```
+use std::passive::Transformer
+
+module isolation_tx {
+    instances {
+        T1: Transformer(ratio: 1.0)
+    }
+    connections {
+        T1.pri1 -- vin_pos
+        T1.pri2 -- vin_neg
+        T1.sec1 -- vout_pos
+        T1.sec2 -- vout_neg
+    }
+}
+```
+
+---
+
+### Battery (電池)
+
+```
+part Battery {
+    params {
+        voltage: Volt = 1.5
+    }
+    pins {
+        plus: passive @1
+        minus: passive @2
+    }
+    symbol: battery
+    footprints {
+        default: "CR2032"
+        alternatives: ["AA", "AAA"]
+    }
+}
+```
+
+**ピン配置**
+
+| ピン    | 方向    | 位置 | 説明 |
+|---------|---------|------|------|
+| `plus`  | passive | @1   | 正極 |
+| `minus` | passive | @2   | 負極 |
+
+**フットプリント**
+
+| パッケージ | 説明               |
+|------------|--------------------|
+| CR2032     | デフォルト、コイン電池 |
+| AA         | 単3電池             |
+| AAA        | 単4電池             |
+
+**使用例**
+
+```
+use std::passive::Battery
+use std::power::GND
+
+module battery_supply {
+    instances {
+        BAT1: Battery(voltage: 3.0)
+        GND0: GND
+    }
+    connections {
+        BAT1.minus -- GND0.pin
     }
 }
 ```
@@ -844,9 +1216,16 @@ module power_example {
 
 | パーツ       | インポートパス                 | パラメータ            | ピン数 | シンボル          |
 |--------------|-------------------------------|-----------------------|--------|-------------------|
-| Resistor     | `std::passive::Resistor`       | `value: Ohm = 10k`   | 2      | `resistor`        |
-| Capacitor    | `std::passive::Capacitor`      | `value: Farad = 100n` | 2     | `capacitor`       |
-| Inductor     | `std::passive::Inductor`       | `value: Henry = 10u`  | 2     | `inductor`        |
+| Resistor     | `std::passive::Resistor`       | `value: Ohm = 10k`    | 2      | `resistor`            |
+| Capacitor    | `std::passive::Capacitor`      | `value: Farad = 100n` | 2      | `capacitor`           |
+| Inductor     | `std::passive::Inductor`       | `value: Henry = 10u`  | 2      | `inductor`            |
+| ResistorV    | `std::passive::ResistorV`      | `value: Ohm = 10k`    | 2      | `resistor_vertical`   |
+| CapacitorP   | `std::passive::CapacitorP`     | `value: Farad = 47u`  | 2      | `capacitor_polarized` |
+| Fuse         | `std::passive::Fuse`           | `rating: Ampere = 1`  | 2      | `fuse`                |
+| FerriteBead  | `std::passive::FerriteBead`    | `impedance: Ohm = 60` | 2      | `ferrite_bead`        |
+| Potentiometer| `std::passive::Potentiometer`  | `value: Ohm = 10k`    | 3      | `potentiometer`       |
+| Transformer  | `std::passive::Transformer`    | `ratio: Float = 1.0`  | 4      | `transformer`         |
+| Battery      | `std::passive::Battery`        | `voltage: Volt = 1.5` | 2      | `battery`             |
 | Diode        | `std::semiconductor::Diode`    | --                    | 2      | `diode`           |
 | LED          | `std::semiconductor::LED`      | --                    | 2      | `led`             |
 | Zener        | `std::semiconductor::Zener`    | `voltage: Volt = 3.3` | 2     | `zener`           |

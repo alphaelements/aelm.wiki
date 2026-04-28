@@ -4,7 +4,7 @@
 
 ## Overview
 
-The AELM standard library (`stdlib/`) provides 20 reusable electronic component definitions across 5 category files. These parts cover passive components, semiconductors, ICs, connectors, and power/ground symbols -- everything needed to describe common circuits.
+The AELM standard library (`stdlib/`) provides 27 reusable electronic component definitions across 5 category files. These parts cover passive components, semiconductors, ICs, connectors, and power/ground symbols -- everything needed to describe common circuits.
 
 > **Parts vs. built-in symbols** — each stdlib part picks a [built-in symbol](en-Stdlib-Symbols) for its shape and adds the electrical contract on top (pin names, footprints, metadata). For example `stdlib`'s `Resistor` uses the built-in `resistor` symbol and declares `p1`/`p2` as passive pins. You can skip `use std::passive::Resistor` entirely and define your own `part` referencing the same built-in — built-ins are always available without a `use` statement. `stdlib` parts exist so you don't have to re-type those boilerplate declarations.
 
@@ -202,6 +202,378 @@ module lc_filter {
     }
     connections {
         L1.p2 -- C1.p1
+    }
+}
+```
+
+---
+
+### ResistorV
+
+```
+part ResistorV {
+    params {
+        value: Ohm = 10k
+    }
+    pins {
+        p1: passive @1
+        p2: passive @2
+    }
+    symbol: resistor_vertical
+    footprints {
+        default: "0603"
+        alternatives: ["0402", "0805", "1206"]
+    }
+}
+```
+
+**Pinout**
+
+| Pin  | Direction | Position |
+|------|-----------|----------|
+| `p1` | passive   | @1       |
+| `p2` | passive   | @2       |
+
+**Footprints**
+
+| Package | Description          |
+|---------|----------------------|
+| 0603    | Default, 0.6x0.3 mm |
+| 0402    | Compact              |
+| 0805    | Standard             |
+| 1206    | Power                |
+
+**Usage Example**
+
+```
+use std::passive::ResistorV
+
+module vertical_pullup {
+    instances {
+        R1: ResistorV(value: 10k)
+    }
+}
+```
+
+---
+
+### CapacitorP
+
+```
+part CapacitorP {
+    params {
+        value: Farad = 47u
+    }
+    pins {
+        p1: passive @1
+        p2: passive @2
+    }
+    symbol: capacitor_polarized
+    footprints {
+        default: "0603"
+        alternatives: ["0402", "0805", "1206"]
+    }
+}
+```
+
+**Pinout**
+
+| Pin  | Direction | Position | Description  |
+|------|-----------|----------|--------------|
+| `p1` | passive   | @1       | + (anode)    |
+| `p2` | passive   | @2       | − (cathode)  |
+
+**Footprints**
+
+| Package | Description          |
+|---------|----------------------|
+| 0603    | Default, 0.6x0.3 mm |
+| 0402    | Compact              |
+| 0805    | Standard             |
+| 1206    | Power                |
+
+**Usage Example**
+
+```
+use std::passive::CapacitorP
+use std::power::{VCC, GND}
+
+module bulk_cap {
+    instances {
+        C1: CapacitorP(value: 100u)
+        PWR: VCC
+        GND0: GND
+    }
+    connections {
+        PWR.pin -- C1.p1
+        C1.p2 -- GND0.pin
+    }
+}
+```
+
+---
+
+### Fuse
+
+```
+part Fuse {
+    params {
+        rating: Ampere = 1
+    }
+    pins {
+        p1: passive @1
+        p2: passive @2
+    }
+    symbol: fuse
+    footprints {
+        default: "1206FF"
+        alternatives: ["0805FF", "2410FF"]
+    }
+}
+```
+
+**Pinout**
+
+| Pin  | Direction | Position |
+|------|-----------|----------|
+| `p1` | passive   | @1       |
+| `p2` | passive   | @2       |
+
+**Footprints**
+
+| Package | Description              |
+|---------|--------------------------|
+| 1206FF  | Default, fuse-rated 1206 |
+| 0805FF  | Compact fuse             |
+| 2410FF  | High-current fuse        |
+
+**Usage Example**
+
+```
+use std::passive::Fuse
+
+module fused_input {
+    instances {
+        F1: Fuse(rating: 500m)
+    }
+}
+```
+
+---
+
+### FerriteBead
+
+```
+part FerriteBead {
+    params {
+        impedance: Ohm = 60
+    }
+    pins {
+        p1: passive @1
+        p2: passive @2
+    }
+    symbol: ferrite_bead
+    footprints {
+        default: "0603"
+        alternatives: ["0402", "0805"]
+    }
+}
+```
+
+**Pinout**
+
+| Pin  | Direction | Position |
+|------|-----------|----------|
+| `p1` | passive   | @1       |
+| `p2` | passive   | @2       |
+
+**Footprints**
+
+| Package | Description          |
+|---------|----------------------|
+| 0603    | Default, 0.6x0.3 mm |
+| 0402    | Compact              |
+| 0805    | Standard             |
+
+**Usage Example**
+
+```
+use std::passive::FerriteBead
+use std::power::{VCC, GND}
+
+module emi_filter {
+    instances {
+        FB1: FerriteBead(impedance: 600)
+        PWR: VCC
+        GND0: GND
+    }
+    connections {
+        PWR.pin -- FB1.p1
+        FB1.p2 -- GND0.pin
+    }
+}
+```
+
+---
+
+### Potentiometer
+
+```
+part Potentiometer {
+    params {
+        value: Ohm = 10k
+    }
+    pins {
+        p1: passive @1
+        p2: passive @2
+        wiper: passive @3
+    }
+    symbol: potentiometer
+    footprints {
+        default: "3386P"
+        alternatives: ["3296W", "RK09L"]
+    }
+}
+```
+
+**Pinout**
+
+| Pin     | Direction | Position | Description             |
+|---------|-----------|----------|-------------------------|
+| `p1`    | passive   | @1       | Resistive terminal 1    |
+| `p2`    | passive   | @2       | Resistive terminal 2    |
+| `wiper` | passive   | @3       | Wiper (variable tap)    |
+
+**Footprints**
+
+| Package | Description          |
+|---------|----------------------|
+| 3386P   | Default, trimmer pot |
+| 3296W   | Precision trimmer    |
+| RK09L   | Panel-mount          |
+
+**Usage Example**
+
+```
+use std::passive::Potentiometer
+
+module volume_control {
+    instances {
+        POT1: Potentiometer(value: 10k)
+    }
+    connections {
+        POT1.wiper -- output_net
+    }
+}
+```
+
+---
+
+### Transformer
+
+```
+part Transformer {
+    params {
+        ratio: Float = 1.0
+    }
+    pins {
+        pri1: passive @1
+        pri2: passive @2
+        sec1: passive @3
+        sec2: passive @4
+    }
+    symbol: transformer
+    footprints {
+        default: "EE16"
+        alternatives: ["EE13", "EE19"]
+    }
+}
+```
+
+**Pinout**
+
+| Pin    | Direction | Position | Description       |
+|--------|-----------|----------|-------------------|
+| `pri1` | passive   | @1       | Primary winding 1 |
+| `pri2` | passive   | @2       | Primary winding 2 |
+| `sec1` | passive   | @3       | Secondary winding 1 |
+| `sec2` | passive   | @4       | Secondary winding 2 |
+
+**Footprints**
+
+| Package | Description          |
+|---------|----------------------|
+| EE16    | Default, EE16 core   |
+| EE13    | Compact              |
+| EE19    | Medium               |
+
+**Usage Example**
+
+```
+use std::passive::Transformer
+
+module isolation_tx {
+    instances {
+        T1: Transformer(ratio: 1.0)
+    }
+    connections {
+        T1.pri1 -- vin_pos
+        T1.pri2 -- vin_neg
+        T1.sec1 -- vout_pos
+        T1.sec2 -- vout_neg
+    }
+}
+```
+
+---
+
+### Battery
+
+```
+part Battery {
+    params {
+        voltage: Volt = 1.5
+    }
+    pins {
+        plus: passive @1
+        minus: passive @2
+    }
+    symbol: battery
+    footprints {
+        default: "CR2032"
+        alternatives: ["AA", "AAA"]
+    }
+}
+```
+
+**Pinout**
+
+| Pin     | Direction | Position | Description  |
+|---------|-----------|----------|--------------|
+| `plus`  | passive   | @1       | Positive (+) |
+| `minus` | passive   | @2       | Negative (−) |
+
+**Footprints**
+
+| Package | Description          |
+|---------|----------------------|
+| CR2032  | Default, coin cell   |
+| AA      | AA cell              |
+| AAA     | AAA cell             |
+
+**Usage Example**
+
+```
+use std::passive::Battery
+use std::power::GND
+
+module battery_supply {
+    instances {
+        BAT1: Battery(voltage: 3.0)
+        GND0: GND
+    }
+    connections {
+        BAT1.minus -- GND0.pin
     }
 }
 ```
@@ -844,9 +1216,16 @@ module power_example {
 
 | Part         | Import Path                    | Parameters           | Pins | Symbol            |
 |--------------|--------------------------------|----------------------|------|-------------------|
-| Resistor     | `std::passive::Resistor`       | `value: Ohm = 10k`  | 2    | `resistor`        |
-| Capacitor    | `std::passive::Capacitor`      | `value: Farad = 100n`| 2   | `capacitor`       |
-| Inductor     | `std::passive::Inductor`       | `value: Henry = 10u` | 2   | `inductor`        |
+| Resistor     | `std::passive::Resistor`       | `value: Ohm = 10k`    | 2    | `resistor`            |
+| Capacitor    | `std::passive::Capacitor`      | `value: Farad = 100n` | 2    | `capacitor`           |
+| Inductor     | `std::passive::Inductor`       | `value: Henry = 10u`  | 2    | `inductor`            |
+| ResistorV    | `std::passive::ResistorV`      | `value: Ohm = 10k`    | 2    | `resistor_vertical`   |
+| CapacitorP   | `std::passive::CapacitorP`     | `value: Farad = 47u`  | 2    | `capacitor_polarized` |
+| Fuse         | `std::passive::Fuse`           | `rating: Ampere = 1`  | 2    | `fuse`                |
+| FerriteBead  | `std::passive::FerriteBead`    | `impedance: Ohm = 60` | 2    | `ferrite_bead`        |
+| Potentiometer| `std::passive::Potentiometer`  | `value: Ohm = 10k`    | 3    | `potentiometer`       |
+| Transformer  | `std::passive::Transformer`    | `ratio: Float = 1.0`  | 4    | `transformer`         |
+| Battery      | `std::passive::Battery`        | `voltage: Volt = 1.5` | 2    | `battery`             |
 | Diode        | `std::semiconductor::Diode`    | --                   | 2    | `diode`           |
 | LED          | `std::semiconductor::LED`      | --                   | 2    | `led`             |
 | Zener        | `std::semiconductor::Zener`    | `voltage: Volt = 3.3`| 2   | `zener`           |
