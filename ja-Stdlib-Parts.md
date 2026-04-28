@@ -4,7 +4,7 @@
 
 ## 概要
 
-AELM 標準ライブラリ (`stdlib/`) は、5つのカテゴリファイルに分類された35個の再利用可能な電子部品定義を提供します。受動部品、半導体、IC、コネクタ、電源・グラウンドシンボルを網羅しており、一般的な回路記述に必要な部品が揃っています。
+AELM 標準ライブラリ (`stdlib/`) は、5つのカテゴリファイルに分類された42個の再利用可能な電子部品定義を提供します。受動部品、半導体、IC、コネクタ、電源・グラウンドシンボルを網羅しており、一般的な回路記述に必要な部品が揃っています。
 
 > **パーツとビルトインシンボルの違い** — stdlib の各パーツは、形状として [ビルトインシンボル](ja-Stdlib-Symbols) を選び、その上にピン名・フットプリント・メタデータといった電気的契約を重ねた薄いラッパーに過ぎない。たとえば stdlib の `Resistor` はビルトイン `resistor` シンボルを使い、`p1`/`p2` を passive ピンとして宣言しているだけ。`use std::passive::Resistor` を書かずに、自分で `part` を定義して同じビルトインを参照することもできる（ビルトインは `use` 文なしで常に利用可能）。stdlib のパーツは、この定型的な宣言を書き直さずに済ませるための共通化である。
 
@@ -1389,6 +1389,41 @@ module lm7805 {
 
 ## コネクタ (`connector.alib`)
 
+### Connector1 (1ピンコネクタ)
+
+```
+part Connector1 {
+    pins {
+        pin_1: passive @1
+    }
+    symbol: connector(count: 1)
+    footprints {
+        default: "PinHeader_1x01_P2.54mm"
+        alternatives: ["TestPoint_Pad_1.0x1.0mm"]
+    }
+}
+```
+
+**ピン配置**
+
+| ピン    | 方向    | 位置 |
+|---------|---------|------|
+| `pin_1` | passive | @1   |
+
+**使用例**
+
+```
+use std::connector::Connector1
+
+module test_point_demo {
+    instances {
+        TP1: Connector1 place: (0, 0)
+    }
+}
+```
+
+---
+
 ### Connector2 (2ピンコネクタ)
 
 ```
@@ -1429,6 +1464,32 @@ module power_input {
     }
 }
 ```
+
+---
+
+### Connector3 (3ピンコネクタ)
+
+```
+part Connector3 {
+    pins {
+        pin_1: passive @1
+        pin_2: passive @2
+        pin_3: passive @3
+    }
+    symbol: connector(count: 3)
+    footprints {
+        default: "PinHeader_1x03_P2.54mm"
+    }
+}
+```
+
+**ピン配置**
+
+| ピン    | 方向    | 位置 |
+|---------|---------|------|
+| `pin_1` | passive | @1   |
+| `pin_2` | passive | @2   |
+| `pin_3` | passive | @3   |
 
 ---
 
@@ -1475,6 +1536,106 @@ module sensor_header {
     }
 }
 ```
+
+---
+
+### Connector5 (5ピンコネクタ)
+
+```
+part Connector5 {
+    pins {
+        pin_1: passive @1  pin_2: passive @2  pin_3: passive @3
+        pin_4: passive @4  pin_5: passive @5
+    }
+    symbol: connector(count: 5)
+    footprints { default: "PinHeader_1x05_P2.54mm" }
+}
+```
+
+| ピン    | 方向    | 位置 |
+|---------|---------|------|
+| `pin_1`…`pin_5` | passive | @1…@5 |
+
+---
+
+### Connector6 (6ピンコネクタ)
+
+```
+part Connector6 {
+    pins {
+        pin_1: passive @1  pin_2: passive @2  pin_3: passive @3
+        pin_4: passive @4  pin_5: passive @5  pin_6: passive @6
+    }
+    symbol: connector(count: 6)
+    footprints { default: "PinHeader_1x06_P2.54mm" }
+}
+```
+
+| ピン    | 方向    | 位置 |
+|---------|---------|------|
+| `pin_1`…`pin_6` | passive | @1…@6 |
+
+---
+
+### Connector8 (8ピンコネクタ)
+
+```
+part Connector8 {
+    pins {
+        pin_1: passive @1  pin_2: passive @2  pin_3: passive @3
+        pin_4: passive @4  pin_5: passive @5  pin_6: passive @6
+        pin_7: passive @7  pin_8: passive @8
+    }
+    symbol: connector(count: 8)
+    footprints { default: "PinHeader_1x08_P2.54mm" }
+}
+```
+
+| ピン    | 方向    | 位置 |
+|---------|---------|------|
+| `pin_1`…`pin_8` | passive | @1…@8 |
+
+---
+
+### Connector10 (10ピンコネクタ)
+
+```
+part Connector10 {
+    pins {
+        pin_1: passive @1  pin_2: passive @2  pin_3: passive @3
+        pin_4: passive @4  pin_5: passive @5  pin_6: passive @6
+        pin_7: passive @7  pin_8: passive @8  pin_9: passive @9
+        pin_10: passive @10
+    }
+    symbol: connector(count: 10)
+    footprints { default: "PinHeader_1x10_P2.54mm" }
+}
+```
+
+| ピン    | 方向    | 位置 |
+|---------|---------|------|
+| `pin_1`…`pin_10` | passive | @1…@10 |
+
+---
+
+### Connector12 (12ピンコネクタ)
+
+```
+part Connector12 {
+    pins {
+        pin_1: passive @1  pin_2: passive @2  pin_3: passive @3
+        pin_4: passive @4  pin_5: passive @5  pin_6: passive @6
+        pin_7: passive @7  pin_8: passive @8  pin_9: passive @9
+        pin_10: passive @10  pin_11: passive @11  pin_12: passive @12
+    }
+    symbol: connector(count: 12)
+    footprints { default: "PinHeader_1x12_P2.54mm" }
+}
+```
+
+| ピン    | 方向    | 位置 |
+|---------|---------|------|
+| `pin_1`…`pin_12` | passive | @1…@12 |
 
 ---
 
@@ -1549,8 +1710,15 @@ module power_example {
 | PMOS         | `std::semiconductor::PMOS`     | --                    | 3      | `transistor_pmos` |
 | OpAmp        | `std::ic::OpAmp`               | --                    | 5      | `op_amp`          |
 | LM358        | `std::ic::LM358`               | units A/B             | 8      | `op_amp` (×2)     |
+| Connector1   | `std::connector::Connector1`   | --                    | 1      | `connector(1)`    |
 | Connector2   | `std::connector::Connector2`   | --                    | 2      | `connector(2)`    |
+| Connector3   | `std::connector::Connector3`   | --                    | 3      | `connector(3)`    |
 | Connector4   | `std::connector::Connector4`   | --                    | 4      | `connector(4)`    |
+| Connector5   | `std::connector::Connector5`   | --                    | 5      | `connector(5)`    |
+| Connector6   | `std::connector::Connector6`   | --                    | 6      | `connector(6)`    |
+| Connector8   | `std::connector::Connector8`   | --                    | 8      | `connector(8)`    |
+| Connector10  | `std::connector::Connector10`  | --                    | 10     | `connector(10)`   |
+| Connector12  | `std::connector::Connector12`  | --                    | 12     | `connector(12)`   |
 | VCC          | `std::power::VCC`              | --                    | 1      | `power_flag`      |
 | VDD          | `std::power::VDD`              | --                    | 1      | `power_flag`      |
 | POWER        | `std::power::POWER`            | --                    | 1      | `power_arrow`     |

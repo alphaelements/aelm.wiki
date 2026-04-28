@@ -4,7 +4,7 @@
 
 ## Overview
 
-The AELM standard library (`stdlib/`) provides 35 reusable electronic component definitions across 5 category files. These parts cover passive components, semiconductors, ICs, connectors, and power/ground symbols -- everything needed to describe common circuits.
+The AELM standard library (`stdlib/`) provides 42 reusable electronic component definitions across 5 category files. These parts cover passive components, semiconductors, ICs, connectors, and power/ground symbols -- everything needed to describe common circuits.
 
 > **Parts vs. built-in symbols** — each stdlib part picks a [built-in symbol](en-Stdlib-Symbols) for its shape and adds the electrical contract on top (pin names, footprints, metadata). For example `stdlib`'s `Resistor` uses the built-in `resistor` symbol and declares `p1`/`p2` as passive pins. You can skip `use std::passive::Resistor` entirely and define your own `part` referencing the same built-in — built-ins are always available without a `use` statement. `stdlib` parts exist so you don't have to re-type those boilerplate declarations.
 
@@ -1389,6 +1389,41 @@ module lm7805 {
 
 ## Connectors (`connector.alib`)
 
+### Connector1
+
+```
+part Connector1 {
+    pins {
+        pin_1: passive @1
+    }
+    symbol: connector(count: 1)
+    footprints {
+        default: "PinHeader_1x01_P2.54mm"
+        alternatives: ["TestPoint_Pad_1.0x1.0mm"]
+    }
+}
+```
+
+**Pinout**
+
+| Pin     | Direction | Position |
+|---------|-----------|----------|
+| `pin_1` | passive   | @1       |
+
+**Usage Example**
+
+```
+use std::connector::Connector1
+
+module test_point_demo {
+    instances {
+        TP1: Connector1 place: (0, 0)
+    }
+}
+```
+
+---
+
 ### Connector2
 
 ```
@@ -1429,6 +1464,26 @@ module power_input {
     }
 }
 ```
+
+---
+
+### Connector3
+
+```
+part Connector3 {
+    pins {
+        pin_1: passive @1
+        pin_2: passive @2
+        pin_3: passive @3
+    }
+    symbol: connector(count: 3)
+    footprints { default: "PinHeader_1x03_P2.54mm" }
+}
+```
+
+| Pin     | Direction | Position |
+|---------|-----------|----------|
+| `pin_1`…`pin_3` | passive | @1…@3 |
 
 ---
 
@@ -1475,6 +1530,106 @@ module sensor_header {
     }
 }
 ```
+
+---
+
+### Connector5
+
+```
+part Connector5 {
+    pins {
+        pin_1: passive @1  pin_2: passive @2  pin_3: passive @3
+        pin_4: passive @4  pin_5: passive @5
+    }
+    symbol: connector(count: 5)
+    footprints { default: "PinHeader_1x05_P2.54mm" }
+}
+```
+
+| Pin     | Direction | Position |
+|---------|-----------|----------|
+| `pin_1`…`pin_5` | passive | @1…@5 |
+
+---
+
+### Connector6
+
+```
+part Connector6 {
+    pins {
+        pin_1: passive @1  pin_2: passive @2  pin_3: passive @3
+        pin_4: passive @4  pin_5: passive @5  pin_6: passive @6
+    }
+    symbol: connector(count: 6)
+    footprints { default: "PinHeader_1x06_P2.54mm" }
+}
+```
+
+| Pin     | Direction | Position |
+|---------|-----------|----------|
+| `pin_1`…`pin_6` | passive | @1…@6 |
+
+---
+
+### Connector8
+
+```
+part Connector8 {
+    pins {
+        pin_1: passive @1  pin_2: passive @2  pin_3: passive @3
+        pin_4: passive @4  pin_5: passive @5  pin_6: passive @6
+        pin_7: passive @7  pin_8: passive @8
+    }
+    symbol: connector(count: 8)
+    footprints { default: "PinHeader_1x08_P2.54mm" }
+}
+```
+
+| Pin     | Direction | Position |
+|---------|-----------|----------|
+| `pin_1`…`pin_8` | passive | @1…@8 |
+
+---
+
+### Connector10
+
+```
+part Connector10 {
+    pins {
+        pin_1: passive @1  pin_2: passive @2  pin_3: passive @3
+        pin_4: passive @4  pin_5: passive @5  pin_6: passive @6
+        pin_7: passive @7  pin_8: passive @8  pin_9: passive @9
+        pin_10: passive @10
+    }
+    symbol: connector(count: 10)
+    footprints { default: "PinHeader_1x10_P2.54mm" }
+}
+```
+
+| Pin     | Direction | Position |
+|---------|-----------|----------|
+| `pin_1`…`pin_10` | passive | @1…@10 |
+
+---
+
+### Connector12
+
+```
+part Connector12 {
+    pins {
+        pin_1: passive @1  pin_2: passive @2  pin_3: passive @3
+        pin_4: passive @4  pin_5: passive @5  pin_6: passive @6
+        pin_7: passive @7  pin_8: passive @8  pin_9: passive @9
+        pin_10: passive @10  pin_11: passive @11  pin_12: passive @12
+    }
+    symbol: connector(count: 12)
+    footprints { default: "PinHeader_1x12_P2.54mm" }
+}
+```
+
+| Pin     | Direction | Position |
+|---------|-----------|----------|
+| `pin_1`…`pin_12` | passive | @1…@12 |
 
 ---
 
@@ -1549,8 +1704,15 @@ module power_example {
 | OpAmp        | `std::ic::OpAmp`               | --                   | 5    | `op_amp`          |
 | LM358        | `std::ic::LM358`               | units A/B            | 8    | `op_amp` (×2)     |
 | Regulator3Pin| `std::ic::Regulator3Pin`       | `output_voltage: Volt = 5.0` | 3 | `regulator_3pin` |
+| Connector1   | `std::connector::Connector1`   | --                   | 1    | `connector(1)`    |
 | Connector2   | `std::connector::Connector2`   | --                   | 2    | `connector(2)`    |
+| Connector3   | `std::connector::Connector3`   | --                   | 3    | `connector(3)`    |
 | Connector4   | `std::connector::Connector4`   | --                   | 4    | `connector(4)`    |
+| Connector5   | `std::connector::Connector5`   | --                   | 5    | `connector(5)`    |
+| Connector6   | `std::connector::Connector6`   | --                   | 6    | `connector(6)`    |
+| Connector8   | `std::connector::Connector8`   | --                   | 8    | `connector(8)`    |
+| Connector10  | `std::connector::Connector10`  | --                   | 10   | `connector(10)`   |
+| Connector12  | `std::connector::Connector12`  | --                   | 12   | `connector(12)`   |
 | VCC          | `std::power::VCC`              | --                   | 1    | `power_flag`      |
 | VDD          | `std::power::VDD`              | --                   | 1    | `power_flag`      |
 | POWER        | `std::power::POWER`            | --                   | 1    | `power_arrow`     |
