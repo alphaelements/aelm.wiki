@@ -4,7 +4,7 @@
 
 ## Overview
 
-The AELM standard library (`stdlib/`) provides 42 reusable electronic component definitions across 5 category files. These parts cover passive components, semiconductors, ICs, connectors, and power/ground symbols -- everything needed to describe common circuits.
+The AELM standard library (`stdlib/`) provides reusable electronic component definitions across category files covering passive components, semiconductors, ICs, connectors, and power/ground symbols — everything needed to describe common circuits.
 
 > **Parts vs. built-in symbols** — each stdlib part picks a [built-in symbol](en-Stdlib-Symbols) for its shape and adds the electrical contract on top (pin names, footprints, metadata). For example `stdlib`'s `Resistor` uses the built-in `resistor` symbol and declares `p1`/`p2` as passive pins. You can skip `use std::passive::Resistor` entirely and define your own `part` referencing the same built-in — built-ins are always available without a `use` statement. `stdlib` parts exist so you don't have to re-type those boilerplate declarations.
 
@@ -577,6 +577,65 @@ module battery_supply {
     }
 }
 ```
+
+---
+
+### VoltageSourceDC
+
+Ideal DC voltage source for simulation.
+
+```
+part VoltageSourceDC {
+    params { voltage: Volt = 5.0 }
+    pins { p1: passive @1   p2: passive @2 }
+    symbol: voltage_source_dc
+}
+```
+
+| Pin  | Direction | Description |
+|------|-----------|-------------|
+| `p1` | passive   | Positive (+) |
+| `p2` | passive   | Negative (−) |
+
+### VoltageSourceAC
+
+Ideal AC voltage source for simulation.
+
+```
+part VoltageSourceAC {
+    params { voltage: Volt = 5.0   frequency: Hertz = 60 }
+    pins { p1: passive @1   p2: passive @2 }
+    symbol: voltage_source_ac
+}
+```
+
+### CurrentSourceDC
+
+Ideal DC current source for simulation.
+
+```
+part CurrentSourceDC {
+    params { current: Ampere = 1 }
+    pins { p1: passive @1   p2: passive @2 }
+    symbol: current_source_dc
+}
+```
+
+### CurrentSourceAC
+
+Ideal AC current source for simulation.
+
+```
+part CurrentSourceAC {
+    params { current: Ampere = 1   frequency: Hertz = 60 }
+    pins { p1: passive @1   p2: passive @2 }
+    symbol: current_source_ac
+}
+```
+
+> For SPICE-style dependent sources (VCVS, VCCS, CCVS, CCCS), see the
+> [Independent and Dependent Sources](#independent-and-dependent-sources-158----stdlibpartssourcesalib)
+> section which uses `sources.alib`.
 
 ---
 
@@ -1387,6 +1446,172 @@ module lm7805 {
 
 ---
 
+### OpAmpSignal — Op-Amp Signal Unit
+
+Abstract op-amp symbol (triangle, no supply pins). Use standalone for block
+diagrams or as the signal unit inside a multi-unit part definition.
+
+```
+part OpAmpSignal {
+    pins {
+        INP: input @1
+        INM: input @2
+        OUT: output @3
+    }
+    symbol: op_amp_signal
+    footprints { default: "Virtual" }
+}
+```
+
+| Pin   | Direction | Description          |
+|-------|-----------|----------------------|
+| `INP` | input     | Non-inverting (+)    |
+| `INM` | input     | Inverting (−)        |
+| `OUT` | output    | Output               |
+
+---
+
+### OpAmpPower — Op-Amp Supply Unit
+
+Supply-rail block that pairs with `OpAmpSignal` in split multi-unit parts.
+
+```
+part OpAmpPower {
+    pins {
+        VCC: power @1
+        VEE: power @2
+    }
+    symbol: op_amp_power
+    footprints { default: "Virtual" }
+}
+```
+
+| Pin   | Direction | Description     |
+|-------|-----------|-----------------|
+| `VCC` | power     | Positive supply |
+| `VEE` | power     | Negative supply |
+
+---
+
+### Timer555 — 555 Timer IC
+
+NE555 / LM555 astable and monostable timer. Uses the generic `ic(4,4)` symbol.
+
+```
+part Timer555 {
+    pins {
+        gnd: ground @1    trig: input @2
+        out: output @3    rst: input @4
+        ctrl: input @5    thr: input @6
+        dis: passive @7   vcc: power @8
+    }
+    symbol: ic(left: 4, right: 4)
+    footprints { default: "DIP-8" }
+}
+```
+
+| Pin    | Direction | Description           |
+|--------|-----------|-----------------------|
+| `gnd`  | ground    | Ground (pin 1)        |
+| `trig` | input     | Trigger               |
+| `out`  | output    | Output                |
+| `rst`  | input     | Reset (active-low)    |
+| `ctrl` | input     | Control voltage       |
+| `thr`  | input     | Threshold             |
+| `dis`  | passive   | Discharge             |
+| `vcc`  | power     | Supply (4.5–16 V)     |
+
+---
+
+### Logic74HC00 — Quad 2-Input NAND Gate
+
+74HC00 with four independent NAND gates. Uses `ic(7,7)` symbol.
+
+```
+part Logic74HC00 {
+    pins {
+        a1: input @1   b1: input @2   y1: output @3
+        a2: input @4   b2: input @5   y2: output @6
+        gnd: ground @7
+        y3: output @8  a3: input @9   b3: input @10
+        y4: output @11 a4: input @12  b4: input @13
+        vcc: power @14
+    }
+    symbol: ic(left: 7, right: 7)
+    footprints { default: "DIP-14" }
+}
+```
+
+Gates A–D: pins `a1`/`b1`/`y1`, `a2`/`b2`/`y2`, `a3`/`b3`/`y3`, `a4`/`b4`/`y4`.
+Supply: `vcc` (@14) / `gnd` (@7).
+
+---
+
+### ATmega328P — 8-bit AVR Microcontroller
+
+Arduino Uno MCU. 28-pin DIP or 32-pin TQFP. Uses `ic(14, 14)` symbol.
+
+```
+part ATmega328P {
+    pins {
+        rst: input @1   rxd: input @2   txd: output @3
+        d2: passive @4  d3: passive @5  d4: passive @6
+        vcc: power @7   gnd: ground @8
+        xtal1: passive @9  xtal2: passive @10
+        d5: passive @11 d6: passive @12 d7: passive @13
+        d8: passive @14 d9: passive @15 d10: passive @16
+        d11: passive @17 d12: passive @18 d13: passive @19
+        avcc: power @20 aref: passive @21 agnd: ground @22
+        a0: passive @23 a1: passive @24 a2: passive @25
+        a3: passive @26 a4: passive @27 a5: passive @28
+    }
+    symbol: ic(left: 14, right: 14)
+    footprints { default: "DIP-28" }
+}
+```
+
+Key pins: `vcc`/@7, `gnd`/@8, `avcc`/@20, `agnd`/@22, `rst`/@1, `xtal1`/@9, `xtal2`/@10, digital I/O `d2`–`d13`, analog `a0`–`a5`, USART `rxd`/`txd`.
+
+---
+
+### STM32F103C8 — ARM Cortex-M3 Microcontroller
+
+48-pin LQFP "Blue Pill" MCU. Uses the 4-side `ic(left:12, right:12, top:12, bottom:12)` symbol.
+
+```
+part STM32F103C8 {
+    // 48 pins distributed across all four sides.
+    symbol: ic(left: 12, right: 12, top: 12, bottom: 12)
+    footprints { default: "LQFP-48" }
+}
+```
+
+Left (@1–12): `vbat`, `pc13`–`pc15`, `osc_in`/`osc_out`, `nrst`, `vssa`, `vdda`, `pa0`–`pa2`.
+Bottom (@13–24): `pa3`–`pa7`, `pb0`–`pb2`, `pb10`–`pb11`, `vss_1`, `vdd_1`.
+Right (@25–36): `pb12`–`pb15`, `pa8`–`pa13`, `vss_2`, `vdd_2`.
+Top (@37–48): `pa14`–`pa15`, `pb3`–`pb9`, `boot0`, `vss_3`, `vdd_3`.
+
+---
+
+### RP2350A — Dual-Core ARM/RISC-V Microcontroller
+
+60-pin QFN Raspberry Pi RP2350A. Uses `ic(left:15, right:15, top:15, bottom:15)`.
+
+```
+part RP2350A {
+    // 60 pins distributed across all four sides.
+    symbol: ic(left: 15, right: 15, top: 15, bottom: 15)
+    footprints { default: "QFN-60" }
+}
+```
+
+Left (@1–15): `iovdd_1`, `gp0`–`gp12`.
+Bottom (@16–30): `gp13`–`gp15`, `testen`, `xin`/`xout`, `iovdd_3`, `dvdd_1`, `swclk`, `swd`, `run`, `gp16`–`gp19`.
+Right (@31–45): `gp20`–`gp29`, `adc_avdd`, `vreg_vin`/`vreg_lx`/`vreg_vout`.
+Top (@46–60): `usb_vdd`, `usb_dm`/`usb_dp`, `iovdd_5`, `dvdd_2`, `qspi_sd3`/`qspi_sclk`/`qspi_sd0`–`sd2`, `iovdd_6`, `dvdd_3`.
+
+---
+
 ## Connectors (`connector.alib`)
 
 ### Connector1
@@ -1633,40 +1858,79 @@ part Connector12 {
 
 ---
 
+### Dual-Row Connectors
+
+Dual-row headers use `symbol: connector(left: N, right: N)`. Pins are numbered
+column-by-column: left column top→bottom, then right column top→bottom. The
+`Alt` variants use `numbering: 1` (alternating: odd pins on the left, even pins
+on the right — common for IDC ribbon headers, ISP/SWD connectors).
+
+| Part             | Pins | Symbol                              | Footprint (default)          |
+|------------------|------|-------------------------------------|------------------------------|
+| `Connector2x4`   | 8    | `connector(left: 4, right: 4)`      | `PinHeader_2x04_P2.54mm`     |
+| `Connector2x5`   | 10   | `connector(left: 5, right: 5)`      | `PinHeader_2x05_P2.54mm`     |
+| `Connector2x10`  | 20   | `connector(left: 10, right: 10)`    | `PinHeader_2x10_P2.54mm`     |
+| `Connector2x4Alt`  | 8  | `connector(left: 4, right: 4, numbering: 1)` | `PinHeader_2x04_P2.54mm` |
+| `Connector2x5Alt`  | 10 | `connector(left: 5, right: 5, numbering: 1)` | `PinHeader_2x05_P2.54mm` |
+| `Connector2x10Alt` | 20 | `connector(left: 10, right: 10, numbering: 1)` | `PinHeader_2x10_P2.54mm` |
+
+All pins are named `pin_1`…`pin_N` with `passive` direction.
+
+**Usage Example**
+
+```
+use std::connector::Connector2x5
+
+module isp_header {
+    instances {
+        J1: Connector2x5 place: (0, 0)
+    }
+    connections {
+        J1.pin_1 -- miso_net
+        J1.pin_2 -- vcc_net
+        J1.pin_3 -- sck_net
+        J1.pin_4 -- mosi_net
+        J1.pin_5 -- rst_net
+        J1.pin_6 -- gnd_net
+    }
+}
+```
+
+---
+
 ## Power & Ground Symbols (`power.alib`)
 
-Power and ground symbols are single-pin parts used to label nets with supply or ground connections.
+Power and ground symbols are single-pin parts used to label nets with supply or ground connections. Use `PWR` when the instance name becomes the net label (e.g. `VDD: PWR` creates a `VDD` net). Use `PWRArrow` for an arrow-style power flag. The GND variants differ only in the drawn symbol — all create ground nets.
 
-| Part     | Import Path           | Pin        | Symbol             | Description              |
-|----------|-----------------------|------------|--------------------|--------------------------|
-| `VCC`    | `std::power::VCC`    | `pin: power @1`   | `power_flag`       | Power supply T-bar       |
-| `VDD`    | `std::power::VDD`    | `pin: power @1`   | `power_flag`       | Power supply T-bar       |
-| `POWER`  | `std::power::POWER`  | `pin: power @1`   | `power_arrow`      | Power arrow              |
-| `GND`    | `std::power::GND`    | `pin: passive @1` | `gnd_flag`         | Signal ground (three lines) |
-| `CGND`   | `std::power::CGND`   | `pin: passive @1` | `gnd_triangle`     | Chassis ground (triangle)   |
-| `EGND`   | `std::power::EGND`   | `pin: passive @1` | `gnd_earth`        | Earth ground (hatch lines)  |
-| `PGND`   | `std::power::PGND`   | `pin: passive @1` | `gnd_protective`   | Protective earth (circle + earth) |
+| Part            | Import Path                | Pin               | Symbol             | Description                        |
+|-----------------|----------------------------|-------------------|--------------------|-----------------------------------|
+| `PWR`           | `std::power::PWR`          | `pin: power @1`   | `power_flag`       | Power supply T-bar (name = net)   |
+| `PWRArrow`      | `std::power::PWRArrow`     | `pin: power @1`   | `power_arrow`      | Power arrow (name = net)          |
+| `GND`           | `std::power::GND`          | `pin: power @1`   | `gnd_flag`         | Signal ground (three lines)       |
+| `GNDTriangle`   | `std::power::GNDTriangle`  | `pin: power @1`   | `gnd_triangle`     | Triangle / signal ground          |
+| `GNDEarth`      | `std::power::GNDEarth`     | `pin: power @1`   | `gnd_earth`        | Earth ground (hatch lines)        |
+| `GNDProtective` | `std::power::GNDProtective`| `pin: power @1`   | `gnd_protective`   | Protective earth (circle + cross) |
 
 **Usage Example**
 
 ```
 use std::passive::Capacitor
-use std::power::{VCC, VDD, GND, CGND}
+use std::power::{PWR, PWRArrow, GND, GNDEarth}
 
 module power_example {
     instances {
         C1: Capacitor(value: 100n)
         C2: Capacitor(value: 10u)
-        PWR_A: VCC
-        PWR_D: VDD
+        VCC: PWR          // net named "VCC"
+        VDD: PWRArrow     // net named "VDD" with arrow symbol
         GND0: GND
-        GND1: CGND
+        PE: GNDEarth
     }
     connections {
-        PWR_A.pin -- C1.p1
+        VCC.pin -- C1.p1
         C1.p2 -- GND0.pin
-        PWR_D.pin -- C2.p1
-        C2.p2 -- GND1.pin
+        VDD.pin -- C2.p1
+        C2.p2 -- GND0.pin
     }
 }
 ```
@@ -1704,6 +1968,17 @@ module power_example {
 | OpAmp        | `std::ic::OpAmp`               | --                   | 5    | `op_amp`          |
 | LM358        | `std::ic::LM358`               | units A/B            | 8    | `op_amp` (×2)     |
 | Regulator3Pin| `std::ic::Regulator3Pin`       | `output_voltage: Volt = 5.0` | 3 | `regulator_3pin` |
+| VoltageSourceDC | `std::passive::VoltageSourceDC` | `voltage: Volt = 5.0` | 2 | `voltage_source_dc` |
+| VoltageSourceAC | `std::passive::VoltageSourceAC` | `voltage`, `frequency` | 2 | `voltage_source_ac` |
+| CurrentSourceDC | `std::passive::CurrentSourceDC` | `current: Ampere = 1` | 2 | `current_source_dc` |
+| CurrentSourceAC | `std::passive::CurrentSourceAC` | `current`, `frequency` | 2 | `current_source_ac` |
+| OpAmpSignal  | `std::ic::OpAmpSignal`         | --                   | 3    | `op_amp_signal`   |
+| OpAmpPower   | `std::ic::OpAmpPower`          | --                   | 2    | `op_amp_power`    |
+| Timer555     | `std::ic::Timer555`            | --                   | 8    | `ic(4,4)`         |
+| Logic74HC00  | `std::ic::Logic74HC00`         | --                   | 14   | `ic(7,7)`         |
+| ATmega328P   | `std::ic::ATmega328P`          | --                   | 28   | `ic(14,14)`       |
+| STM32F103C8  | `std::ic::STM32F103C8`         | --                   | 48   | `ic(12,12,12,12)` |
+| RP2350A      | `std::ic::RP2350A`             | --                   | 60   | `ic(15,15,15,15)` |
 | Connector1   | `std::connector::Connector1`   | --                   | 1    | `connector(1)`    |
 | Connector2   | `std::connector::Connector2`   | --                   | 2    | `connector(2)`    |
 | Connector3   | `std::connector::Connector3`   | --                   | 3    | `connector(3)`    |
@@ -1713,13 +1988,18 @@ module power_example {
 | Connector8   | `std::connector::Connector8`   | --                   | 8    | `connector(8)`    |
 | Connector10  | `std::connector::Connector10`  | --                   | 10   | `connector(10)`   |
 | Connector12  | `std::connector::Connector12`  | --                   | 12   | `connector(12)`   |
-| VCC          | `std::power::VCC`              | --                   | 1    | `power_flag`      |
-| VDD          | `std::power::VDD`              | --                   | 1    | `power_flag`      |
-| POWER        | `std::power::POWER`            | --                   | 1    | `power_arrow`     |
+| Connector2x4 | `std::connector::Connector2x4` | --                   | 8    | `connector(l:4,r:4)` |
+| Connector2x5 | `std::connector::Connector2x5` | --                   | 10   | `connector(l:5,r:5)` |
+| Connector2x10| `std::connector::Connector2x10`| --                   | 20   | `connector(l:10,r:10)` |
+| Connector2x4Alt | `std::connector::Connector2x4Alt` | --              | 8    | `connector(l:4,r:4,n:1)` |
+| Connector2x5Alt | `std::connector::Connector2x5Alt` | --              | 10   | `connector(l:5,r:5,n:1)` |
+| Connector2x10Alt| `std::connector::Connector2x10Alt`| --              | 20   | `connector(l:10,r:10,n:1)` |
+| PWR          | `std::power::PWR`              | --                   | 1    | `power_flag`      |
+| PWRArrow     | `std::power::PWRArrow`         | --                   | 1    | `power_arrow`     |
 | GND          | `std::power::GND`              | --                   | 1    | `gnd_flag`        |
-| CGND         | `std::power::CGND`             | --                   | 1    | `gnd_triangle`    |
-| EGND         | `std::power::EGND`             | --                   | 1    | `gnd_earth`       |
-| PGND         | `std::power::PGND`             | --                   | 1    | `gnd_protective`  |
+| GNDTriangle  | `std::power::GNDTriangle`      | --                   | 1    | `gnd_triangle`    |
+| GNDEarth     | `std::power::GNDEarth`         | --                   | 1    | `gnd_earth`       |
+| GNDProtective| `std::power::GNDProtective`    | --                   | 1    | `gnd_protective`  |
 
 ## Phase 4.5 Stdlib Additions
 

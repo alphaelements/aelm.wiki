@@ -580,6 +580,55 @@ module battery_supply {
 
 ---
 
+### VoltageSourceDC — 直流電圧源（シミュレーション用）
+
+```
+part VoltageSourceDC {
+    params { voltage: Volt = 5.0 }
+    pins { p1: passive @1   p2: passive @2 }
+    symbol: voltage_source_dc
+}
+```
+
+| ピン | 方向    | 役割         |
+|------|---------|--------------|
+| `p1` | passive | 正端子 (+)   |
+| `p2` | passive | 負端子 (−)   |
+
+### VoltageSourceAC — 交流電圧源（シミュレーション用）
+
+```
+part VoltageSourceAC {
+    params { voltage: Volt = 5.0   frequency: Hertz = 60 }
+    pins { p1: passive @1   p2: passive @2 }
+    symbol: voltage_source_ac
+}
+```
+
+### CurrentSourceDC — 直流電流源（シミュレーション用）
+
+```
+part CurrentSourceDC {
+    params { current: Ampere = 1 }
+    pins { p1: passive @1   p2: passive @2 }
+    symbol: current_source_dc
+}
+```
+
+### CurrentSourceAC — 交流電流源（シミュレーション用）
+
+```
+part CurrentSourceAC {
+    params { current: Ampere = 1   frequency: Hertz = 60 }
+    pins { p1: passive @1   p2: passive @2 }
+    symbol: current_source_ac
+}
+```
+
+> SPICE スタイルの従属電源 (VCVS, VCCS, CCVS, CCCS) は `sources.alib` を使う [独立・従属電源セクション](#独立従属電源-158----stdlibpartssourcesalib) を参照。
+
+---
+
 ## 半導体部品 (`semiconductor.alib`)
 
 ### Diode (ダイオード)
@@ -1387,6 +1436,168 @@ module lm7805 {
 
 ---
 
+### OpAmpSignal — オペアンプ信号ユニット
+
+電源ピンなしの抽象オペアンプシンボル（三角形）。ブロック図、または多ユニットパーツの信号ユニットとして使用。
+
+```
+part OpAmpSignal {
+    pins {
+        INP: input @1
+        INM: input @2
+        OUT: output @3
+    }
+    symbol: op_amp_signal
+    footprints { default: "Virtual" }
+}
+```
+
+| ピン   | 方向   | 役割                |
+|--------|--------|---------------------|
+| `INP`  | input  | 非反転入力 (+)      |
+| `INM`  | input  | 反転入力 (−)        |
+| `OUT`  | output | 出力                |
+
+---
+
+### OpAmpPower — オペアンプ電源ユニット
+
+`OpAmpSignal` と組み合わせて使う電源レールブロック。
+
+```
+part OpAmpPower {
+    pins {
+        VCC: power @1
+        VEE: power @2
+    }
+    symbol: op_amp_power
+    footprints { default: "Virtual" }
+}
+```
+
+| ピン   | 方向  | 役割         |
+|--------|-------|--------------|
+| `VCC`  | power | 正電源       |
+| `VEE`  | power | 負電源       |
+
+---
+
+### Timer555 — 555 タイマー IC
+
+NE555 / LM555 アスタブル・モノステーブルタイマー。`ic(4,4)` シンボルを使用。
+
+```
+part Timer555 {
+    pins {
+        gnd: ground @1    trig: input @2
+        out: output @3    rst: input @4
+        ctrl: input @5    thr: input @6
+        dis: passive @7   vcc: power @8
+    }
+    symbol: ic(left: 4, right: 4)
+    footprints { default: "DIP-8" }
+}
+```
+
+| ピン   | 方向   | 説明              |
+|--------|--------|-------------------|
+| `gnd`  | ground | グラウンド        |
+| `trig` | input  | トリガー          |
+| `out`  | output | 出力              |
+| `rst`  | input  | リセット（負論理）|
+| `ctrl` | input  | 制御電圧          |
+| `thr`  | input  | スレッショルド    |
+| `dis`  | passive| ディスチャージ    |
+| `vcc`  | power  | 電源 (4.5–16 V)   |
+
+---
+
+### Logic74HC00 — クワッド 2入力 NAND ゲート
+
+74HC00。4 個の独立した NAND ゲートを搭載。`ic(7,7)` シンボルを使用。
+
+```
+part Logic74HC00 {
+    pins {
+        a1: input @1   b1: input @2   y1: output @3
+        a2: input @4   b2: input @5   y2: output @6
+        gnd: ground @7
+        y3: output @8  a3: input @9   b3: input @10
+        y4: output @11 a4: input @12  b4: input @13
+        vcc: power @14
+    }
+    symbol: ic(left: 7, right: 7)
+    footprints { default: "DIP-14" }
+}
+```
+
+ゲート A–D: `a1`/`b1`/`y1`、`a2`/`b2`/`y2`、`a3`/`b3`/`y3`、`a4`/`b4`/`y4`。
+電源: `vcc` (@14) / `gnd` (@7)。
+
+---
+
+### ATmega328P — 8ビット AVR マイコン
+
+Arduino Uno の MCU。28 ピン DIP / 32 ピン TQFP。`ic(14, 14)` シンボルを使用。
+
+```
+part ATmega328P {
+    pins {
+        rst: input @1   rxd: input @2   txd: output @3
+        d2: passive @4  d3: passive @5  d4: passive @6
+        vcc: power @7   gnd: ground @8
+        xtal1: passive @9  xtal2: passive @10
+        d5–d13: passive @11–@19
+        avcc: power @20 aref: passive @21 agnd: ground @22
+        a0–a5: passive @23–@28
+    }
+    symbol: ic(left: 14, right: 14)
+    footprints { default: "DIP-28" }
+}
+```
+
+主要ピン: `vcc`/@7、`gnd`/@8、`avcc`/@20、`agnd`/@22、`rst`/@1、`xtal1`/@9、`xtal2`/@10、デジタル I/O `d2`–`d13`、アナログ `a0`–`a5`、USART `rxd`/`txd`。
+
+---
+
+### STM32F103C8 — ARM Cortex-M3 マイコン
+
+48 ピン LQFP「Blue Pill」MCU。4 辺 `ic(left:12, right:12, top:12, bottom:12)` シンボルを使用。
+
+```
+part STM32F103C8 {
+    // 48 ピンを 4 辺に配置。
+    symbol: ic(left: 12, right: 12, top: 12, bottom: 12)
+    footprints { default: "LQFP-48" }
+}
+```
+
+左 (@1–12): `vbat`、`pc13`–`pc15`、`osc_in`/`osc_out`、`nrst`、`vssa`、`vdda`、`pa0`–`pa2`。
+下 (@13–24): `pa3`–`pa7`、`pb0`–`pb2`、`pb10`–`pb11`、`vss_1`、`vdd_1`。
+右 (@25–36): `pb12`–`pb15`、`pa8`–`pa13`、`vss_2`、`vdd_2`。
+上 (@37–48): `pa14`–`pa15`、`pb3`–`pb9`、`boot0`、`vss_3`、`vdd_3`。
+
+---
+
+### RP2350A — デュアルコア ARM/RISC-V マイコン
+
+60 ピン QFN Raspberry Pi RP2350A。`ic(left:15, right:15, top:15, bottom:15)` シンボルを使用。
+
+```
+part RP2350A {
+    // 60 ピンを 4 辺に配置。
+    symbol: ic(left: 15, right: 15, top: 15, bottom: 15)
+    footprints { default: "QFN-60" }
+}
+```
+
+左 (@1–15): `iovdd_1`、`gp0`–`gp12`。
+下 (@16–30): `gp13`–`gp15`、`testen`、`xin`/`xout`、`iovdd_3`、`dvdd_1`、`swclk`/`swd`/`run`、`gp16`–`gp19`。
+右 (@31–45): `gp20`–`gp29`、`adc_avdd`、`vreg_vin`/`vreg_lx`/`vreg_vout`。
+上 (@46–60): `usb_vdd`、`usb_dm`/`usb_dp`、`iovdd_5`、`dvdd_2`、`qspi_sd3`/`qspi_sclk`/`qspi_sd0`–`sd2`、`iovdd_6`、`dvdd_3`。
+
+---
+
 ## コネクタ (`connector.alib`)
 
 ### Connector1 (1ピンコネクタ)
@@ -1639,40 +1850,56 @@ part Connector12 {
 
 ---
 
+### デュアルロウコネクタ
+
+`symbol: connector(left: N, right: N)` を使う 2 列ヘッダ。ピン番号は左列上→下、次に右列上→下の順。`Alt` バリアントは `numbering: 1`（奇数ピン左・偶数ピン右の交互採番 — IDC リボン / ISP / SWD コネクタ用）。
+
+| パーツ              | ピン | シンボル                              | フットプリント（デフォルト）    |
+|---------------------|------|---------------------------------------|--------------------------------|
+| `Connector2x4`      | 8    | `connector(left: 4, right: 4)`        | `PinHeader_2x04_P2.54mm`       |
+| `Connector2x5`      | 10   | `connector(left: 5, right: 5)`        | `PinHeader_2x05_P2.54mm`       |
+| `Connector2x10`     | 20   | `connector(left: 10, right: 10)`      | `PinHeader_2x10_P2.54mm`       |
+| `Connector2x4Alt`   | 8    | `connector(left: 4, right: 4, numbering: 1)` | `PinHeader_2x04_P2.54mm` |
+| `Connector2x5Alt`   | 10   | `connector(left: 5, right: 5, numbering: 1)` | `PinHeader_2x05_P2.54mm` |
+| `Connector2x10Alt`  | 20   | `connector(left: 10, right: 10, numbering: 1)` | `PinHeader_2x10_P2.54mm` |
+
+全ピンは `pin_1`…`pin_N`、方向は `passive`。
+
+---
+
 ## 電源・グラウンドシンボル (`power.alib`)
 
-電源・グラウンドシンボルは、ネットに電源またはグラウンド接続を示すための単一ピンパーツです。
+電源・グラウンドシンボルは、ネットに電源またはグラウンド接続を示すための単一ピンパーツです。インスタンス名がそのままネット名になります（例: `VDD: PWR` で `VDD` ネットを生成）。
 
-| パーツ   | インポートパス        | ピン             | シンボル           | 説明                              |
-|----------|----------------------|------------------|--------------------|-----------------------------------|
-| `VCC`    | `std::power::VCC`    | `pin: power @1`  | `power_flag`       | 電源シンボル (T字バー)            |
-| `VDD`    | `std::power::VDD`    | `pin: power @1`  | `power_flag`       | 電源シンボル (T字バー)            |
-| `POWER`  | `std::power::POWER`  | `pin: power @1`  | `power_arrow`      | 電源矢印                          |
-| `GND`    | `std::power::GND`    | `pin: passive @1`| `gnd_flag`         | 信号グラウンド (三本線)           |
-| `CGND`   | `std::power::CGND`   | `pin: passive @1`| `gnd_triangle`     | シャーシグラウンド (三角形)       |
-| `EGND`   | `std::power::EGND`   | `pin: passive @1`| `gnd_earth`        | アースグラウンド (ハッチ線)       |
-| `PGND`   | `std::power::PGND`   | `pin: passive @1`| `gnd_protective`   | 保護接地 (円 + アース)            |
+| パーツ           | インポートパス                  | ピン             | シンボル           | 説明                              |
+|------------------|--------------------------------|------------------|--------------------|-----------------------------------|
+| `PWR`            | `std::power::PWR`              | `pin: power @1`  | `power_flag`       | 電源シンボル（名前=ネット名）     |
+| `PWRArrow`       | `std::power::PWRArrow`         | `pin: power @1`  | `power_arrow`      | 矢印スタイルの電源フラグ          |
+| `GND`            | `std::power::GND`              | `pin: power @1`  | `gnd_flag`         | 信号グラウンド（三本線）          |
+| `GNDTriangle`    | `std::power::GNDTriangle`      | `pin: power @1`  | `gnd_triangle`     | 三角形グラウンド                  |
+| `GNDEarth`       | `std::power::GNDEarth`         | `pin: power @1`  | `gnd_earth`        | アースグラウンド（ハッチ線）      |
+| `GNDProtective`  | `std::power::GNDProtective`    | `pin: power @1`  | `gnd_protective`   | 保護接地（円 + クロス）           |
 
 **使用例**
 
 ```
 use std::passive::Capacitor
-use std::power::{VCC, VDD, GND, CGND}
+use std::power::{PWR, PWRArrow, GND, GNDEarth}
 
 module power_example {
     instances {
         C1: Capacitor(value: 100n)
         C2: Capacitor(value: 10u)
-        PWR_A: VCC
-        PWR_D: VDD
+        VCC: PWR          // "VCC" ネットを生成
+        VDD: PWRArrow     // "VDD" ネット（矢印シンボル）
         GND0: GND
-        GND1: CGND
+        PE: GNDEarth
     }
     connections {
-        PWR_A.pin -- C1.p1
+        VCC.pin -- C1.p1
         C1.p2 -- GND0.pin
-        PWR_D.pin -- C2.p1
-        C2.p2 -- GND1.pin
+        VDD.pin -- C2.p1
+        C2.p2 -- GND0.pin
     }
 }
 ```
@@ -1710,6 +1937,17 @@ module power_example {
 | PMOS         | `std::semiconductor::PMOS`     | --                    | 3      | `transistor_pmos` |
 | OpAmp        | `std::ic::OpAmp`               | --                    | 5      | `op_amp`          |
 | LM358        | `std::ic::LM358`               | units A/B             | 8      | `op_amp` (×2)     |
+| VoltageSourceDC | `std::passive::VoltageSourceDC` | `voltage: Volt = 5.0` | 2 | `voltage_source_dc` |
+| VoltageSourceAC | `std::passive::VoltageSourceAC` | `voltage`, `frequency` | 2 | `voltage_source_ac` |
+| CurrentSourceDC | `std::passive::CurrentSourceDC` | `current: Ampere = 1` | 2 | `current_source_dc` |
+| CurrentSourceAC | `std::passive::CurrentSourceAC` | `current`, `frequency` | 2 | `current_source_ac` |
+| OpAmpSignal  | `std::ic::OpAmpSignal`         | --                    | 3      | `op_amp_signal`   |
+| OpAmpPower   | `std::ic::OpAmpPower`          | --                    | 2      | `op_amp_power`    |
+| Timer555     | `std::ic::Timer555`            | --                    | 8      | `ic(4,4)`         |
+| Logic74HC00  | `std::ic::Logic74HC00`         | --                    | 14     | `ic(7,7)`         |
+| ATmega328P   | `std::ic::ATmega328P`          | --                    | 28     | `ic(14,14)`       |
+| STM32F103C8  | `std::ic::STM32F103C8`         | --                    | 48     | `ic(12,12,12,12)` |
+| RP2350A      | `std::ic::RP2350A`             | --                    | 60     | `ic(15,15,15,15)` |
 | Connector1   | `std::connector::Connector1`   | --                    | 1      | `connector(1)`    |
 | Connector2   | `std::connector::Connector2`   | --                    | 2      | `connector(2)`    |
 | Connector3   | `std::connector::Connector3`   | --                    | 3      | `connector(3)`    |
@@ -1719,13 +1957,18 @@ module power_example {
 | Connector8   | `std::connector::Connector8`   | --                    | 8      | `connector(8)`    |
 | Connector10  | `std::connector::Connector10`  | --                    | 10     | `connector(10)`   |
 | Connector12  | `std::connector::Connector12`  | --                    | 12     | `connector(12)`   |
-| VCC          | `std::power::VCC`              | --                    | 1      | `power_flag`      |
-| VDD          | `std::power::VDD`              | --                    | 1      | `power_flag`      |
-| POWER        | `std::power::POWER`            | --                    | 1      | `power_arrow`     |
+| Connector2x4    | `std::connector::Connector2x4`    | --                 | 8      | `connector(l:4,r:4)` |
+| Connector2x5    | `std::connector::Connector2x5`    | --                 | 10     | `connector(l:5,r:5)` |
+| Connector2x10   | `std::connector::Connector2x10`   | --                 | 20     | `connector(l:10,r:10)` |
+| Connector2x4Alt | `std::connector::Connector2x4Alt` | --                 | 8      | `connector(l:4,r:4,n:1)` |
+| Connector2x5Alt | `std::connector::Connector2x5Alt` | --                 | 10     | `connector(l:5,r:5,n:1)` |
+| Connector2x10Alt| `std::connector::Connector2x10Alt`| --                 | 20     | `connector(l:10,r:10,n:1)` |
+| PWR          | `std::power::PWR`              | --                    | 1      | `power_flag`      |
+| PWRArrow     | `std::power::PWRArrow`         | --                    | 1      | `power_arrow`     |
 | GND          | `std::power::GND`              | --                    | 1      | `gnd_flag`        |
-| CGND         | `std::power::CGND`             | --                    | 1      | `gnd_triangle`    |
-| EGND         | `std::power::EGND`             | --                    | 1      | `gnd_earth`       |
-| PGND         | `std::power::PGND`             | --                    | 1      | `gnd_protective`  |
+| GNDTriangle  | `std::power::GNDTriangle`      | --                    | 1      | `gnd_triangle`    |
+| GNDEarth     | `std::power::GNDEarth`         | --                    | 1      | `gnd_earth`       |
+| GNDProtective| `std::power::GNDProtective`    | --                    | 1      | `gnd_protective`  |
 
 ## Phase 4.5 stdlib 追加分
 
