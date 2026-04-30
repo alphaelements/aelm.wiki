@@ -42,6 +42,18 @@ Inside a `symbol` block, built-in templates are suggested:
 
 Inside an `instances` block, all user-defined **part names** and **module names** from the current document are offered as instance type completions.
 
+### `nc:` Pin-Name Completion
+
+When the cursor is inside an `nc: [...]` bracket list, the LSP offers pin names sourced from the instance's part definition:
+
+```
+instances {
+    U1: MCU nc: [<cursor here>]   // → gpio0, gpio1, gpio2, … offered
+}
+```
+
+Typing `nc: ` (with a trailing space, before `[`) additionally offers the `all` keyword as a snippet. Pin names are resolved dynamically from the current document and any imported `.alib` files.
+
 ## 3. Hover Information
 
 Hover over any identifier to see contextual information in a tooltip:

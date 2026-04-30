@@ -290,6 +290,19 @@ instances {
 }
 ```
 
+#### `nc:` -- No-Connect Suppression
+
+Suppress DRC-E001 warnings for pins that are intentionally left unconnected.
+
+```
+instances {
+    U1: MCU nc: [gpio5, gpio6]   // suppress for named pins only
+    ANT1: Antenna nc: all        // suppress for every pin on this instance
+}
+```
+
+`nc: all` suppresses all unconnected-pin warnings for the instance. `nc: [pin1, pin2]` takes a comma-separated list of pin names. The LSP offers pin-name completions inside the brackets when the part definition is in scope.
+
 #### `style { ... }` -- Inline Styles
 
 Apply style properties directly on an instance without using an external `.astyle` file. You can specify colors, line widths, opacity, and more. Inline styles have the highest cascade priority.

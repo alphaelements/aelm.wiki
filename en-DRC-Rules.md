@@ -17,7 +17,7 @@ Error rules indicate definite problems that must be fixed.
 
 | Code | Severity | Description | Trigger |
 |------|----------|-------------|---------|
-| DRC-E001 | Error | Unconnected pin | Pin not connected and not marked `no_connect` |
+| DRC-E001 | Warning | Unconnected pin | Pin not connected and not suppressed with `nc:` |
 | DRC-E002 | Error | Power pin not on power net | Power-type pin not connected to a power net |
 | DRC-E003 | Error | Ground pin not on GND net | Ground-type pin not connected to a ground net |
 | DRC-E004 | Error | Output-to-output conflict | Two output pins connected to the same net |
@@ -69,7 +69,7 @@ All checks are enabled by default. Disabling a category suppresses all rules wit
 
 ### DRC-E001: Unconnected Pin
 
-**Violation** -- Pin `p2` of `R1` is not connected and not marked `no_connect`:
+**Violation** -- Pin `p2` of `R1` is not connected and not suppressed:
 
 ```
 // BAD: pin p2 is unconnected
@@ -83,7 +83,7 @@ module Bad {
 }
 ```
 
-**Fix** -- Connect the pin or mark it explicitly as no-connect:
+**Fix (option 1)** -- Connect the pin:
 
 ```
 // GOOD: all pins connected
@@ -97,6 +97,23 @@ module Good {
     }
 }
 ```
+
+**Fix (option 2)** -- Suppress with the `nc:` hint when a pin is intentionally left unconnected:
+
+```
+// GOOD: nc: suppresses DRC-E001 for specific pins
+module Good {
+    instances {
+        U1: MCU nc: [gpio5, gpio6]   // these two pins intentionally unused
+        ANT1: Antenna nc: all        // all pins suppressed (e.g. pure mechanical part)
+    }
+    connections {
+        // U1.gpio5 and U1.gpio6 do not need to be wired
+    }
+}
+```
+
+`nc: all` suppresses the warning for every pin on the instance. `nc: [pin1, pin2]` targets individual pins by name. The LSP provides pin-name completions inside the brackets.
 
 ### DRC-E004: Output-to-Output Conflict
 
