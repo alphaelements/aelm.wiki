@@ -321,6 +321,30 @@ instances {
 
 The hint applies to every pin on the instance — the cascade is *instance hint > stylesheet `pin_labels:` > template default*. Per-pin visibility is intentionally not yet supported; if you need it, file an issue with your use case.
 
+#### `pins: { canonical: alias, ... }` -- Per-Instance Pin Name Override
+
+Rename pin names on a single instance without authoring a one-off `part`. The most common use case is giving a generic stdlib `Connector4` semantic labels (`vcc`, `gnd`, `tx`, `rx`) instead of `pin_1` … `pin_4`.
+
+```
+instances {
+    J1: Connector4 place: (0, 0) pins: { pin_1: vcc, pin_2: gnd, pin_3: tx, pin_4: rx }
+    J2: Connector8 place: (10, 0) pins: { pin_1: vcc_3v3, pin_2: gnd, pin_3: swdio, pin_4: swclk }
+}
+connections {
+    J1.vcc -> Reg.out      // alias used in connection — resolves to pin_1
+    J1.pin_2 -> Reg.gnd    // canonical name still valid for the same physical pin
+}
+```
+
+Behaviour:
+
+- **Body width** auto-expands from the longest *alias* on connectors and ICs, so the rendered body fits the new labels (e.g. `swdio` is wider than `pin_3`).
+- **SVG labels** display the alias when one is set, the canonical name otherwise.
+- **Connections** accept either form — `J1.vcc` and `J1.pin_1` both resolve to the same physical pin in routing and DRC.
+- **Pad numbers** above the pin stub (`@N`) are unaffected — they always reflect the part's footprint pad numbering.
+
+Order does not matter. Listing the same canonical pin twice keeps only the last entry. Aliases that happen to collide with another canonical pin name on the same part are not currently rejected — the alias wins for connection lookups, so avoid this configuration unless you intentionally want to "swap" pin names.
+
 #### `style { ... }` -- Inline Styles
 
 Apply style properties directly on an instance without using an external `.astyle` file. You can specify colors, line widths, opacity, and more. Inline styles have the highest cascade priority.
