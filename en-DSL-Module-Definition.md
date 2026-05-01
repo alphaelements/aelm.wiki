@@ -303,6 +303,8 @@ instances {
 
 `nc: all` suppresses all unconnected-pin warnings for the instance. `nc: [pin1, pin2]` takes a comma-separated list of pin names. The LSP offers pin-name completions inside the brackets when the part definition is in scope.
 
+The renderer draws a **✗ mark** at the stub tip of every pin covered by `nc:` that has no wire connected. This visual marker makes intentional no-connects immediately visible on the schematic canvas.
+
 #### `style { ... }` -- Inline Styles
 
 Apply style properties directly on an instance without using an external `.astyle` file. You can specify colors, line widths, opacity, and more. Inline styles have the highest cascade priority.
