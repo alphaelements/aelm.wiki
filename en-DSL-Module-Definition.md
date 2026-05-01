@@ -305,6 +305,22 @@ instances {
 
 The renderer draws a **✗ mark** at the stub tip of every pin covered by `nc:` that has no wire connected. This visual marker makes intentional no-connects immediately visible on the schematic canvas.
 
+#### `show_pin_labels:` -- Per-Instance Pin Label Visibility
+
+Force every pin name label on the instance on or off, overriding the symbol template's `show_label` defaults.
+
+```
+instances {
+    J1: Connector8 place: (0, 0)                          // template default (labels visible)
+    J2: Connector8 place: (10, 0) show_pin_labels: false  // hide every pin name
+    GND1: GndFlag place: (5, 5) show_pin_labels: true     // force the hidden gnd_flag label on
+}
+```
+
+`show_pin_labels: false` is most useful for compact connector banks where the generic `pin_1` … `pin_N` text crowds the canvas. `show_pin_labels: true` is the escape hatch for symbols whose template hides labels by default.
+
+The hint applies to every pin on the instance — the cascade is *instance hint > stylesheet `pin_labels:` > template default*. Per-pin visibility is intentionally not yet supported; if you need it, file an issue with your use case.
+
 #### `style { ... }` -- Inline Styles
 
 Apply style properties directly on an instance without using an external `.astyle` file. You can specify colors, line widths, opacity, and more. Inline styles have the highest cascade priority.
