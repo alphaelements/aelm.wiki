@@ -18,8 +18,7 @@ Error rules indicate definite problems that must be fixed.
 | Code | Severity | Description | Trigger |
 |------|----------|-------------|---------|
 | DRC-E001 | Warning | Unconnected pin | Pin not connected and not suppressed with `nc:` |
-| DRC-E002 | Error | Power pin not on power net | Power-type pin not connected to a power net |
-| DRC-E003 | Error | Ground pin not on GND net | Ground-type pin not connected to a ground net |
+| DRC-E002 | Error | Supply pin not connected to any supply net | Supply pin (power or ground type) not connected to any power or ground net |
 | DRC-E004 | Error | Output-to-output conflict | Two output pins connected to the same net |
 | DRC-E005 | Error | Undriven input | Input pin not driven by any output |
 | DRC-E006 | Error | Open collector without pull-up | Open collector pin has no pull-up resistor |
@@ -32,7 +31,7 @@ Warning rules flag conditions that may be intentional but deserve review.
 | Code | Severity | Description | Trigger |
 |------|----------|-------------|---------|
 | DRC-W001 | Warning | Floating bidirectional pin | Bidirectional pin connected but not driven |
-| DRC-W002 | Warning | Power net has no source | Power net declared but no power source connected |
+| DRC-W002 | Warning | Supply net has no supply source | Supply net (power or ground typed) declared but no supply-type pin connected |
 | DRC-W003 | Warning | Open collector advisory | Open collector without explicit pull-up configuration |
 | DRC-W004 | Warning | NoConnect pin has connections | Pin marked `no_connect` but has wires |
 | DRC-W005 | Warning | Case-similar labels | Labels differ only in case (e.g., `vcc` vs `VCC`) |
@@ -56,7 +55,7 @@ DRC behavior is configured in the `.aproj` project file. Each rule category can 
 ```
 drc {
     check_unconnected: true    // DRC-E001
-    check_power: true          // DRC-E002, E003
+    check_power: true          // DRC-E002, W002
     check_type_mismatch: true  // DRC-E004, E005, E006
     check_naming: true         // DRC-E007, DRC-W005
     check_params: true         // DRC-W006
@@ -226,14 +225,29 @@ The following table shows which pin types can legally connect to each other. A c
 | **Output** | OK | X (E004) | OK | OK | -- | -- | X (E004) | X (E004) |
 | **Bidirectional** | OK | OK | OK | OK | -- | -- | OK | OK |
 | **Passive** | OK | OK | OK | OK | OK | OK | OK | OK |
-| **Power** | -- | -- | -- | OK | OK | -- | -- | -- |
-| **Ground** | -- | -- | -- | OK | -- | OK | -- | -- |
+| **Power** | -- | -- | -- | OK | OK | OK | -- | -- |
+| **Ground** | -- | -- | -- | OK | OK | OK | -- | -- |
 | **Open Collector** | OK | X (E004) | OK | OK | -- | -- | OK | -- |
 | **Open Emitter** | OK | X (E004) | OK | OK | -- | -- | -- | OK |
 
 - `OK` = valid connection
 - `X (code)` = DRC error with the indicated code
 - `--` = not applicable or requires explicit net type
+
+> **Power and Ground are both supply types.** A `power`-typed pin may connect to a `ground`-typed net and vice versa without triggering DRC-E002. The `power` vs `ground` distinction is retained only for rendering (glyph selection and bus-rail placement). See [Supply Pin Model](#supply-pin-model) below.
+
+## Supply Pin Model
+
+Pins declared with `power` or `ground` type in a `.alib` part definition are collectively called **supply pins**. At the DRC level, both types are treated identically:
+
+- A supply pin is valid if it connects to **any** supply net, regardless of polarity (`power`-typed or `ground`-typed net both count).
+- Example: an op-amp `vcc: power @4` pin connected to a `GND` labeled net does not trigger DRC-E002. Both `VCC` and `GND` are supply nets.
+- The `power` vs `ground` distinction is retained in the IR solely for **rendering**: `power` pins draw with the VCC-flag glyph and place on the top bus rail; `ground` pins draw with the GND-flag glyph and place on the bottom rail.
+- DRC-E002 fires only when a supply pin has **no connection** to any supply net at all.
+
+This design allows flexible supply schemes (e.g., split-rail op-amps where V− connects to GND) without forcing artificial polarity constraints in the DRC.
+
+---
 
 ## See Also
 
