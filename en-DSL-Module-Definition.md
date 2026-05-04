@@ -416,6 +416,32 @@ nets {
 }
 ```
 
+### Net Names
+
+Net names follow the same rules as identifiers (letter or `_` followed by alphanumeric / `_`), with one extension: a net name may begin with a `+` or `-` so authors can declare supply rails by their schematic-conventional names. The sigil is part of the name and is preserved verbatim through parse, IR, layout, and the rendered label:
+
+```
+nets {
+    +5V:   power            // positive rail
+    +3V3:  power
+    -12V:  power            // negative rail
+    VEE:   power
+    AVDD:  power
+    DGND:  ground
+    AGND:  ground
+}
+```
+
+Net taps reference the net name directly:
+
+```
+instances {
+    V1: net +5V    place: U1.vcc(0, -3)
+    V2: net -12V   place: U1.vee(0, 2)
+    G1: net DGND   place: R1.p1(-2, 0)
+}
+```
+
 Named nets can be referenced in the `connections` block to tie multiple pins to the same logical signal without drawing a direct wire between them:
 
 ```
