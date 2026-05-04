@@ -122,6 +122,55 @@ module PowerDistribution {
 
 Nets are especially useful when many components share a common signal (power rails, buses, clock lines) and writing individual point-to-point connections would be verbose.
 
+## Net Taps — Shared Power / GND Symbols
+
+Schematic convention draws every ground stub as the same `GND` symbol; pre-v0.3.1 AELM forced authors to invent `GND1` / `GND2` / `GND3` instance names so the diagram rendered three separate labels for what is electrically a single net. From v0.3.1 the `<id>: net <NetName>` instance form lets one net declaration carry as many visual flag taps as the schematic needs, all sharing the net name as the on-screen label.
+
+### Declare the net once, with a symbol
+
+```
+nets {
+    GND: ground { symbol: gnd_flag }
+    VCC: power  { symbol: power_flag }
+}
+```
+
+The `symbol:` body chooses which template renders the tap. When omitted, `ground` defaults to `gnd_flag` and `power` defaults to `power_flag`. `label_only: true` is parsed and stored on the IR for a future text-only mode.
+
+### Place taps as instances
+
+```
+instances {
+    R1: Resistor(value: 10k)        place: (0, 0)
+    G1: net GND                     place: R1.p1(-2, 0)
+    G2: net GND                     place: R1.p2(2, 0)
+    V1: net VCC                     place: R1.p1(-2, 4)
+}
+connections {
+    R1.p1 -> G1.pin
+    R1.p2 -> G2.pin
+    V1.pin -> R1.p1
+}
+```
+
+Taps live in the same `instances { }` block as regular parts, so `place:` / `rot:` / `mirror:` / `lock:` / `style { }` / `#G1` astyle selectors all work identically. Each tap exposes a single pin named `pin`. The on-screen label uses the *net name* (`GND`, `VCC`), not the tap's local instance ID.
+
+### Authoring tips
+
+- Connect to taps explicitly with `<id>.pin` (e.g. `Rin.p1 -> G2.pin`); the router treats it as a normal point-to-point wire.
+- The bare-net-name shortcut `Rin.p1 -> GND` continues to work but follows the existing logical-net path (label-style routing). For tapped nets, prefer the explicit form.
+- Tap names should still be unique within the module (`G1`, `G2`, `G3`...) so the editor can stably select / drag / re-style each one.
+
+### DRC
+
+Two warnings flag common authoring mistakes:
+
+| Code | Severity | Trigger |
+|------|----------|---------|
+| `W_NET_TAP_ORPHAN` | Warning | A `<id>: net X` tap that no connection statement references — neither `<id>.pin` nor the bare net name `X` |
+| `W_NET_UNUSED` | Warning | A `nets { X: ... }` declaration with no taps and no connection references |
+| `E_NET_TAP_UNKNOWN_NET` | Error | A `<id>: net X` tap whose `X` is not declared in the module's `nets {}` block |
+
 ## Bulk Connections (`[]`)
 
 Bulk connections wire the same pin across multiple instances to a single target. This is ideal for power distribution where many ICs share the same supply pin.

@@ -55,6 +55,9 @@ toolchain リリース（および該当する場合は廃止予告 / 削除さ�
 | マルチユニット IC (`ic(left, right)` + per-unit override) | `0.2.0` | — | — | [DSL モジュール定義](ja-DSL-Module-Definition) |
 | インライン `style {}` ブロック | `0.2.0` | — | — | [スタイルリファレンス](ja-Style-Reference) |
 | `# aelm-version: <semver>` ファイルヘッダー | `0.2.1` | — | — | [互換性マトリクス](ja-Compatibility) |
+| コネクタピンオーバーライド（インスタンス単位 `pins: { canonical: alias }`） | `0.3.1` | — | — | [DSL モジュール定義](ja-DSL-Module-Definition) |
+| インスタンス単位 `show_pin_labels: bool` | `0.3.1` | — | — | [DSL モジュール定義](ja-DSL-Module-Definition) |
+| ネットタップ（`<id>: net <NetName>`）と `nets { N: type { symbol: ... } }` | `0.3.1` | — | — | [DSL Connections — ネットタップ](ja-DSL-Connections) |
 
 ### ビルトインシンボル
 

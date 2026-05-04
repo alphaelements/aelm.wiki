@@ -639,6 +639,14 @@ Power and ground flags are special single-pin symbols used to label power nets. 
 
 ### Power Symbols
 
+> :bulb: **From v0.3.1** the recommended way to drop multiple power / GND
+> markers across a schematic is via the `<id>: net <NetName>` *net-tap*
+> form (see [DSL Connections — Net Taps](DSL-Connections#net-taps--shared-power--gnd-symbols)).
+> Power-symbol parts (`PWR`, `GND`, `GNDTriangle`, ...) shipped in
+> `power.alib` continue to work, but each tap on a single declared net
+> renders the *net name* on the schematic instead of the local instance
+> ID — eliminating the `GND1` / `GND2` / `GND3` label pollution.
+
 #### `power_flag`
 
 T-bar power symbol with pin at the bottom.

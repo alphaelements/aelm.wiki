@@ -55,6 +55,9 @@ The columns:
 | Multi-unit IC (`ic(left, right)` with per-unit overrides) | `0.2.0` | — | — | [DSL Module Definition](en-DSL-Module-Definition) |
 | Inline `style {}` blocks on instances | `0.2.0` | — | — | [Style Reference](en-Style-Reference) |
 | `# aelm-version: <semver>` file header | `0.2.1` | — | — | [Compatibility Matrix](en-Compatibility) |
+| Connector pin overrides (per-instance `pins: { canonical: alias }`) | `0.3.1` | — | — | [DSL Module Definition](en-DSL-Module-Definition) |
+| Per-instance `show_pin_labels: bool` | `0.3.1` | — | — | [DSL Module Definition](en-DSL-Module-Definition) |
+| Net taps (`<id>: net <NetName>`) + `nets { N: type { symbol: ... } }` | `0.3.1` | — | — | [DSL Connections — Net Taps](en-DSL-Connections#net-taps--shared-power--gnd-symbols) |
 
 ### Built-in symbols
 
