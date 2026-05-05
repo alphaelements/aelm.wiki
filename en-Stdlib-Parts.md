@@ -2101,6 +2101,29 @@ part TestPoint {
 |-----|-----------|-------------|
 | `pin` | passive | Probe access |
 
+#### `DMM`
+
+Front-panel digital multimeter — rectangular instrument body with an
+LCD readout. Two probe jacks (`hi` / `lo`) labelled `+` and `−` next
+to the pins, so the polarity reads at a glance. Use this when a tip
+or example schematic should look like a real bench-top instrument
+rather than the textbook circle-with-V `Voltmeter`.
+
+```
+part DMM {
+    pins {
+        hi: passive @1
+        lo: passive @2
+    }
+    symbol: dmm
+}
+```
+
+| Pin | Direction | Description                |
+|-----|-----------|----------------------------|
+| `hi`| passive   | Signal probe (`+` jack)    |
+| `lo`| passive   | Common probe (`−` jack)    |
+
 
 ### Independent and Dependent Sources (#157) — `stdlib/parts/sources.alib`
 

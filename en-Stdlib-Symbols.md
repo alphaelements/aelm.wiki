@@ -989,6 +989,15 @@ Single filled dot indicating a measurement-access point on the board.
 |-----|----------|-------------|
 | `probe` | Down | Test access |
 
+#### `dmm`
+
+Front-panel rectangular digital multimeter with an LCD readout. Distinct from the textbook circle-with-V `voltmeter` so tutorial schematics can show "real bench-top instrument" instead of "ideal voltmeter". Two probe jacks on the bottom edge, labelled `+` and `−` next to the pins so the polarity reads at a glance.
+
+| Pin | Position    | Description                |
+|-----|-------------|----------------------------|
+| `hi`| Bottom-left (+ jack) | Signal probe (V / Ω)       |
+| `lo`| Bottom-right (− jack)| Common probe (COM / GND)   |
+
 
 ### 13.2 Independent Sources (#157)
 
