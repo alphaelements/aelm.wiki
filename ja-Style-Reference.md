@@ -84,6 +84,7 @@ NPN {
 | `net_label` | ネットラベルテキスト |
 | `pin` | ピンスタブとピンテキスト |
 | `error` | DRC エラーマーカー |
+| `note` | 自由配置のテキスト注釈（`notes { N1: note "..." }`）。エンジン側の `font_size` / `font_color` デフォルトと note 個別の inline `style { ... }` の中間にカスケード。 |
 
 ## カスケード順序
 
@@ -209,10 +210,40 @@ module Board {
 | `sub_color` | 色 | `grid` | グリッド分割線の色 |
 | `width` | 長さ | `wire`, `bus` | 線幅 |
 | `visible` | 真偽値 | `grid`, `wire`, `bus`, `pin`, `text`, `net_label` | 表示/非表示の切り替え |
-| `font_size` | 長さ | `text`, `net_label`, `pin` | テキストサイズ |
-| `font_color` | 色 | `text`, `net_label`, `pin` | テキスト色 |
+| `font_size` | 長さ | `text`, `net_label`, `pin`, `note` | テキストサイズ |
+| `font_color` | 色 | `text`, `net_label`, `pin`, `note` | テキスト色 |
 | `background_color` | 色 | `background` | `background` における `color` のエイリアス |
 | `text_color` | 色 | `text` | `text` における `font_color` のエイリアス |
+
+#### note 専用 inline スタイル
+
+`notes { ... }` ブロック内の各 note には、stylesheet の `note { ... }` よりも優先されるリッチな `style { ... }` ブロックを書けます：
+
+| プロパティ | 値 | 説明 |
+|-----------|-----|------|
+| `font_size` | 数値 (mm) | 文字サイズ |
+| `fill` | 色 | 文字色（stylesheet 側の `font_color` に対応する inline 専用キー） |
+| `font_weight` | `bold` / `normal` | 太字 / 通常 |
+| `font_style` | `italic` / `normal` | 斜体 / 通常 |
+| `background` | `none` / `transparent` / `#rrggbb` | メモカード背景。`none` でカードを描かず、本文だけ浮かせる。 |
+| `text_align` | `left` / `center` / `right` | カード内での行ごとの水平揃え。デフォルトは `center`。`place:` を中心としたカード位置自体は変わらない。 |
+
+例:
+
+```aelm
+notes {
+    N1: note "warning"
+        place: (0, 0)
+        style { font_weight: bold; fill: "#cc0000"; background: "none"; }
+
+    N2: note [
+        左寄せの
+        本文
+    ]
+        place: (5, 0)
+        style { text_align: left; }
+}
+```
 
 ## 値の型
 

@@ -44,6 +44,7 @@ DSLを使って部品、モジュール、接続、ビジュアルスタイル�
 | [Placement Hints](en-DSL-Placement-Hints) | [配置ヒント](ja-DSL-Placement-Hints) |
 | [Expressions & Values](en-DSL-Expressions-Values) | [式と値](ja-DSL-Expressions-Values) |
 | [Project Config](en-DSL-Project-Config) | [プロジェクト設定](ja-DSL-Project-Config) |
+| [Notes (annotations)](en-DSL-Notes) | [ノート（注釈）](ja-DSL-Notes) |
 | [Style System](en-Style-Reference) | [スタイルシステム](ja-Style-Reference) |
 | [Parts Catalog](en-Stdlib-Parts) | [部品カタログ](ja-Stdlib-Parts) |
 | [Symbol Templates](en-Stdlib-Symbols) | [シンボルテンプレート](ja-Stdlib-Symbols) |

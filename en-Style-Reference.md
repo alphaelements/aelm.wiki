@@ -84,6 +84,7 @@ Target schematic-level visual elements that are not components. These are bare k
 | `net_label` | Net label text |
 | `pin` | Pin stubs and pin text |
 | `error` | DRC error markers |
+| `note` | Free-standing text annotations (`notes { N1: note "..." }`). Cascades over the engine's `font_size` / `font_color` defaults before each note's own inline `style { ... }` block applies. |
 
 ## Cascade Order
 
@@ -214,10 +215,40 @@ Each pseudo-element supports a specific subset of properties:
 | `sub_color` | color | `grid` | Grid subdivision line color |
 | `width` | length | `wire`, `bus` | Line width |
 | `visible` | boolean | `grid`, `wire`, `bus`, `pin`, `text`, `net_label` | Toggle visibility |
-| `font_size` | length | `text`, `net_label`, `pin` | Text size |
-| `font_color` | color | `text`, `net_label`, `pin` | Text color |
+| `font_size` | length | `text`, `net_label`, `pin`, `note` | Text size |
+| `font_color` | color | `text`, `net_label`, `pin`, `note` | Text color |
 | `background_color` | color | `background` | Alias for `color` on background |
 | `text_color` | color | `text` | Alias for `font_color` on text |
+
+#### Note inline style (per-note)
+
+Block-form notes (`notes { ... }`) accept a richer per-note `style { ... }` block that takes precedence over the `note { ... }` stylesheet rule:
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `font_size` | number (mm) | Text size |
+| `fill` | color | Text colour (the inline-style equivalent of `font_color` on the stylesheet) |
+| `font_weight` | `bold` / `normal` | Bold / regular |
+| `font_style` | `italic` / `normal` | Italic / regular |
+| `background` | `none` / `transparent` / `#rrggbb` | Memo card background. `none` skips the card so the text floats on the schematic. |
+| `text_align` | `left` / `center` / `right` | Per-line horizontal alignment within the card. Default is `center`; the card itself stays centred on `place:` either way. |
+
+Example:
+
+```aelm
+notes {
+    N1: note "warning"
+        place: (0, 0)
+        style { font_weight: bold; fill: "#cc0000"; background: "none"; }
+
+    N2: note [
+        left-aligned
+        memo body
+    ]
+        place: (5, 0)
+        style { text_align: left; }
+}
+```
 
 ## Value Types
 

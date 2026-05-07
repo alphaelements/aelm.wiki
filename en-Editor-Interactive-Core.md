@@ -11,14 +11,15 @@ Under the hood the WebView dispatches gestures against a shared **`InteractiveIt
 | Gesture | Part | Module | `block()` | `flow_node()` | Bundle pin | Note |
 |---------|------|--------|-----------|---------------|------------|------|
 | **Drag to reposition** | ✓ | ✓ | ✓ | ✓ | — | ✓ |
-| **Rotate (`R` / menu)** | ✓ | ✓ | ✓ | — | — | — |
+| **Rotate (`R` / menu)** | ✓ | ✓ | ✓ | — | — | ✓ |
 | **Mirror (`M` / menu)** | ✓ | ✓ | — | — | — | — |
-| **Right-click lock menu** | ✓ | ✓ | ✓ | ✓ | — | — |
+| **Right-click lock menu** | ✓ | ✓ | ✓ | ✓ | — | ✓ |
+| **Delete (`Del` / menu)** | ✓ | ✓ | ✓ | ✓ | — | ✓ |
 | **Double-click drilldown** | multi-unit only | ✓ | when matching `ModuleDef` | — | ✓ (→ bundle) | — |
 | **Code ↔ canvas highlight** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | **Toggle visibility (`V` / menu)** | — | — | — | — | — | ✓ |
 
-A `—` means the gesture is not offered for that symbol kind. For instance right-clicking a `bundle_pin` does not surface the Lock submenu because locking a single bundle signal is not meaningful — the host module instance owns lock state for the whole group. **Notes** participate as their own kind: dragging rewrites the `place:` hint on the note declaration, and `V` flips `visible: true` ↔ `visible: false` (hidden notes still emit the memo placeholder marker so the canvas keeps a hit target).
+A `—` means the gesture is not offered for that symbol kind. For instance right-clicking a `bundle_pin` does not surface the Lock submenu because locking a single bundle signal is not meaningful — the host module instance owns lock state for the whole group. **Notes** participate as their own kind with the same R / L / Del key shortcuts as symbols: dragging rewrites the `place:` hint, `R` advances `rot:` by 90°, `L` toggles between `unlocked` and `layout_locked`, `Del` removes the entire `<id>: note ...` block, and `V` flips `visible: true` ↔ `visible: false` (hidden notes still emit the memo placeholder marker so the canvas keeps a hit target).
 
 ## 2. Gesture details
 
