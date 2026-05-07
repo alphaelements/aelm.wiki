@@ -58,6 +58,17 @@ In this example:
 
 Pin-relative placement is the recommended approach for building connected sub-circuits, since moving the anchor component automatically repositions all dependent components.
 
+## 4.5 Component-Relative Placement (no pin)
+
+Use `place: Instance(dx, dy)` to anchor on the referenced instance's **origin / centre** instead of one of its pins. The offset `(dx, dy)` is added to the instance's body position.
+
+```
+D1: LED  place: (0, 0)
+N_LED: note "indicator" place: D1(0, -3)
+```
+
+This form is most useful for **notes** that should sit relative to a symbol body without naming a specific pin (`place: D1(0, -3)` is shorter and sturdier than `place: D1.k(0, -3)` if the package later renames its pins). Instances may also use it when they just need to track another instance's centre.
+
 ## 5. Anchor Pin
 
 By default, the instance's origin point is its first pin. Use `anchor: pin_name` to specify which pin of **this** instance lands at the target position.

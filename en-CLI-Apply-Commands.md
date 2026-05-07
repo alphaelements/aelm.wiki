@@ -139,6 +139,19 @@ aelm apply-delete-connection input.aelm from_pin to_pin
 | `from_pin` | Source pin in `instance.pin` format |
 | `to_pin` | Destination pin in `instance.pin` format |
 
+### `apply-toggle-note-visibility`
+
+Toggle a block-form note's `visible:` hint. The renderer keeps emitting a memo placeholder marker for hidden notes so the canvas can still hit-test the hidden node and surface a "show" affordance.
+
+```bash
+aelm apply-toggle-note-visibility input.aelm note_id true|false
+```
+
+| Argument | Description |
+|----------|-------------|
+| `note_id` | The `<id>` in `<id>: note "..."` (block form only). |
+| `visible` | `true` (drop `visible: false`) or `false` (write `visible: false`). |
+
 ## Usage Examples
 
 ```bash

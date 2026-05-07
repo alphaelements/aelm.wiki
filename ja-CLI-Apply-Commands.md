@@ -139,6 +139,19 @@ aelm apply-delete-connection input.aelm from_pin to_pin
 | `from_pin` | 接続元ピン（`instance.pin` 形式） |
 | `to_pin` | 接続先ピン（`instance.pin` 形式） |
 
+### `apply-toggle-note-visibility`
+
+ブロック形式ノートの `visible:` ヒントを切り替えます。`visible: false` のノートも「ここにメモがある」ことを示すメモアイコンが描画されるため、キャンバスで非表示メモを選択して再表示する操作にそのまま使えます。
+
+```bash
+aelm apply-toggle-note-visibility input.aelm note_id true|false
+```
+
+| 引数 | 説明 |
+|------|------|
+| `note_id` | `<id>: note "..."` の `<id>` (ブロック形式のみ対応) |
+| `visible` | `true` (`visible: false` を取り除く) または `false` (`visible: false` を書き込む) |
+
 ## 使用例
 
 ```bash
