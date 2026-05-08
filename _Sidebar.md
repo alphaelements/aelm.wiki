@@ -15,6 +15,8 @@
   * [Port Bundles](en-DSL-Port-Bundle)
   * [Placement Hints](en-DSL-Placement-Hints)
   * [Expressions & Values](en-DSL-Expressions-Values)
+  * [Notes](en-DSL-Notes)
+  * [Math (LaTeX subset)](en-DSL-Math)
   * [Project Config](en-DSL-Project-Config)
 * Style Reference
   * [Style System](en-Style-Reference)
@@ -62,6 +64,8 @@
   * [ポートバンドル](ja-DSL-Port-Bundle)
   * [配置ヒント](ja-DSL-Placement-Hints)
   * [式と値](ja-DSL-Expressions-Values)
+  * [ノート](ja-DSL-Notes)
+  * [数式（LaTeX サブセット）](ja-DSL-Math)
   * [プロジェクト設定](ja-DSL-Project-Config)
 * スタイルリファレンス
   * [スタイルシステム](ja-Style-Reference)

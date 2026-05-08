@@ -1,79 +1,133 @@
-# インライン数式 (note 内 `$...$` フェンス)
+# DSL 数式（インライン LaTeX 風タイプセット）
 
-Aelm は [note](ja-DSL-Notes.md) 本文中の数式を、ベンダリングした [RaTeX](https://github.com/erweixin/RaTeX) で組版する — KaTeX 相当の LaTeX 数式カバレッジ。note 文字列の中で `$` 一対で囲った式は、aelm がインラインで美しく組版する。
+> :book: [English version](en-DSL-Math)
 
-## 書き方 — LaTeX をそのまま書く
+Aelm はノート本文中の `$ ... $` を数式フェンスとして扱い、KaTeX 由来のメトリクスでレイアウトします。イタリック体の変数、立体の数字・演算子・ギリシャ文字、分数・平方根・大演算子・行列などを正しく組版します。
 
-aelm の文字列リテラルは **バックスラッシュエスケープを処理しない**。LaTeX コマンドはバックスラッシュ 1 個でそのまま書く (`\\` ではない):
+グリフは SIL OFL-1.1 の KaTeX フォントからビルド時に抽出されます。フォントファイル自体はバイナリには同梱されず、利用するグリフのアウトラインだけが含まれます。
 
-```aelm
+## クイック例
+
+```
 notes {
-    N1: note "$f_c = \frac{1}{2\pi RC}$" place: (0, 0)
-    N2: note "$\tau = RC$" place: (0, 4)
-    N3: note "$E = \frac{1}{2} CV^2$" place: (0, 8)
+    N_QUAD: note "二次方程式: $x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$"
+        place: (0, 0)
+        style { font_size: 3.5; }
 }
 ```
 
-| 構造 | LaTeX コマンド | 例 |
-|---|---|---|
-| 縦組分数 | `\frac{a}{b}` | `\frac{1}{2\pi RC}` |
-| 平方根 | `\sqrt{x}` | `\sqrt{R^2 + (\omega L)^2}` |
-| 総和・積分・総積 | `\sum`, `\int`, `\prod` | `\sum_{k=0}^{N-1} x_k` |
-| ギリシャ文字 | `\pi`, `\omega`, `\tau`, `\theta`, ... | `j\omega L` |
-| 添字・上付き | `_`, `^` | `f_c`, `V^2`, `V_{out}` |
-| 演算子 | `\cdot`, `\approx`, `\propto`, `\le`, `\ge` | `X_C \approx \frac{1}{\omega C}` |
-| 行列 | `\begin{pmatrix}...\end{pmatrix}` | `\begin{pmatrix} a & b \\ c & d \end{pmatrix}` |
+`examples/math-showcase.aelm` に各カテゴリの実例があります。
 
-KaTeX 互換のあらゆる式が動く — [KaTeX 関数リファレンス](https://katex.org/docs/supported.html) を参照。
+## バックスラッシュは「1 個」
 
-## プレーンテキストと数式の混在
+aelm の文字列リテラルはバックスラッシュエスケープを解釈しません。LaTeX コマンドは **1 個のバックスラッシュ** で書きます。
 
-`$...$` の外側のテキストは数式の前後にインラインで流れる:
-
-```aelm
-notes {
-    N1: note "カットオフ周波数: $f_c = \frac{1}{2\pi RC}$" place: (0, 0)
-    N2: note "蓄積エネルギー: $E = \frac{1}{2} CV^2$" place: (0, 4)
-}
+```
+"$\frac{1}{2}$"   // ✓ 正しい — 分数として組版される
+"$\\frac{1}{2}$"  // ✗ 誤り — 数式層は文字としてそのまま受け取る
 ```
 
-note カードの輪郭は数式グリフ全体を完全に囲うように広がる — `text_align: center` / `right` も同じ。
+JSON / TOML / 多くのプログラミング言語と逆なので、初見ではかならず引っかかります。
 
-## 複数行 note
+## テキストと数式の混在
 
-複数行ブラケット記法の中でも数式フェンスが使える:
+ノートの 1 行内で平文と数式フェンスを自由に混ぜられます。
 
-```aelm
-notes {
-    N1: note [
-        時間領域: $v(t) = V_0 \sin(\omega t)$
-        周波数応答: $|H(j\omega)| = \frac{1}{\sqrt{1 + (\omega RC)^2}}$
-    ] place: (0, 0)
-}
+```
+"和: $\sum_{i=1}^{n} i = \frac{n(n+1)}{2}$（n >= 1 のとき）"
 ```
 
-## エラー時はリテラル表示にフォールバック
+平文部分は通常のノートフォント、`$ ... $` の中だけが数式タイプセッタを通ります。分子・上限・指数による上方向、分母・下限・添字による下方向の伸びは bbox / カードサイズに自動反映されます。
 
-RaTeX がパースに失敗した場合 (括弧の不整合、未知のコマンド、未対応の環境)、レンダラはリテラルの `$expr$` を出力する。これは意図的 — 静かにフォールバックするとマイグレーションの修正漏れに気付けない。
+## 対応している記法
 
-## 描画される面
+### イタリック体ラテン変数
 
-| 出力 | 状態 |
+`a` 〜 `z`、`A` 〜 `Z` は数式変数として KaTeX_Math-Italic で組まれます。
+
+### 立体の数字 / 演算子 / 括弧 / 句読点
+
+`0` 〜 `9`、`+ - = * /`、`( ) [ ] { } |`、`, . : ; ! ? @ #`。LaTeX の慣習どおり、数式モードでも数字と演算子は立体になります。
+
+### ギリシャ文字
+
+| 小文字 | 大文字 |
 |---|---|
-| `aelm render --format svg` | ✅ 完全な LaTeX 出力 |
-| `aelm render --format png` | ✅ 完全な LaTeX 出力 (tiny-skia 経由でラスタ化) |
-| VSCode WebView canvas | 🚧 現在 canvas バックエンドでは数式フラグメントが描画されない (no-op)。後続作業で `Path2D` 経由に対応予定。CLI 出力は影響なし。 |
+| `\alpha \beta \gamma \delta \epsilon \zeta \eta \theta` | `\Gamma \Delta \Theta` |
+| `\iota \kappa \lambda \mu \nu \xi \omicron \pi` | `\Lambda \Xi \Pi` |
+| `\rho \sigma \tau \upsilon \phi \chi \psi \omega` | `\Sigma \Upsilon \Phi \Psi \Omega` |
 
-## サンプル
+variant 形: `\varepsilon \vartheta \varpi \varrho \varphi`。
 
-`examples/math-showcase.aelm` で縦組分数、伸びる根号、limits 付き総和、積分、行列、ギリシャ文字を一通り試せる:
+ソースに直接 Unicode コードポイント（`α` `Σ` など）を貼り付けても OK です。
 
-```bash
-aelm render examples/math-showcase.aelm --format svg -o math-showcase.svg
+### 関係子・二項演算子
+
+`\le` / `\leq`、`\ge` / `\geq`、`\ne` / `\neq`、`\approx`、`\equiv`、`\propto`、`\sim`、`\simeq`、`\cong`、`\ll`、`\gg`、`\pm`、`\mp`、`\times`、`\div`、`\cdot`、`\circ`、`\bullet`、`\vee` / `\lor`、`\wedge` / `\land`、`\oplus`、`\ominus`、`\otimes`、`\odot`、`\oslash`。
+
+### 集合・論理
+
+`\in`、`\notin`、`\forall`、`\exists`、`\subset`、`\supset`、`\subseteq`、`\supseteq`、`\cup`、`\cap`、`\emptyset`、`\neg` / `\lnot`。
+
+### 矢印・その他
+
+`\rightarrow` / `\to`、`\leftarrow` / `\gets`、`\uparrow`、`\downarrow`、`\leftrightarrow`、`\Rightarrow`、`\Leftarrow`、`\Leftrightarrow`、`\mapsto`、`\partial`、`\nabla`、`\infty`、`\aleph`、`\hbar`、`\ell`、`\Re`、`\Im`、`\angle`、`\perp`、`\parallel`、`\prime`、`\ldots`、`\cdots`、`\vdots`、`\ddots`。
+
+### 添字・上付き
+
+`x_1`、`x^2`、`x_1^2`、`x^{n+1}`、`T_{i,j}`。複数文字のベース・添字は `{ … }` で囲みます。スクリプトは元のフォントサイズの約 70% に縮小されます。
+
+### 分数
+
+`\frac{分子}{分母}`。分子・分母にはさらに数式を入れ子にできます。
+
+### 平方根
+
+`\sqrt{中身}`。横棒は中身の幅に合わせて自動で伸びます。
+
+### 上下限つき大演算子
+
+`\sum_{i=0}^{n}`、`\prod_{k=1}^{n}`、`\coprod`、`\int_{0}^{\infty}`、`\iint`、`\iiint`、`\oint`、`\bigcup`、`\bigcap`、`\bigvee`、`\bigwedge`。
+
+`\sum` `\prod` `\coprod` `\bigcup` `\bigcap` `\bigvee` `\bigwedge` は上下限を上下に積みます。`\int` 系は限界を右側に置きます。
+
+### 絶対値
+
+`|expr|` で `expr` を絶対値フェンスで囲みます。
+
+### 行列
+
+```
+$\begin{pmatrix} a & b \\ c & d \end{pmatrix}$
 ```
 
-## 関連
+環境名: `pmatrix`（丸括弧）、`bmatrix`（角括弧）、`vmatrix`（単縦線）、`Vmatrix`（二重縦線）、フェンス無しの `matrix`。セル区切りは `&`、行区切りは `\\`。各行のセル数が揃っていない行列は parse エラーになります。
 
-- [DSL Notes](ja-DSL-Notes.md) — note ブロック + インライン構文
-- [Style Reference](ja-Style-Reference.md) — `font_size`, `fill`, `text_align` の cascade は数式にも適用
-- KaTeX 関数リファレンス: <https://katex.org/docs/supported.html>
+### 暗黙の乗算
+
+`2x`、`xy`、`\alpha\beta` は隣接した因子として扱われます。`\cdot` を書く必要はありません。
+
+## まだ対応していない記法
+
+- ディスプレイ数式 `\[ ... \]`、`$$...$$` — 現在はインライン `$ ... $` のみ。
+- ユーザー定義マクロ・`\newcommand`。
+- スタイル変更 (`\textbf`、`\mathrm`、ビルトイン以外の `\mathbf` 等)。
+- 数式番号、`align` / `eqnarray` 環境。
+- `\begin{cases}`、`\binom`、`\overline`、`\underline`、`\hat`、`\bar`、`\vec` — アクセント・上線グリフは未収録。
+- `\quad`、`\,`、`\;`、`\:` の空白マクロは無視されます（将来対応予定）。
+
+未知のコマンドや parse 失敗は、render を止めずに「ノート内に元のソース文字列を表示」するフォールバックになります。
+
+## エラーとフォールバック
+
+| 原因 | 動作 |
+|---|---|
+| `$ ... $` 内の parse エラー | フェンスを `$expr$` の literal として表示 |
+| 未知の `\command` | 該当コマンドからグリフを生成せず、周囲は通常通り描画 |
+| グリフ未収録の Unicode 文字 | その文字は run から落とされる |
+
+`$` を含まない平文ノートは従来のテキスト経路で描画されます。数式タイプセットはフェンス単位の opt-in です。
+
+## ライセンス上の注意
+
+同梱グリフデータは KaTeX (SIL OFL-1.1) の Modified Version です（フォーマット変更は OFL §5）。本数式層をリンクする全配布物に attribution が付随します（`THIRD_PARTY_NOTICES.md` を参照）。フォントファイル名や Reserved Font Name "KaTeX" は識別子に使っていません。
