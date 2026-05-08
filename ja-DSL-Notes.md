@@ -70,6 +70,54 @@ notes {
 
 `"..."` 内に直接改行を書くのは grammar 層で parse error になります。複数行はブラケットブロックのみ。
 
+## 数式埋め込み (`$...$`)
+
+ノート本文中の `$expr$` は同梱の KaTeX 相当タイプセッタ経由で組版されます。分数の縦組み、根号の自動拡大、大型演算子の上下添字、行列、アクセントなどがそのまま通り、メモカードは横方向だけでなく **縦方向** にも自動で拡張して数式を完全に内包します。
+
+```
+notes {
+    N_DIV: note "$V_{out} = V_{in} \cdot \frac{R_2}{R_1 + R_2}$"
+        place: (0, 0)  style { font_size: 1.8; }
+
+    N_FILTER: note "$f_c = \frac{1}{2\pi RC}$"
+        place: (0, -6) style { font_size: 1.8; }
+
+    N_MIXED: note "Stored: $E = \frac{1}{2} CV^2$"
+        place: (0, -12) style { font_size: 1.8; }
+}
+```
+
+複数行ブラケットブロックでは各行の高さが独立に伸びるため、背の高い数式が上下の行を潰すことはありません。
+
+### 対応コマンド
+
+EDA / 物理 / 制御系のドキュメントで頻出する KaTeX コマンドセットを網羅しています：
+
+| カテゴリ | 例 |
+|---|---|
+| 代数 | `\frac{a}{b}`, `\sqrt{...}`, `^`, `_`, `\pm`, `\cdot`, `\binom{n}{k}` |
+| 微分 | `\frac{d}{dx}`, `\frac{\partial^2 u}{\partial t^2}`, `\nabla`, `\dot{x}`, `\ddot{x}` |
+| 積分 | `\int_a^b`, `\oint_C`, `\iint_S`, `\iiint_V` |
+| 級数 / 極限 | `\sum_{k=0}^{N-1}`, `\prod_{i=1}^n`, `\lim_{x \to 0}`, `\infty` |
+| 線形代数 | `\begin{pmatrix} ... \end{pmatrix}`, `bmatrix`, `vmatrix` (行列式), `\det` |
+| 場合分け / 連立 | `\begin{cases} ... \end{cases}`, `\begin{aligned} ... \end{aligned}` |
+| ギリシャ文字 | `\alpha \beta \gamma ... \omega`, `\Gamma \Delta ... \Omega` |
+| ベクトル / アクセント | `\vec{v}`, `\hat{x}`, `\bar{x}`, `\widehat{ABC}`, `\widetilde{ABC}` |
+| 関係子 | `=`, `\approx`, `\propto`, `\leq`, `\geq`, `\neq`, `\equiv`, `\cong` |
+| 集合 / 論理 | `\in`, `\subseteq`, `\cup`, `\cap`, `\setminus`, `\forall`, `\exists`, `\implies` |
+| 数体集合 | `\mathbb{R}`, `\mathbb{Z}`, `\mathbb{N}`, `\mathcal{L}` |
+| 区切り記号 | `\langle`, `\rangle`, `\left| ... \right|`, 自動拡大 `\left( ... \right)` |
+| 数式中のテキスト | `\text{if } n \in \mathbb{N}` |
+
+`examples/math-showcase.aelm` に上記すべてのカテゴリを網羅したサンプルがあります。
+
+### 記述ルール
+
+- aelm の文字列リテラルはバックスラッシュエスケープを処理しないため、LaTeX コマンドは `\` を 1 個でそのまま書きます（`"$\frac{1}{2}$"` 〇、`"$\\frac{1}{2}$"` ✗）。
+- `$` は数式フェンスです。式の中ではエスケープ不要。閉じ忘れの単独 `$` はプレーンテキストとして扱われます。
+- パース失敗時は `$expr$` のリテラルがそのまま描画されるので、何が拒否されたか作者にわかります（周辺ノート本文は失われません）。
+- フラグメントの色・太さ・フォントサイズはノートの解決済みスタイルから引き継がれます。`style { fill: "#1860a0"; font_size: 2.0; }` は周辺テキストと同じく数式グリフにも適用されます。
+
 ## インライン形式
 
 ```

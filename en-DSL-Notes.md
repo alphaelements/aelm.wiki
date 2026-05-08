@@ -70,6 +70,54 @@ Inside `[ ... ]`:
 
 Embedded newlines inside a single `"..."` are rejected at the grammar layer — multi-line authoring goes through the bracket block.
 
+## Inline math (`$...$`)
+
+`$expr$` fences inside note text route through a vendored KaTeX-grade typesetter. The fragment is laid out with stacked numerators, growing radicals, large-operator limits, matrices, and accents — and the surrounding sticky-note card automatically grows both horizontally **and vertically** to enclose the rendered glyphs.
+
+```
+notes {
+    N_DIV: note "$V_{out} = V_{in} \cdot \frac{R_2}{R_1 + R_2}$"
+        place: (0, 0)  style { font_size: 1.8; }
+
+    N_FILTER: note "$f_c = \frac{1}{2\pi RC}$"
+        place: (0, -6) style { font_size: 1.8; }
+
+    N_MIXED: note "Stored: $E = \frac{1}{2} CV^2$"
+        place: (0, -12) style { font_size: 1.8; }
+}
+```
+
+Multi-line bracket blocks may carry math on every line; the per-line height grows independently so a tall fragment never crashes into the line above or below.
+
+### Coverage
+
+The math layer accepts the KaTeX command set, including the constructs that show up most often in EDA / physics / control documentation:
+
+| Category | Examples |
+|---|---|
+| Algebra | `\frac{a}{b}`, `\sqrt{...}`, `^`, `_`, `\pm`, `\cdot`, `\binom{n}{k}` |
+| Calculus | `\frac{d}{dx}`, `\frac{\partial^2 u}{\partial t^2}`, `\nabla`, `\dot{x}`, `\ddot{x}` |
+| Integrals | `\int_a^b`, `\oint_C`, `\iint_S`, `\iiint_V` |
+| Series / limits | `\sum_{k=0}^{N-1}`, `\prod_{i=1}^n`, `\lim_{x \to 0}`, `\infty` |
+| Linear algebra | `\begin{pmatrix} ... \end{pmatrix}`, `bmatrix`, `vmatrix` (determinant), `\det` |
+| Piecewise / aligned | `\begin{cases} ... \end{cases}`, `\begin{aligned} ... \end{aligned}` |
+| Greek (lc/UC) | `\alpha \beta \gamma ... \omega`, `\Gamma \Delta ... \Omega` |
+| Vectors / accents | `\vec{v}`, `\hat{x}`, `\bar{x}`, `\widehat{ABC}`, `\widetilde{ABC}` |
+| Relations | `=`, `\approx`, `\propto`, `\leq`, `\geq`, `\neq`, `\equiv`, `\cong` |
+| Set / logic | `\in`, `\subseteq`, `\cup`, `\cap`, `\setminus`, `\forall`, `\exists`, `\implies` |
+| Number sets | `\mathbb{R}`, `\mathbb{Z}`, `\mathbb{N}`, `\mathcal{L}` |
+| Delimiters | `\langle`, `\rangle`, `\left| ... \right|`, growing `\left( ... \right)` |
+| Text-in-math | `\text{if } n \in \mathbb{N}` |
+
+`examples/math-showcase.aelm` exercises every category above.
+
+### Authoring rules
+
+- aelm string literals do **not** process backslash escapes, so LaTeX commands are written with a single `\` directly: `"$\frac{1}{2}$"`, not `"$\\frac{1}{2}$"`.
+- `$` is the math fence — it does not need escaping inside the formula. A trailing unmatched `$` is treated as plain text.
+- Parse failures fall back to the literal `$expr$` text so authors can see exactly what was rejected without losing the surrounding note.
+- The fragment colour, weight, and font size cascade from the note's resolved style — `style { fill: "#1860a0"; font_size: 2.0; }` themes the math glyphs the same way it themes the surrounding text.
+
 ## Inline forms
 
 ```
