@@ -58,6 +58,7 @@ toolchain リリース（および該当する場合は廃止予告 / 削除さ�
 | コネクタピンオーバーライド（インスタンス単位 `pins: { canonical: alias }`） | `0.3.1` | — | — | [DSL モジュール定義](ja-DSL-Module-Definition) |
 | インスタンス単位 `show_pin_labels: bool` | `0.3.1` | — | — | [DSL モジュール定義](ja-DSL-Module-Definition) |
 | ネットタップ（`<id>: net <NetName>`）と `nets { N: type { symbol: ... } }` | `0.3.1` | — | — | [DSL Connections — ネットタップ](ja-DSL-Connections) |
+| プロットブロック（`plots {}` — 関数/CSV/サンプルトレース） | `0.4.0` | — | — | [DSL Plot](ja-DSL-Plot) |
 
 ### ビルトインシンボル
 

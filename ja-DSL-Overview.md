@@ -157,3 +157,6 @@ module Example {
 - [クイックスタート](Getting-Started) -- 最初の回路を作るためのクイックスタートガイド
 - [部品定義](DSL-Part-Definition) -- 部品定義の詳細な構文
 - [モジュール定義](DSL-Module-Definition) -- モジュール定義の詳細な構文
+- [Notes](ja-DSL-Notes) -- Phase 1 アノテーション層（テキスト）
+- [Math](ja-DSL-Math) -- Phase 3 アノテーション層（LaTeX 数式組版）
+- [Plot](ja-DSL-Plot) -- Phase 4 アノテーション層（データプロット・関数トレース）

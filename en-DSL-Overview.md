@@ -157,3 +157,6 @@ module Example {
 - [Getting Started](Getting-Started) -- Quick start guide for your first circuit
 - [Part Definition](DSL-Part-Definition) -- Detailed syntax for defining parts
 - [Module Definition](DSL-Module-Definition) -- Detailed syntax for defining modules
+- [Notes](en-DSL-Notes) -- Phase 1 annotation layer (text)
+- [Math](en-DSL-Math) -- Phase 3 annotation layer (LaTeX typesetting)
+- [Plot](en-DSL-Plot) -- Phase 4 annotation layer (data plots / function traces)

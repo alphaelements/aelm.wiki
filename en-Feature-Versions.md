@@ -58,6 +58,7 @@ The columns:
 | Connector pin overrides (per-instance `pins: { canonical: alias }`) | `0.3.1` | — | — | [DSL Module Definition](en-DSL-Module-Definition) |
 | Per-instance `show_pin_labels: bool` | `0.3.1` | — | — | [DSL Module Definition](en-DSL-Module-Definition) |
 | Net taps (`<id>: net <NetName>`) + `nets { N: type { symbol: ... } }` | `0.3.1` | — | — | [DSL Connections — Net Taps](en-DSL-Connections#net-taps--shared-power--gnd-symbols) |
+| Plot block (`plots {}` with function / CSV / sample traces) | `0.4.0` | — | — | [DSL Plot](en-DSL-Plot) |
 
 ### Built-in symbols
 

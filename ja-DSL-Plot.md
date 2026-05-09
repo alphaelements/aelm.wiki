@@ -1,0 +1,184 @@
+# DSL プロット（データ波形・関数トレース）
+
+> :book: [English version here](en-DSL-Plot)
+
+Aelm は `plots {}` ブロックで回路図上に直接データプロットを描画します。プロットは純粋な装飾要素で、DRC やルーティングは無視します。`notes {}` / `figures {}` と並ぶ第 4 のアノテーション要素で、#192 Phase 4.0 として `0.4.0` から利用可能です。
+
+## クイック例
+
+```
+plots {
+    P1: plot {
+        place: (50, 0)
+        size: (60, 25)
+        x: { range: 0..0.005, label: "t [ms]", scale: 1000, grid: true }
+        y: { range: -1..1, label: "V" }
+        traces {
+            sin_wave: y = sin(2*pi*1000*x) label: "Vin"
+            shifted:  y = 0.5*sin(2*pi*1000*x + 0.785) label: "Vout"
+        }
+    }
+}
+```
+
+`examples/plot-showcase.aelm` と `examples/csv-plot.aelm` がすべての機能を実演します。
+
+## 3 種類のトレースソース
+
+1 つのプロットで以下を任意に組み合わせられます:
+
+1. **関数トレース** — `y = <式>` を `x.range` 範囲で評価。
+2. **CSV ソース** — `source: "data/file.csv"` と `x.col` / `y.col` で列指定。
+3. **インラインサンプル** — `samples: [(x0, y0), (x1, y1), ...]` で点列を直書き。
+
+### 関数トレース
+
+```
+traces {
+    impulse: y = exp(-x) * sin(2*pi*5*x) label: "step response"
+}
+```
+
+組み込み関数: `sin` / `cos` / `tan` / `asin` / `acos` / `atan` / `exp` / `log`（10 進）/ `ln` / `sqrt` / `abs`。組み込み定数: `pi` / `e` および Unicode の `π`。演算子: `+ - * / ^` と括弧グループ。
+
+式は IR 構築時に 1 度だけ解析され、X 範囲を 512 等分してサンプリングされます。式が不正な場合は `E_PLOT_004` を該当トレースのスパンで発出します。
+
+### CSV ソース
+
+```
+P_SCOPE: plot {
+    place: (10, 0)
+    size: (60, 25)
+    source: "data/scope-capture.csv"
+    x: { col: "time", range: 0..0.005, label: "t [s]" }
+    y: { col: "voltage", label: "V" }
+    decimation: { max_points: 2000 }
+}
+```
+
+パスは `.aelm` ファイルからの相対パスで解決されます。CSV はヘッダ行必須、列は文字列名（`col: "time"`）または 0 始まりの整数（`col: 0`）で指定できます。
+
+ファイル本体の読み込みはホスト（CLI / WASM ブリッジ）が責任を持ちます。Aelm CLI はディスクから自動で読み込みます。VSCode 拡張では既存の `parse_with_imports` パイプライン経由でファイルマップが渡されます。ファイル不在時はトレースを空で描画し（エラーにならない）、データ欠落で回路図全体が壊れることはありません。
+
+### インラインサンプル
+
+```
+samples: [(0, 0), (1, 0.3), (2, 0.7), (3, 0.95), (4, 1.0)]
+```
+
+`.aelm` ソースに直接含めたい小さなデータ用。CSV ファイルやデコーダ依存なしで使えます。
+
+## `x.range` は必須
+
+関数トレース・サンプルトレースを持つプロットでは `x.range` が **必須** です。省略すると IR 構築時に `E_PLOT_RANGE` が発出されます。CSV のみのプロットでは `x.range` を省略してデータの実数値範囲に自動フィットさせられますが、明示することを推奨します。
+
+`y.range` は任意で、省略時はトレースデータに自動フィットします。明示するとエディット間で軸が安定します。
+
+## 間引き（LTTB）
+
+`max_points` のデフォルトは 2000 で、それを超えるデータセットは LTTB（Largest-Triangle-Three-Buckets）アルゴリズムで間引かれます。両端は常に保持され、視覚的に重要な点が選ばれるため、10 万行の CSV キャプチャでもポリラインの形状が忠実に保たれます。
+
+```
+decimation: { max_points: 1000 }
+```
+
+## デュアル Y 軸
+
+```
+P3: plot {
+    place: (15, 30)
+    size: (60, 25)
+    x:  { range: 0..0.001, label: "t [s]" }
+    y:  { range: -5..5,  label: "V" }
+    y2: { range: 0..100, label: "I [mA]" }
+    traces {
+        voltage: y = 5*sin(2*pi*1000*x) label: "V"
+        current: y = 50 + 30*cos(2*pi*1000*x) label: "I" y2: true
+    }
+}
+```
+
+`y2: true` で右側の第 2 軸にバインドします。右余白が広がって y2 軸の目盛ラベル分のスペースを確保します。
+
+## 軸スケール
+
+```
+x: { range: 0..0.005, label: "t [ms]", scale: 1000 }
+```
+
+`scale` は **目盛ラベル表示専用** の倍率です。データが秒単位でも `scale: 1000` でミリ秒表示にできます。トレースデータや内部座標は常に元の値で扱われ、レンダリングされる目盛文字列だけが掛け算されます。
+
+## グリッド線
+
+```
+x: { range: 0..1, grid: true }
+y: { range: -1..1, grid: true }
+```
+
+各軸ごとに `grid: true` で目盛位置に薄灰色の点線を引きます。
+
+## トレースのインラインスタイル
+
+```
+traces {
+    raw: y = sin(x) style {
+        stroke_color: "#cc0000"
+        stroke_width: 0.4
+        dash: "4 2"
+    }
+}
+```
+
+`stroke_color` / `stroke_width` / `dash`（mm 単位の空白区切り）でトレースごとに 6 色パレットを上書きできます。
+
+## プロットフレームのインラインスタイル
+
+```
+P1: plot {
+    place: (...)
+    size: (60, 25)
+    x: { ... }
+    y: { ... }
+    traces { ... }
+    style {
+        background: "#fafafa"
+        border_color: "#444"
+    }
+}
+```
+
+`background` / `border_color` / `font_size` でプロット枠のクロームを上書きします。
+
+## 配置
+
+`place:` は `figures {}` と同じ形式を受け付けます:
+
+- 絶対グリッド座標: `place: (50, 0)`
+- ピン相対: `place: U1.out(2, 4)` — 既知のインスタンスのピンに固定
+
+未知のインスタンスを参照すると `E_PLOT_003` を発出します。
+
+`size:` はグリッドセル単位（既定で 1 セル = 2.54 mm）。`figures { figure_rect ... size: ... }` と同じです。
+
+## 診断コード
+
+| コード | 条件 |
+|------|------|
+| `E_PLOT_001` | 同じ `plots {}` 内で id が重複 |
+| `E_PLOT_RANGE` | 関数/サンプルトレースを持つのに `x.range` 不在 |
+| `E_PLOT_003` | ピン相対 `place:` が未知のインスタンスを参照 |
+| `E_PLOT_004` | トレース式の構文解析失敗 |
+
+## できないこと
+
+- 電気的接続には影響しません（DRC は無視）。
+- 自動配置はしません — `place:` と `size:` を手で指定します（Aelm のアノテーション層の方針と同じ）。
+- 対数軸、散布図のみ、ヒストグラムなどはサポート外。
+- 式評価器は意図的にシンプル — ユーザー定義関数、複数変数、微分などはなし。複雑な処理はホスト側で済ませて CSV で投入してください。
+
+## 関連
+
+- [DSL Notes](ja-DSL-Notes) — Phase 1 アノテーション層。
+- [DSL Figures](ja-DSL-Notes#figures-block) — Phase 2。
+- [DSL Math](ja-DSL-Math) — note 内 LaTeX 数式（Phase 3）。
+- [Feature Versions](ja-Feature-Versions) — 機能ごとの追加バージョン。
