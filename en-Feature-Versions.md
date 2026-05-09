@@ -59,9 +59,8 @@ The columns:
 | Per-instance `show_pin_labels: bool` | `0.3.1` | — | — | [DSL Module Definition](en-DSL-Module-Definition) |
 | Net taps (`<id>: net <NetName>`) + `nets { N: type { symbol: ... } }` | `0.3.1` | — | — | [DSL Connections — Net Taps](en-DSL-Connections#net-taps--shared-power--gnd-symbols) |
 | Plot block (`plots {}` with function / CSV / sample traces) | `0.4.0` | — | — | [DSL Plot](en-DSL-Plot) |
-| Plot samples raw form (`samples: [ x, y \n ... ]` bare rows) | `0.4.0` | — | — | [DSL Plot — Inline samples](en-DSL-Plot#inline-samples) |
-| Plot external `.astyle` cascade (`plot { ... }` pseudo-element) | `0.4.0` | — | — | [Style Reference — plot](en-Style-Reference#plot) |
-| Plot interactivity (drag + lock on canvas) | `0.4.0` | — | — | [DSL Plot — Interactivity](en-DSL-Plot#interactivity) |
+
+The plot block includes several sub-features, all introduced in `0.4.0`: [samples raw form](en-DSL-Plot#inline-samples) (bare `x, y` rows), [external `.astyle` cascade](en-Style-Reference#plot) (`plot { ... }` pseudo-element), and [canvas interactivity](en-DSL-Plot#interactivity) (drag + lock).
 
 ### Built-in symbols
 

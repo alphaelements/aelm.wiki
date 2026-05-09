@@ -59,9 +59,8 @@ toolchain リリース（および該当する場合は廃止予告 / 削除さ�
 | インスタンス単位 `show_pin_labels: bool` | `0.3.1` | — | — | [DSL モジュール定義](ja-DSL-Module-Definition) |
 | ネットタップ（`<id>: net <NetName>`）と `nets { N: type { symbol: ... } }` | `0.3.1` | — | — | [DSL Connections — ネットタップ](ja-DSL-Connections) |
 | プロットブロック（`plots {}` — 関数/CSV/サンプルトレース） | `0.4.0` | — | — | [DSL Plot](ja-DSL-Plot) |
-| プロット samples raw 形式（`samples: [ x, y \n ... ]` bare 行） | `0.4.0` | — | — | [DSL Plot — インラインサンプル](ja-DSL-Plot#インラインサンプル) |
-| プロット外部 `.astyle` カスケード（`plot { ... }` 擬似要素） | `0.4.0` | — | — | [スタイルリファレンス — plot](ja-Style-Reference#plot) |
-| プロットインタラクティブ（キャンバス上のドラッグ + ロック） | `0.4.0` | — | — | [DSL Plot — インタラクティブ操作](ja-DSL-Plot#インタラクティブ操作) |
+
+プロットブロックには複数のサブ機能が含まれ、すべて `0.4.0` で導入: [samples raw 形式](ja-DSL-Plot#インラインサンプル)（bare `x, y` 行）、[外部 `.astyle` カスケード](ja-Style-Reference#plot)（`plot { ... }` 擬似要素）、[キャンバスインタラクティブ](ja-DSL-Plot#インタラクティブ操作)（ドラッグ + ロック）。
 
 ### ビルトインシンボル
 
