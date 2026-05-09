@@ -62,8 +62,34 @@ The host (CLI / WASM bridge) is responsible for loading the file content. The Ae
 
 ### Inline samples
 
+Two syntactic forms are accepted — they may be mixed within the same block:
+
+**Parenthesised form** (original):
 ```
 samples: [(0, 0), (1, 0.3), (2, 0.7), (3, 0.95), (4, 1.0)]
+```
+
+**Raw (bare) form** — CSV-style newline-separated `x, y` rows:
+```
+samples: [
+    0, 0
+    1, 0.3
+    2, 0.7
+    3, 0.95
+    4, 1.0
+]
+```
+
+Both forms produce identical IR. The bare form is convenient when pasting captured data from a spreadsheet or oscilloscope export — no need to wrap each row in parentheses. The two forms can be mixed freely within the same `samples:` block:
+
+```
+samples: [
+    (0, 0)
+    1, 0.3
+    (2, 0.7)
+    3, 0.95
+    4, 1.0
+]
 ```
 
 For small datasets that should ship inside the `.aelm` source. No CSV file, no decoder dependency.
@@ -122,9 +148,9 @@ y: { range: -1..1, grid: true }
 ```
 traces {
     raw: y = sin(x) style {
-        stroke_color: "#cc0000"
-        stroke_width: 0.4
-        dash: "4 2"
+        stroke_color: #cc0000;
+        stroke_width: 0.4;
+        dash: "4 2";
     }
 }
 ```
@@ -141,13 +167,94 @@ P1: plot {
     y: { ... }
     traces { ... }
     style {
-        background: "#fafafa"
-        border_color: "#444"
+        background: #fafafa;
+        border_color: #444444;
+        border_width: 0.3;
+        grid_color: #cccccc;
+        text_color: #222222;
+        font_size: 2.0;
     }
 }
 ```
 
-`background`, `border_color`, and `font_size` override the chrome around the plot area.
+All style properties are optional. Each overrides one aspect of the plot frame chrome:
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `background` | color | `#ffffff` | Plot area background fill |
+| `border_color` | color | `#000000` | Outer border and axis frame color |
+| `border_width` | number (mm) | `0.25` | Border / axis frame line width |
+| `grid_color` | color | `#cccccc` | Grid line color (when `axis.grid: true`) |
+| `font_size` | number (mm) | `1.8` | Tick label and axis label font size |
+| `text_color` | color | `#000000` | Tick labels, axis labels, and legend text color |
+
+## External `.astyle` cascade
+
+Plots participate in the standard `.astyle` stylesheet system via the `plot` pseudo-element selector. The cascade order from lowest to highest priority is:
+
+1. **Engine defaults** — white background, black border, light-gray grid
+2. **External `plot { ... }` in `.astyle`** — project-wide or per-schematic theme
+3. **Inline `style { ... }` on the plot** — per-plot overrides
+
+The `.astyle` file is resolved by the **adjacent-file rule**: `foo.aelm` automatically loads `foo.astyle` if it exists in the same directory. No `.aproj` entry is needed.
+
+```astyle
+// plot-showcase.astyle — apply to all plots in plot-showcase.aelm
+plot {
+    fill_color: #f0f8ff;
+    color: #003366;
+    sub_color: #aaccdd;
+}
+```
+
+The `plot` pseudo-element accepts the standard stylesheet properties, mapped to plot frame properties:
+
+| `.astyle` property | Maps to | Description |
+|-------------------|---------|-------------|
+| `fill_color` | `background` | Plot area background fill |
+| `color` | `border_color` | Axis frame / border color |
+| `width` | `border_width` | Border line width |
+| `sub_color` | `grid_color` | Grid line color |
+| `font_size` | `font_size` | Tick / axis label size |
+| `font_color` | `text_color` | Tick / axis / legend text color |
+
+When an inline `style { ... }` block is present on a plot, its values override the external `.astyle` for that plot only — other plots in the same file still receive the `.astyle` values.
+
+See also: [Style Reference — `plot`](en-Style-Reference#plot).
+
+## Interactivity
+
+Plots are interactive on the VSCode canvas with a subset of the gestures available on parts and notes:
+
+| Gesture | Supported | Key / Menu |
+|---------|-----------|------------|
+| Drag to reposition | Yes | Mouse drag → rewrites `place:` |
+| Lock | Yes | Right-click → Lock Level menu → writes `lock:` |
+| Rotate | No | Plot frames are axis-aligned; tick labels would be unreadable if rotated |
+| Mirror | No | Same reason as rotate |
+| Delete | No | Remove the plot block in the editor |
+| Code ↔ canvas highlight | Yes | Click / cursor sync |
+
+### Drag to reposition
+
+Left-click and drag a plot to move it. On release the `place:` value in the `.aelm` source is rewritten to the new snapped grid position. Ctrl+Z undoes the move.
+
+### Lock
+
+Right-click a plot → **Lock Level** → choose a level (Layout Locked / Group Locked / etc.). The `lock:` hint is inserted or updated inside the plot body:
+
+```
+P1: plot {
+    place: (15, -25)
+    lock: layout_locked
+    size: (60, 25)
+    ...
+}
+```
+
+Locked plots reject drag attempts and flash a lock warning. Right-click → Lock Level → Unlocked removes the `lock:` line.
+
+WASM APIs: `apply_plot_move(source, plot_id, dx, dy)` and `apply_plot_lock(source, plot_id, level)`.
 
 ## Placement
 

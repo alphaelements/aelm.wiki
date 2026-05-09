@@ -85,6 +85,7 @@ Target schematic-level visual elements that are not components. These are bare k
 | `pin` | Pin stubs and pin text |
 | `error` | DRC error markers |
 | `note` | Free-standing text annotations (`notes { N1: note "..." }`). Cascades over the engine's `font_size` / `font_color` defaults before each note's own inline `style { ... }` block applies. |
+| `plot` | Data plot frames (`plots { P1: plot { ... } }`). Controls the plot chrome — background, axis frame, grid lines, and text. Each plot's inline `style { ... }` takes precedence over the stylesheet rule. |
 
 ## Cascade Order
 
@@ -211,12 +212,13 @@ Each pseudo-element supports a specific subset of properties:
 
 | Property | Type | Applies To | Description |
 |----------|------|-----------|-------------|
-| `color` | color | `background`, `grid`, `wire`, `bus` | General color |
-| `sub_color` | color | `grid` | Grid subdivision line color |
-| `width` | length | `wire`, `bus` | Line width |
+| `color` | color | `background`, `grid`, `wire`, `bus`, `plot` | General color |
+| `sub_color` | color | `grid`, `plot` | Grid subdivision line color |
+| `width` | length | `wire`, `bus`, `plot` | Line width |
 | `visible` | boolean | `grid`, `wire`, `bus`, `pin`, `text`, `net_label` | Toggle visibility |
-| `font_size` | length | `text`, `net_label`, `pin`, `note` | Text size |
-| `font_color` | color | `text`, `net_label`, `pin`, `note` | Text color |
+| `fill_color` | color | `plot` | Plot area background fill |
+| `font_size` | length | `text`, `net_label`, `pin`, `note`, `plot` | Text size |
+| `font_color` | color | `text`, `net_label`, `pin`, `note`, `plot` | Text color |
 | `background_color` | color | `background` | Alias for `color` on background |
 | `text_color` | color | `text` | Alias for `font_color` on text |
 
@@ -466,3 +468,25 @@ Controls DRC error marker rendering.
 | `color` | color | `#ff0000` | Error marker color |
 | `font_size` | length | `1.5mm` | Error message text size |
 | `font_color` | color | `#ff0000` | Error message text color |
+
+### `plot`
+
+Controls the chrome of data plot frames (`plots { P1: plot { ... } }`). The three-layer cascade is: engine defaults → this `plot { ... }` pseudo-element → per-plot inline `style { ... }`. See [DSL Plot — External `.astyle` cascade](en-DSL-Plot#external-astyle-cascade) for details.
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `fill_color` | color | `#ffffff` | Plot area background fill (maps to inline `background`) |
+| `color` | color | `#000000` | Axis frame / border color (maps to inline `border_color`) |
+| `width` | length | `0.25mm` | Border line width (maps to inline `border_width`) |
+| `sub_color` | color | `#cccccc` | Grid line color (maps to inline `grid_color`) |
+| `font_size` | length | `1.8mm` | Tick label and axis label size |
+| `font_color` | color | `#000000` | Tick / axis / legend text color (maps to inline `text_color`) |
+
+```astyle
+plot {
+    fill_color: #f0f8ff;
+    color: #003366;
+    sub_color: #aaccdd;
+    font_size: 2.0mm;
+}
+```

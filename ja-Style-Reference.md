@@ -85,6 +85,7 @@ NPN {
 | `pin` | ピンスタブとピンテキスト |
 | `error` | DRC エラーマーカー |
 | `note` | 自由配置のテキスト注釈（`notes { N1: note "..." }`）。エンジン側の `font_size` / `font_color` デフォルトと note 個別の inline `style { ... }` の中間にカスケード。 |
+| `plot` | データプロット枠（`plots { P1: plot { ... } }`）。プロットのクローム — 背景・軸線・グリッド・テキストを制御。各プロットの inline `style { ... }` がこのルールより優先。 |
 
 ## カスケード順序
 
@@ -206,12 +207,13 @@ module Board {
 
 | プロパティ | 型 | 適用対象 | 説明 |
 |-----------|-----|---------|------|
-| `color` | 色 | `background`, `grid`, `wire`, `bus` | 一般的な色 |
-| `sub_color` | 色 | `grid` | グリッド分割線の色 |
-| `width` | 長さ | `wire`, `bus` | 線幅 |
+| `color` | 色 | `background`, `grid`, `wire`, `bus`, `plot` | 一般的な色 |
+| `sub_color` | 色 | `grid`, `plot` | グリッド分割線の色 |
+| `width` | 長さ | `wire`, `bus`, `plot` | 線幅 |
 | `visible` | 真偽値 | `grid`, `wire`, `bus`, `pin`, `text`, `net_label` | 表示/非表示の切り替え |
-| `font_size` | 長さ | `text`, `net_label`, `pin`, `note` | テキストサイズ |
-| `font_color` | 色 | `text`, `net_label`, `pin`, `note` | テキスト色 |
+| `fill_color` | 色 | `plot` | プロット描画域の背景色 |
+| `font_size` | 長さ | `text`, `net_label`, `pin`, `note`, `plot` | テキストサイズ |
+| `font_color` | 色 | `text`, `net_label`, `pin`, `note`, `plot` | テキスト色 |
 | `background_color` | 色 | `background` | `background` における `color` のエイリアス |
 | `text_color` | 色 | `text` | `text` における `font_color` のエイリアス |
 
@@ -457,3 +459,25 @@ DRC エラーマーカーの描画を制御します。
 | `color` | 色 | `#ff0000` | エラーマーカーの色 |
 | `font_size` | 長さ | `1.5mm` | エラーメッセージのテキストサイズ |
 | `font_color` | 色 | `#ff0000` | エラーメッセージのテキスト色 |
+
+### `plot`
+
+データプロット枠（`plots { P1: plot { ... } }`）のクロームを制御します。3 段カスケード: エンジンデフォルト → この `plot { ... }` 擬似要素 → プロットごとの inline `style { ... }`。詳細は [DSL Plot — 外部 `.astyle` カスケード](ja-DSL-Plot#外部-astyle-カスケード) を参照。
+
+| プロパティ | 型 | デフォルト | 説明 |
+|-----------|-----|-----------|------|
+| `fill_color` | 色 | `#ffffff` | プロット描画域の背景色（inline の `background` に対応） |
+| `color` | 色 | `#000000` | 軸線・外枠色（inline の `border_color` に対応） |
+| `width` | 長さ | `0.25mm` | 外枠線幅（inline の `border_width` に対応） |
+| `sub_color` | 色 | `#cccccc` | グリッド線色（inline の `grid_color` に対応） |
+| `font_size` | 長さ | `1.8mm` | 目盛・軸ラベルのサイズ |
+| `font_color` | 色 | `#000000` | 目盛・軸・凡例テキスト色（inline の `text_color` に対応） |
+
+```astyle
+plot {
+    fill_color: #f0f8ff;
+    color: #003366;
+    sub_color: #aaccdd;
+    font_size: 2.0mm;
+}
+```
