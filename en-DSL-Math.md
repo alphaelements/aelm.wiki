@@ -93,7 +93,11 @@ You may also paste the Unicode codepoint directly (e.g. `α`, `Σ`).
 
 ### Absolute value
 
-`|expr|` typesets as an absolute-value fence around `expr`.
+`|expr|` typesets as an absolute-value fence around `expr`. The vertical bars auto-size to span the content height — for example `|\frac{1}{\frac{2}{3}}|` produces bars that cover the nested fraction exactly.
+
+### Spacing commands
+
+`\quad` (1 em), `\qquad` (2 em), `\,` (thin space, 3/18 em), `\:` (medium space, 4/18 em), `\;` (thick space, 5/18 em), `\!` (negative thin space, −3/18 em). These work inside math fences to fine-tune spacing between atoms.
 
 ### Matrices
 
@@ -114,7 +118,7 @@ Environments: `pmatrix` (parens), `bmatrix` (brackets), `vmatrix` (single bars),
 - Style-changing commands (`\textbf`, `\mathrm`, `\mathbf` outside the small built-in set).
 - Equation numbering, alignment environments (`align`, `eqnarray`).
 - `\begin{cases}`, `\binom`, `\overline`, `\underline`, `\hat`, `\bar`, `\vec` — accent / overline glyphs are not in the catalog yet.
-- `\quad`, `\,`, `\;`, `\:` spacing macros are silently dropped (planned).
+- `\mathbb`, `\mathcal` font-switching commands (glyphs are in the catalogue but not yet wired to the resolver).
 
 Unknown commands and unparseable fences fall back to the literal source text inside the note (so the author can see what was rejected) instead of crashing the render.
 
