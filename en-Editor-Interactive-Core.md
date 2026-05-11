@@ -8,18 +8,19 @@ Under the hood the WebView dispatches gestures against a shared **`InteractiveIt
 
 ## 1. Gesture matrix
 
-| Gesture | Part | Module | `block()` | `flow_node()` | Bundle pin | Note | Plot |
-|---------|------|--------|-----------|---------------|------------|------|------|
-| **Drag to reposition** | ✓ | ✓ | ✓ | ✓ | — | ✓ | ✓ |
-| **Rotate (`R` / menu)** | ✓ | ✓ | ✓ | — | — | ✓ | — |
-| **Mirror (`M` / menu)** | ✓ | ✓ | — | — | — | — | — |
-| **Right-click lock menu** | ✓ | ✓ | ✓ | ✓ | — | ✓ | ✓ |
-| **Delete (`Del` / menu)** | ✓ | ✓ | ✓ | ✓ | — | ✓ | — |
-| **Double-click drilldown** | multi-unit only | ✓ | when matching `ModuleDef` | — | ✓ (→ bundle) | — | — |
-| **Code ↔ canvas highlight** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| **Toggle visibility (`V` / menu)** | — | — | — | — | — | ✓ | — |
+| Gesture | Part | Module | `block()` | `flow_node()` | Bundle pin | Note | Plot | Figure |
+|---------|------|--------|-----------|---------------|------------|------|------|--------|
+| **Drag to reposition** | ✓ | ✓ | ✓ | ✓ | — | ✓ | ✓ | ✓ |
+| **Rotate (`R` / menu)** | ✓ | ✓ | ✓ | — | — | ✓ | — | ✓ |
+| **Mirror (`M` / menu)** | ✓ | ✓ | — | — | — | — | — | — |
+| **Right-click lock menu** | ✓ | ✓ | ✓ | ✓ | — | ✓ | ✓ | ✓ |
+| **Delete (`Del` / menu)** | ✓ | ✓ | ✓ | ✓ | — | ✓ | — | ✓ |
+| **Double-click drilldown** | multi-unit only | ✓ | when matching `ModuleDef` | — | ✓ (→ bundle) | — | — | — |
+| **Code ↔ canvas highlight** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| **Toggle visibility (`V` / menu)** | — | — | — | — | — | ✓ | — | ✓ |
+| **Toggle interactive (menu)** | — | — | — | — | — | — | — | ✓ |
 
-A `—` means the gesture is not offered for that symbol kind. For instance right-clicking a `bundle_pin` does not surface the Lock submenu because locking a single bundle signal is not meaningful — the host module instance owns lock state for the whole group. **Notes** participate as their own kind with the same R / L / Del key shortcuts as symbols: dragging rewrites the `place:` hint, `R` advances `rot:` by 90°, `L` toggles between `unlocked` and `layout_locked`, `Del` removes the entire `<id>: note ...` block, and `V` flips `visible: true` ↔ `visible: false` (hidden notes still emit the memo placeholder marker so the canvas keeps a hit target). **Plots** support drag (rewrites `place:`) and lock (writes `lock:` inside the plot body), but rotation and mirror are intentionally disabled because plot frames are axis-aligned — rotated tick labels would be unreadable.
+A `—` means the gesture is not offered for that symbol kind. For instance right-clicking a `bundle_pin` does not surface the Lock submenu because locking a single bundle signal is not meaningful — the host module instance owns lock state for the whole group. **Notes** participate as their own kind with the same R / L / Del key shortcuts as symbols: dragging rewrites the `place:` hint, `R` advances `rot:` by 90°, `L` toggles between `unlocked` and `layout_locked`, `Del` removes the entire `<id>: note ...` block, and `V` flips `visible: true` ↔ `visible: false` (hidden notes still emit the memo placeholder marker so the canvas keeps a hit target). **Plots** support drag (rewrites `place:`) and lock (writes `lock:` inside the plot body), but rotation and mirror are intentionally disabled because plot frames are axis-aligned — rotated tick labels would be unreadable. **Figures** (all 7 primitives: `line`, `figure_rect`, `circle`, `ellipse`, `arc`, `arrow`, `figure_text`) support the full gesture set except mirror and drilldown. Dragging shifts `place:`/`from:`/`to:`/`center:` coordinates while leaving `size:` and `radius:` untouched. A per-figure `interactive: false` property excludes a figure from hit testing — useful for large background frames that would otherwise block clicks on components underneath. The context menu adds a "Toggle Interactive" entry to flip this property.
 
 ## 2. Gesture details
 
@@ -66,3 +67,7 @@ Every **Highlightable** item participates in bidirectional selection sync:
 **Why can't I drag a bundle pin?** Bundle-expanded pins are owned by their host module instance — dragging one would be ambiguous (does it move the signal, or drag out a new wire?). To reposition the whole group, drag the host module instance instead. Dragging out a new wire from a bundle pin is a separate gesture (click and hold on the pin tip) that remains available even without `Movable`.
 
 **Why does the retry edge in my flow chart slice through other nodes?** Auto-layout places unhinted primitives in a single row. Back-edges then go diagonally through whatever is between them. Add `place:` hints so the back-target sits in its own column or row. See [DSL-Placement-Hints §9a](DSL-Placement-Hints) for an example.
+
+**How do I restore a figure after "Toggle Interactive"?** Once a figure has `interactive: false`, it no longer responds to click, hover, keyboard shortcuts, or right-click — this is by design, because `interactive: false` removes the figure from the hit-test layer entirely. To restore interactivity, open the `.aelm` source file and delete the `interactive: false` line from that figure's block. The figure will return to the default `interactive: true` state on the next render.
+
+**What is the small diamond marker on hidden figures?** When a figure has `visible: false`, the renderer draws a small diamond-shaped placeholder at the figure's anchor point (similar to the memo icon drawn for hidden notes). This marker gives you a visual hit target so you can click the hidden figure, then press `V` to toggle it back to visible.
