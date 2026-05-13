@@ -86,6 +86,7 @@ Target schematic-level visual elements that are not components. These are bare k
 | `error` | DRC error markers |
 | `note` | Free-standing text annotations (`notes { N1: note "..." }`). Cascades over the engine's `font_size` / `font_color` defaults before each note's own inline `style { ... }` block applies. |
 | `plot` | Data plot frames (`plots { P1: plot { ... } }`). Controls the plot chrome — background, axis frame, grid lines, and text. Each plot's inline `style { ... }` takes precedence over the stylesheet rule. |
+| `figure` | Decoration shapes (`figures { R: figure_rect ... }`). Sets shared defaults — stroke color, stroke width, fill, and corner radius — before each figure's inline `style { ... }` overrides apply. |
 
 ## Cascade Order
 
@@ -221,6 +222,10 @@ Each pseudo-element supports a specific subset of properties:
 | `font_color` | color | `text`, `net_label`, `pin`, `note`, `plot` | Text color |
 | `background_color` | color | `background` | Alias for `color` on background |
 | `text_color` | color | `text` | Alias for `font_color` on text |
+| `stroke_color` | color | `figure` | Default outline color for all figures |
+| `stroke_width` | length | `figure` | Default outline width for all figures |
+| `fill` | color | `figure` | Default fill color for all figures |
+| `border_radius` | length | `figure` | Corner radius for `figure_rect` shapes (mm). `0` or absent = sharp corners. |
 
 #### Note inline style (per-note)
 
@@ -249,6 +254,42 @@ notes {
     ]
         place: (5, 0)
         style { text_align: left; }
+}
+```
+
+#### Figure inline style (per-figure)
+
+Shapes inside `figures { ... }` accept a per-shape `style { ... }` block. These properties override any `figure { ... }` pseudo-element rule in the `.astyle` file:
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `stroke_color` | color | Outline color |
+| `stroke_width` | length (mm) | Outline width |
+| `fill` | color | Fill color (`none` or `transparent` = no fill) |
+| `border_radius` | number (mm) | Corner radius for `figure_rect`. `0` or absent = sharp corners. |
+| `stroke_dash` | string | Dash pattern, e.g. `"4 2"` (dash length, gap length in mm) |
+| `stroke_cap` | `"butt"` / `"round"` / `"square"` | Line cap style |
+| `stroke_join` | `"miter"` / `"round"` / `"bevel"` | Line join style |
+
+Example — rounded label box with a cascade default from `.astyle`:
+
+```astyle
+/* my-board.astyle */
+figure {
+    stroke_color: #004488;
+    border_radius: 1.5mm;
+}
+```
+
+```aelm
+figures {
+    /* Inherits stroke_color and border_radius from the stylesheet */
+    FRAME: figure_rect place: (0, 0) size: (20, 10)
+        style { fill: "#e8f0ff"; }
+
+    /* Overrides the sheet border_radius with a tighter value */
+    BADGE: figure_rect place: (22, 0) size: (6, 4)
+        style { stroke_color: "#cc6600"; fill: "#fff3e0"; border_radius: 2.0; }
 }
 ```
 
@@ -469,6 +510,22 @@ Controls DRC error marker rendering.
 | `font_size` | length | `1.5mm` | Error message text size |
 | `font_color` | color | `#ff0000` | Error message text color |
 
+### `note`
+
+Controls the default appearance of free-standing text annotations in `notes { ... }` blocks. The three-layer cascade is: engine defaults → this `note { ... }` pseudo-element → per-note inline `style { ... }`.
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `font_size` | length | `2.0mm` | Note text size |
+| `font_color` | color | `#000000` | Note text color |
+
+```astyle
+note {
+    font_size: 2.2mm;
+    font_color: #333333;
+}
+```
+
 ### `plot`
 
 Controls the chrome of data plot frames (`plots { P1: plot { ... } }`). The three-layer cascade is: engine defaults → this `plot { ... }` pseudo-element → per-plot inline `style { ... }`. See [DSL Plot — External `.astyle` cascade](en-DSL-Plot#external-astyle-cascade) for details.
@@ -490,3 +547,24 @@ plot {
     font_size: 2.0mm;
 }
 ```
+
+### `figure`
+
+Controls the default appearance of all decoration shapes in `figures { ... }` blocks. The three-layer cascade is: engine defaults → this `figure { ... }` pseudo-element → per-figure inline `style { ... }`.
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `stroke_color` | color | `#888888` | Outline color for all figures |
+| `stroke_width` | length | `0.25mm` | Outline width for all figures |
+| `fill` | color | `none` | Fill color for all figures |
+| `border_radius` | length | `0` | Corner radius for `figure_rect` shapes (mm). `0` = sharp corners. |
+
+```astyle
+figure {
+    stroke_color: #004488;
+    stroke_width: 0.3mm;
+    border_radius: 1.5mm;
+}
+```
+
+Inline `style { ... }` on an individual figure always takes precedence over this rule. Properties not set in the inline style fall through to this pseudo-element, then to the engine defaults.

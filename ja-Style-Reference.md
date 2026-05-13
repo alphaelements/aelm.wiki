@@ -86,6 +86,7 @@ NPN {
 | `error` | DRC エラーマーカー |
 | `note` | 自由配置のテキスト注釈（`notes { N1: note "..." }`）。エンジン側の `font_size` / `font_color` デフォルトと note 個別の inline `style { ... }` の中間にカスケード。 |
 | `plot` | データプロット枠（`plots { P1: plot { ... } }`）。プロットのクローム — 背景・軸線・グリッド・テキストを制御。各プロットの inline `style { ... }` がこのルールより優先。 |
+| `figure` | 装飾シェイプ（`figures { R: figure_rect ... }`）。共通デフォルト — ストローク色・線幅・塗り・角丸半径 — を設定し、各 figure の inline `style { ... }` で上書き可能。 |
 
 ## カスケード順序
 
@@ -216,6 +217,10 @@ module Board {
 | `font_color` | 色 | `text`, `net_label`, `pin`, `note`, `plot` | テキスト色 |
 | `background_color` | 色 | `background` | `background` における `color` のエイリアス |
 | `text_color` | 色 | `text` | `text` における `font_color` のエイリアス |
+| `stroke_color` | 色 | `figure` | 全 figure のデフォルトアウトライン色 |
+| `stroke_width` | 長さ | `figure` | 全 figure のデフォルト線幅 |
+| `fill` | 色 | `figure` | 全 figure のデフォルト塗り色 |
+| `border_radius` | 長さ | `figure` | `figure_rect` の角丸半径（mm）。`0` または未指定 = シャープコーナー。 |
 
 #### note 専用 inline スタイル
 
@@ -244,6 +249,42 @@ notes {
     ]
         place: (5, 0)
         style { text_align: left; }
+}
+```
+
+#### figure 専用 inline スタイル
+
+`figures { ... }` 内の各シェイプには、`.astyle` の `figure { ... }` ルールより優先されるシェイプごとの `style { ... }` ブロックを書けます：
+
+| プロパティ | 型 | 説明 |
+|-----------|-----|------|
+| `stroke_color` | 色 | アウトライン色 |
+| `stroke_width` | 長さ (mm) | アウトライン幅 |
+| `fill` | 色 | 塗り色（`none` または `transparent` = 塗りなし） |
+| `border_radius` | 数値 (mm) | `figure_rect` の角丸半径。`0` または未指定 = シャープコーナー。 |
+| `stroke_dash` | 文字列 | 破線パターン（例: `"4 2"` — ダッシュ長・ギャップ長を mm で） |
+| `stroke_cap` | `"butt"` / `"round"` / `"square"` | 線端スタイル |
+| `stroke_join` | `"miter"` / `"round"` / `"bevel"` | 折れ線の接合スタイル |
+
+例 — `.astyle` の cascade デフォルトを利用した角丸ラベルボックス:
+
+```astyle
+/* my-board.astyle */
+figure {
+    stroke_color: #004488;
+    border_radius: 1.5mm;
+}
+```
+
+```aelm
+figures {
+    /* stylesheet から stroke_color と border_radius を継承 */
+    FRAME: figure_rect place: (0, 0) size: (20, 10)
+        style { fill: "#e8f0ff"; }
+
+    /* シート側の border_radius を狭い値で上書き */
+    BADGE: figure_rect place: (22, 0) size: (6, 4)
+        style { stroke_color: "#cc6600"; fill: "#fff3e0"; border_radius: 2.0; }
 }
 ```
 
@@ -460,6 +501,22 @@ DRC エラーマーカーの描画を制御します。
 | `font_size` | 長さ | `1.5mm` | エラーメッセージのテキストサイズ |
 | `font_color` | 色 | `#ff0000` | エラーメッセージのテキスト色 |
 
+### `note`
+
+`notes { ... }` ブロック内のテキスト注釈のデフォルト外観を制御します。3 段カスケード: エンジンデフォルト → この `note { ... }` 擬似要素 → note ごとの inline `style { ... }`。
+
+| プロパティ | 型 | デフォルト | 説明 |
+|-----------|-----|-----------|------|
+| `font_size` | 長さ | `2.0mm` | 注釈テキストサイズ |
+| `font_color` | 色 | `#000000` | 注釈テキスト色 |
+
+```astyle
+note {
+    font_size: 2.2mm;
+    font_color: #333333;
+}
+```
+
 ### `plot`
 
 データプロット枠（`plots { P1: plot { ... } }`）のクロームを制御します。3 段カスケード: エンジンデフォルト → この `plot { ... }` 擬似要素 → プロットごとの inline `style { ... }`。詳細は [DSL Plot — 外部 `.astyle` カスケード](ja-DSL-Plot#外部-astyle-カスケード) を参照。
@@ -481,3 +538,24 @@ plot {
     font_size: 2.0mm;
 }
 ```
+
+### `figure`
+
+`figures { ... }` ブロック内の全装飾シェイプのデフォルト外観を制御します。3 段カスケード: エンジンデフォルト → この `figure { ... }` 擬似要素 → figure ごとの inline `style { ... }`。
+
+| プロパティ | 型 | デフォルト | 説明 |
+|-----------|-----|-----------|------|
+| `stroke_color` | 色 | `#888888` | 全 figure のアウトライン色 |
+| `stroke_width` | 長さ | `0.25mm` | 全 figure のアウトライン幅 |
+| `fill` | 色 | `none` | 全 figure の塗り色 |
+| `border_radius` | 長さ | `0` | `figure_rect` の角丸半径（mm）。`0` = シャープコーナー。 |
+
+```astyle
+figure {
+    stroke_color: #004488;
+    stroke_width: 0.3mm;
+    border_radius: 1.5mm;
+}
+```
+
+各 figure の inline `style { ... }` は常にこのルールより優先されます。inline で指定されていないプロパティはこの擬似要素、さらにエンジンデフォルトへとフォールスルーします。
