@@ -58,9 +58,14 @@ INSTANCE_NAME: block(shape: SHAPE, label: "TEXT") [ { ports { ... } } ]
 ```
 
 - `shape:` — 必須。[Symbol Templates §12.1](ja-Stdlib-Symbols#ブロック図シンボル) のいずれかのブロックシェイプ名を指定します。例：`rect`, `rounded_rect`, `hexagon`, `cloud`, `cylinder`, `server`, `actor`, `antenna`, `oscillator_block` など。
-- `label:` — 省略可の文字列リテラル。シェイプ内部に描画されます。
+- `label:` — 省略可の文字列リテラル。ノードの表示テキストとしてシェイプ内部に描画されます（インスタンス識別子の代わりに描画）。省略時はインスタンス識別子がそのまま描画されます。識別子は `flow {}` エッジ・bundle タップ・DRC メッセージ・reverse-sync の参照名として常に保持されます。
 - 通常の `part` インスタンスで使える配置ヒント（`place:`, `rot:`, `mirror:`, `anchor:`, `lock:`, インライン `style { }`）はすべて利用可能です。
 - 末尾に `{ ports { ... } }` を置けば、実装なしで **インターフェース** だけ宣言できます（§4 参照）。
+
+> **Stage 1 の制限事項（#172）**。ラベルはシェイプの固定 bbox 内に描画されます。
+> シェイプより長い・多行・全角文字が多いラベルは枠をはみ出します。`\n` は
+> 無視されます（1 行で連結）。bbox の自動拡張と多行ワードラップは
+> #172 の Stage 2 / Stage 3 で対応予定です。
 
 ### 2.2 例
 
@@ -90,6 +95,12 @@ INSTANCE_NAME: flow_node(shape: SHAPE, label: "TEXT")
 ```
 
 使える `shape:` 値：`start`, `end`, `process`, `decision`, `io`, `subprocess`, `connector`, `document`, `delay`, `manual`（詳細は [Symbol Templates §12.3](ja-Stdlib-Symbols#フローチャート記号)）。
+
+`label:` は省略可。指定時はノードの表示テキストとして描画され、省略時はインスタンス識別子が描画されます。識別子は `flow { A -> B }` エッジと DRC メッセージの参照名として常に保持されます。
+
+> **Stage 1 の制限事項（#172）**。ブロック primitive と同じ制約：シェイプの bbox は
+> 固定なので、シェイプより長いラベルは枠をはみ出します。`\n` は無視されます。
+> bbox 自動拡張と多行ワードラップは Stage 2 / Stage 3 で対応予定です。
 
 ブロック系の `shape:`（例：`rect`）を `flow_node()` で指定すると `E_BD_004` が発生します（逆も同様、§6 参照）。
 

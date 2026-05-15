@@ -58,9 +58,15 @@ INSTANCE_NAME: block(shape: SHAPE, label: "TEXT") [ { ports { ... } } ]
 ```
 
 - `shape:` — required. Must name one of the block shapes listed in [Symbol Templates §12.1](en-Stdlib-Symbols#block-diagram-symbols). Examples: `rect`, `rounded_rect`, `hexagon`, `cloud`, `cylinder`, `server`, `actor`, `antenna`, `oscillator_block`, …
-- `label:` — optional string literal. Rendered inside the shape.
+- `label:` — optional string literal. Drawn as the node's display text (in place of the instance identifier). When omitted the instance identifier is drawn instead. The identifier remains the canonical reference name for `flow {}` edges, bundle taps, DRC messages, and reverse-sync.
 - Any instance hint accepted by a regular `part` instance (`place:`, `rot:`, `mirror:`, `anchor:`, `lock:`, inline `style { }`) is accepted here too.
 - An optional trailing body `{ ports { ... } }` declares an **interface** without any implementation (see §4).
+
+> **Stage 1 limitations (#172).** The label is rendered with a fixed
+> bounding box — long, multi-line, or wide-glyph labels can overflow
+> the chosen `shape:`. Newline characters (`\n`) are ignored. Auto-fit
+> (bbox expansion to the measured label) and multi-line wrapping are
+> tracked as Stage 2 / Stage 3 of #172.
 
 ### 2.2 Example
 
@@ -90,6 +96,13 @@ INSTANCE_NAME: flow_node(shape: SHAPE, label: "TEXT")
 ```
 
 Valid `shape:` values: `start`, `end`, `process`, `decision`, `io`, `subprocess`, `connector`, `document`, `delay`, `manual` (the full catalog lives in [Symbol Templates §12.3](en-Stdlib-Symbols#flow-chart-symbols)).
+
+`label:` is optional. When present it is drawn as the node's display text; when omitted the instance identifier is drawn. The identifier always remains the reference name used by `flow { A -> B }` edges and DRC messages.
+
+> **Stage 1 limitations (#172).** Same constraints as the block primitive: the
+> shape bounding box is fixed, so labels longer than the chosen `shape:`
+> overflow the body. Newlines (`\n`) are ignored. bbox auto-fit and
+> multi-line wrap are Stage 2 / Stage 3 follow-ups.
 
 Using a `shape:` that belongs to the block vocabulary (e.g. `rect`) on a `flow_node()` — or vice-versa — raises `E_BD_004` (see §6).
 
