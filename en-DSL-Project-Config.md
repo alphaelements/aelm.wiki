@@ -168,9 +168,11 @@ Import paths in `use "..."` statements are searched in this order:
 2. CLI `--library-dir` / `-L` flags (repeatable, in listed order)
 3. `.aproj` `libraries {}` entries (in declaration order)
 4. `AELM_LIBRARY_PATH` environment variable (PATH-formatted; OS-native separator)
-5. The standard library (`stdlib/`)
+5. The standard library (`stdlib/` next to the `.aproj`, or the WASM-embedded copy when no on-disk `stdlib/` exists)
 
 The first directory that contains a matching file wins. Duplicate paths (after `~` / `${VAR}` expansion and absolute-path normalization) are collapsed to the first occurrence.
+
+**User libraries always outrank the embedded stdlib.** Steps 1–4 run before the stdlib (step 5), and the VSCode extension's WASM-embedded stdlib is consulted last as a fallback for filenames that match the embedded tree. If you ship your own `passive.alib` through `libraries {}` (or pass it via the `imports.files` map from the host), every `use "passive.alib"` in the project resolves to your override — the embedded version is never returned for that filename. This is exercised by `test_library_paths_override_embedded_stdlib` in `aelm-wasm` so the contract cannot regress silently.
 
 ### Entry Metadata in `.alib` Files
 

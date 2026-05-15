@@ -168,9 +168,11 @@ libraries {
 2. CLI `--library-dir` / `-L` フラグ（繰り返し可、指定順）
 3. `.aproj` `libraries {}` のエントリ（宣言順）
 4. `AELM_LIBRARY_PATH` 環境変数（PATH 形式、OS ネイティブ区切り文字）
-5. 標準ライブラリ (`stdlib/`)
+5. 標準ライブラリ（`.aproj` 隣接の `stdlib/`、または隣接 `stdlib/` が無い場合は WASM 同梱版）
 
 最初に一致したディレクトリが優先されます。`~` / `${VAR}` 展開と絶対パス正規化の後で重複していれば、最初の出現のみが採用されます。
+
+**ユーザーライブラリは常に同梱 stdlib より優先されます。** 1〜4 のステップは stdlib（ステップ 5）より先に走り、VSCode 拡張機能の WASM 同梱 stdlib は同名ファイルが他で解決できない場合のフォールバックとしてのみ参照されます。`libraries {}` で独自の `passive.alib` を配布すれば（または ホスト側から `imports.files` マップに渡せば）、プロジェクト内のすべての `use "passive.alib"` がユーザー版に解決され、同梱版がその名前で返ることはありません。この契約は `aelm-wasm` の `test_library_paths_override_embedded_stdlib` で検証されており、サイレントに退行しないよう固定されています。
 
 ### `.alib` ファイル側のメタデータ
 
