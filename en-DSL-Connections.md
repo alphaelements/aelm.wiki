@@ -135,7 +135,48 @@ nets {
 }
 ```
 
-The `symbol:` body chooses which template renders the tap. When omitted, `ground` defaults to `gnd_flag` and `power` defaults to `power_flag`. `label_only: true` is parsed and stored on the IR for a future text-only mode.
+The `symbol:` body chooses which template renders the tap. When omitted, `ground` defaults to `gnd_flag` and `power` defaults to `power_flag`.
+
+### Label-only nets (v0.4.2+)
+
+Signal nets like `SDA`, `SCL`, or `CLK` typically appear as a plain text label on a wire stub rather than a flag glyph. Declare the net with `label_only: true` and every tap renders as text only:
+
+```
+nets {
+    SDA: signal { label_only: true }
+}
+instances {
+    R1: Resistor                    place: (0, 0)
+    S1: net SDA                     place: R1.p2(0, 3) rot: 270
+}
+```
+
+Label-only taps still flow through the same `place:` / `rot:` pipeline. The text follows the wire direction (0° / -90° / +90°) and is never drawn upside down.
+
+### Per-tap symbol override (v0.4.2+)
+
+A single tap can override the net's default symbol via its own `{ symbol: ... }` body. Useful when one ground net needs a mix of analog ground (`gnd_triangle`) and chassis ground (`gnd_earth`) symbols:
+
+```
+nets {
+    GND: ground { symbol: gnd_flag }
+}
+instances {
+    R1: Resistor                                    place: (0, 0)
+    G1: net GND                                     place: R1.p2(0, 3)   // inherits gnd_flag
+    G2: net GND { symbol: gnd_triangle }            place: R1.p1(0, 3)   // signal ground variant
+}
+```
+
+### Label position offset (v0.4.2+)
+
+`label_offset: (dx, dy)` shifts the rendered label from its default anchor by the given number of grid units. Use it when the label collides with a wire or another instance:
+
+```
+S1: net SDA { label_offset: (1, 0) }    place: R1.p2(0, 3) rot: 270
+```
+
+In the VSCode editor the label has its own draggable handle — drag the text and the editor writes `label_offset: (dx, dy)` back into the source automatically. The drag snaps to half-pitch (0.5 grid) and R rotates the underlying tap (and label) by 90°.
 
 ### Place taps as instances
 
@@ -158,8 +199,9 @@ Taps live in the same `instances { }` block as regular parts, so `place:` / `rot
 ### Authoring tips
 
 - Connect to taps explicitly with `<id>.pin` (e.g. `Rin.p1 -> G2.pin`); the router treats it as a normal point-to-point wire.
-- The bare-net-name shortcut `Rin.p1 -> GND` continues to work but follows the existing logical-net path (label-style routing). For tapped nets, prefer the explicit form.
+- The bare-net-name shortcut `Rin.p1 -> GND` is rewritten in v0.4.2+ to the *nearest* tap by Manhattan distance, so it produces a single physical wire to the closest flag instead of a star spanning every tap on the net.
 - Tap names should still be unique within the module (`G1`, `G2`, `G3`...) so the editor can stably select / drag / re-style each one.
+- Legacy `GND1: GND`, `VCC1: PWR` style stdlib flag instances are auto-migrated to net-taps in v0.4.2+. Multiple instances with the same prefix (`GND1` / `GND2` / `GND3`) share a single inferred net name (`GND`) so the canvas shows one unified label.
 
 ### DRC
 

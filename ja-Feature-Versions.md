@@ -59,6 +59,11 @@ toolchain リリース（および該当する場合は廃止予告 / 削除さ�
 | インスタンス単位 `show_pin_labels: bool` | `0.3.1` | — | — | [DSL モジュール定義](ja-DSL-Module-Definition) |
 | ネットタップ（`<id>: net <NetName>`）と `nets { N: type { symbol: ... } }` | `0.3.1` | — | — | [DSL Connections — ネットタップ](ja-DSL-Connections) |
 | プロットブロック（`plots {}` — 関数/CSV/サンプルトレース） | `0.4.0` | — | — | [DSL Plot](ja-DSL-Plot) |
+| ネットタップ ごとのシンボル上書き（`G2: net GND { symbol: gnd_triangle }`） | `0.4.2` | — | — | [DSL Connections — タップごとのシンボル上書き](ja-DSL-Connections) |
+| ネット `label_only: true`（旗グリフなしのテキストラベル） | `0.4.2` | — | — | [DSL Connections — ラベルのみネット](ja-DSL-Connections) |
+| ネットタップ `label_offset: (dx, dy)`（ラベル位置オフセット + インタラクティブドラッグ） | `0.4.2` | — | — | [DSL Connections — ラベル位置オフセット](ja-DSL-Connections) |
+| ベアネット参照の最近傍タップルーティング（`-> GND` が最寄りタップに解決） | `0.4.2` | — | — | [DSL Connections — 書き方のコツ](ja-DSL-Connections) |
+| 旧来フラグインスタンスの自動マイグレーション（`GND1: GND` → ネットタップ） | `0.4.2` | — | — | [DSL Connections — 書き方のコツ](ja-DSL-Connections) |
 
 プロットブロックには複数のサブ機能が含まれ、すべて `0.4.0` で導入: [samples raw 形式](ja-DSL-Plot#インラインサンプル)（bare `x, y` 行）、[外部 `.astyle` カスケード](ja-Style-Reference#plot)（`plot { ... }` 擬似要素）、[キャンバスインタラクティブ](ja-DSL-Plot#インタラクティブ操作)（ドラッグ + ロック）。
 

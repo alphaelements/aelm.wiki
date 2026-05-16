@@ -72,3 +72,20 @@ Components support 5 lock levels that control what can be modified:
 | `full_locked` | Nothing is modifiable -- the component is completely frozen. |
 
 Lock levels are stored in the `.astyle` file and can be changed via the `L` key (toggles between `unlocked` and `layout_locked`) or the context menu (all 5 levels available).
+
+## 8. Net-tap label drag (v0.4.2+)
+
+Net taps (`<id>: net <NetName>` instances) expose **two** independent interactive handles on the canvas:
+
+1. **Flag glyph** — the connection point. Behaves like any other component: drag moves the tap (and its wire endpoint), `R` rotates it, `L` locks it.
+2. **Label text** — the rendered net name (e.g. `GND`, `VCC`, `SDA`). A separate draggable handle so you can nudge the label without moving the wire.
+
+When you drag the label:
+
+- The drag **snaps to half-pitch** (0.5 grid units = 1.27mm) so labels can sit between wire grid lines.
+- The delta is written back into the tap body as `label_offset: (dx, dy)`, accumulated on top of any existing offset.
+- The handle's bbox is sized from the label text, so longer net names get larger drag targets automatically.
+
+When you press **R** with the label selected, the rotation is forwarded to the underlying tap — the flag and label rotate together. The text never appears upside-down: at R0 / R180 it renders horizontally, at R90 it rotates -90°, at R270 it rotates +90°.
+
+For `label_only: true` nets, only the label handle exists (there is no flag glyph). The text still picks up the tap's rotation and the `label_offset:` is editable through the same drag gesture.

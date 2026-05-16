@@ -59,6 +59,11 @@ The columns:
 | Per-instance `show_pin_labels: bool` | `0.3.1` | — | — | [DSL Module Definition](en-DSL-Module-Definition) |
 | Net taps (`<id>: net <NetName>`) + `nets { N: type { symbol: ... } }` | `0.3.1` | — | — | [DSL Connections — Net Taps](en-DSL-Connections#net-taps--shared-power--gnd-symbols) |
 | Plot block (`plots {}` with function / CSV / sample traces) | `0.4.0` | — | — | [DSL Plot](en-DSL-Plot) |
+| Net tap per-tap symbol override (`G2: net GND { symbol: gnd_triangle }`) | `0.4.2` | — | — | [DSL Connections — Per-tap symbol override](en-DSL-Connections#per-tap-symbol-override-v042) |
+| Net `label_only: true` (text-only labels, no flag glyph) | `0.4.2` | — | — | [DSL Connections — Label-only nets](en-DSL-Connections#label-only-nets-v042) |
+| Net tap `label_offset: (dx, dy)` (per-tap label nudging + interactive drag) | `0.4.2` | — | — | [DSL Connections — Label position offset](en-DSL-Connections#label-position-offset-v042) |
+| Bare net-ref nearest-tap routing (`-> GND` resolves to closest tap) | `0.4.2` | — | — | [DSL Connections — Authoring tips](en-DSL-Connections#authoring-tips) |
+| Auto-migration of legacy flag instances (`GND1: GND` → net tap) | `0.4.2` | — | — | [DSL Connections — Authoring tips](en-DSL-Connections#authoring-tips) |
 
 The plot block includes several sub-features, all introduced in `0.4.0`: [samples raw form](en-DSL-Plot#inline-samples) (bare `x, y` rows), [external `.astyle` cascade](en-Style-Reference#plot) (`plot { ... }` pseudo-element), and [canvas interactivity](en-DSL-Plot#interactivity) (drag + lock).
 
