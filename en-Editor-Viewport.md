@@ -51,12 +51,10 @@ Grid behavior:
 
 ## 5. Zoom Commands
 
-The following commands provide quick navigation (future implementation):
-
-| Command | Description |
-|---------|-------------|
-| `aelm.zoomToFit` | Fit the entire circuit in the visible area. Useful after opening a file or losing your place. |
-| `aelm.resetZoom` | Reset the zoom level to 100% (1:1 scale). |
+| Command | Default keybinding | Description |
+|---------|-------------------|-------------|
+| `aelm.zoomToFit` | `Ctrl+0` (`Cmd+0` on macOS) | Centre the canvas on the circuit and scale it to fit with a 10% margin. Honours every visible artefact — components, routed wires, notes, figures, and plots — so off-canvas annotations are pulled into view. Works the same for `circuit`, `block_diagram`, and `flow_chart` modules. Also available from the command palette (`AELM: Zoom to Fit`), the screen-full button in the editor title bar, and the floating overlay button at the top-right of the canvas. |
+| `aelm.resetZoom` | `Ctrl+Shift+0` (`Cmd+Shift+0` on macOS) | Restore the viewport to centre `(0, 0)` at the default zoom of 15 px/mm — the same state a freshly-opened editor uses. Also available from the command palette (`AELM: Reset Zoom`), the zoom-out button in the editor title bar, and the floating overlay button next to Zoom to Fit. |
 
 ## 6. Coordinate System
 

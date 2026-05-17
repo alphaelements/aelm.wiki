@@ -16,13 +16,13 @@ The following commands are registered by the AELM extension. Each command ID can
 | `aelm.undo` | Undo | Ctrl+Z (Cmd+Z on Mac) | Custom editor active |
 | `aelm.redo` | Redo | Ctrl+Shift+Z / Ctrl+Y (Cmd+Shift+Z / Cmd+Y on Mac) | Custom editor active |
 | `aelm.toggleGrid` | Toggle Grid Display | -- | Custom editor active |
-| `aelm.zoomToFit` | Zoom to Fit | -- | Custom editor active |
-| `aelm.resetZoom` | Reset Zoom | -- | Custom editor active |
+| `aelm.zoomToFit` | Zoom to Fit | Ctrl+0 (Cmd+0 on Mac) | Custom editor active |
+| `aelm.resetZoom` | Reset Zoom | Ctrl+Shift+0 (Cmd+Shift+0 on Mac) | Custom editor active |
 | `aelm.showDiagramOnly` | Show Diagram Only | -- | Code-only mode |
 | `aelm.showCodeOnly` | Show Code Only | -- | Custom editor mode |
 | `aelm.showSideBySide` | Show Side by Side | -- | Any mode |
 | `aelm.exportSvg` | Export as SVG | -- | Custom editor active |
-| `aelm.exportPng` | Export as PNG | -- | Disabled (future) |
+| `aelm.exportPng` | Export as PNG | -- | Custom editor active |
 
 ## 3. Keyboard Shortcuts
 
@@ -63,7 +63,7 @@ AELM uses a **unified undo manager** that coordinates across `.aelm` and `.astyl
 
 ### SVG Export
 
-Invoke `aelm.exportSvg` from the Command Palette or the editor title bar icon. A save dialog appears, and the current document is rendered to an SVG file via the WASM engine. The exported SVG preserves all components, wires, labels, and styling.
+Invoke `aelm.exportSvg` from the Command Palette or the editor title bar icon. A save dialog appears with the default file name derived from the active `.aelm` document (e.g. `amplifier.svg`), and the current document is rendered to an SVG file via the WASM engine. The exported SVG preserves all components, wires, labels, and styling. SVG dimensions use 15 px/mm (matching the editor's default zoom) and are capped at A2 landscape size (8910 px on the longer axis) by default. The `max_pixels` export option can override this limit.
 
 Requirements:
 - The WASM engine must be loaded (the extension activates it automatically when opening `.aelm` files).
@@ -71,7 +71,12 @@ Requirements:
 
 ### PNG Export
 
-PNG export is planned for a future release. The `aelm.exportPng` command is registered but currently disabled.
+Invoke `aelm.exportPng` from the Command Palette or the editor title bar icon. The command generates an SVG via the WASM engine, then rasterizes it through the WebView Canvas at 2× resolution. A save dialog appears with the default file name derived from the active document (e.g. `amplifier.png`).
+
+Requirements:
+- The WASM engine must be loaded.
+- The document must parse without errors.
+- A WebView panel for the document must be open (the Canvas API is used for rasterization).
 
 ## 7. Editor Title Bar Icons
 
@@ -79,6 +84,7 @@ The AELM Custom Editor adds icons to the editor tab's title bar for quick access
 
 - **View mode toggle icons** -- Switch between diagram-only, code-only, and side-by-side views without using the Command Palette.
 - **Export SVG button** -- One-click export of the current schematic.
+- **Export PNG button** -- One-click rasterized export at 2× resolution.
 
 These icons are grouped in the navigation area of the editor tab and are only visible when an `.aelm` file is open in the Custom Editor.
 
