@@ -286,6 +286,6 @@ WASM API: `apply_plot_move(source, plot_id, dx, dy)` / `apply_plot_lock(source, 
 ## 関連
 
 - [DSL Notes](ja-DSL-Notes) — Phase 1 アノテーション層。
-- [DSL Figures](ja-DSL-Notes#figures-block) — Phase 2。
+- [DSL Figure](ja-DSL-Figure) — 兄弟の装飾ブロック（線・図形・パラメトリック曲線・ミラー）。
 - [DSL Math](ja-DSL-Math) — note 内 LaTeX 数式（Phase 3）。
 - [Feature Versions](ja-Feature-Versions) — 機能ごとの追加バージョン。

@@ -64,6 +64,9 @@ toolchain リリース（および該当する場合は廃止予告 / 削除さ�
 | ネットタップ `label_offset: (dx, dy)`（ラベル位置オフセット + インタラクティブドラッグ） | `0.4.2` | — | — | [DSL Connections — ラベル位置オフセット](ja-DSL-Connections) |
 | ベアネット参照の最近傍タップルーティング（`-> GND` が最寄りタップに解決） | `0.4.2` | — | — | [DSL Connections — 書き方のコツ](ja-DSL-Connections) |
 | 旧来フラグインスタンスの自動マイグレーション（`GND1: GND` → ネットタップ） | `0.4.2` | — | — | [DSL Connections — 書き方のコツ](ja-DSL-Connections) |
+| アノテーション `figures {}` ブロック（line / rect / circle 等） | `0.4.0` | — | — | [DSL Figure](ja-DSL-Figure) |
+| パラメトリック曲線フィギュア（`figures {}` 内の `parametric`） | `0.4.2` | — | — | [DSL Figure — Parametric](ja-DSL-Figure#parametric) |
+| パターン / ミラーフィギュア（`figures {}` 内の `pattern` / `mirror`） | `0.4.2` | — | — | [DSL Figure — Pattern & Mirror](ja-DSL-Figure#pattern--mirror) |
 
 プロットブロックには複数のサブ機能が含まれ、すべて `0.4.0` で導入: [samples raw 形式](ja-DSL-Plot#インラインサンプル)（bare `x, y` 行）、[外部 `.astyle` カスケード](ja-Style-Reference#plot)（`plot { ... }` 擬似要素）、[キャンバスインタラクティブ](ja-DSL-Plot#インタラクティブ操作)（ドラッグ + ロック）。
 

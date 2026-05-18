@@ -64,6 +64,9 @@ The columns:
 | Net tap `label_offset: (dx, dy)` (per-tap label nudging + interactive drag) | `0.4.2` | — | — | [DSL Connections — Label position offset](en-DSL-Connections#label-position-offset-v042) |
 | Bare net-ref nearest-tap routing (`-> GND` resolves to closest tap) | `0.4.2` | — | — | [DSL Connections — Authoring tips](en-DSL-Connections#authoring-tips) |
 | Auto-migration of legacy flag instances (`GND1: GND` → net tap) | `0.4.2` | — | — | [DSL Connections — Authoring tips](en-DSL-Connections#authoring-tips) |
+| Annotation `figures {}` block (line / rect / circle / etc.) | `0.4.0` | — | — | [DSL Figure](en-DSL-Figure) |
+| Parametric curve figure (`parametric` keyword) | `0.4.2` | — | — | [DSL Figure — Parametric](en-DSL-Figure#parametric) |
+| Pattern / mirror figure (`pattern` / `mirror` keyword) | `0.4.2` | — | — | [DSL Figure — Pattern & Mirror](en-DSL-Figure#pattern--mirror) |
 
 The plot block includes several sub-features, all introduced in `0.4.0`: [samples raw form](en-DSL-Plot#inline-samples) (bare `x, y` rows), [external `.astyle` cascade](en-Style-Reference#plot) (`plot { ... }` pseudo-element), and [canvas interactivity](en-DSL-Plot#interactivity) (drag + lock).
 

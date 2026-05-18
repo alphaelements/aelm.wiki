@@ -286,6 +286,6 @@ Pin-relative anchors that reference an unknown instance emit `E_PLOT_003`.
 ## See also
 
 - [DSL Notes](en-DSL-Notes) — the Phase 1 annotation layer.
-- [DSL Figures](en-DSL-Notes#figures-block) — Phase 2.
+- [DSL Figure](en-DSL-Figure) — sibling decoration block (lines, shapes, parametric curves, mirrors).
 - [DSL Math](en-DSL-Math) — the LaTeX typesetter for note bodies (Phase 3).
 - [Feature Versions](en-Feature-Versions) — when each feature was introduced.

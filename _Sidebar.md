@@ -16,6 +16,8 @@
   * [Placement Hints](en-DSL-Placement-Hints)
   * [Expressions & Values](en-DSL-Expressions-Values)
   * [Notes](en-DSL-Notes)
+  * [Figure](en-DSL-Figure)
+  * [Plot](en-DSL-Plot)
   * [Math (LaTeX subset)](en-DSL-Math)
   * [Project Config](en-DSL-Project-Config)
 * Style Reference
@@ -65,6 +67,8 @@
   * [配置ヒント](ja-DSL-Placement-Hints)
   * [式と値](ja-DSL-Expressions-Values)
   * [ノート](ja-DSL-Notes)
+  * [Figure](ja-DSL-Figure)
+  * [Plot](ja-DSL-Plot)
   * [数式（LaTeX サブセット）](ja-DSL-Math)
   * [プロジェクト設定](ja-DSL-Project-Config)
 * スタイルリファレンス
