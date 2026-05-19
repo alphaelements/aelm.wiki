@@ -184,7 +184,7 @@ library {
     version: "0.1.0"
     license: "MIT"
     authors: ["Alice", "Bob"]
-    aelm_version: ">=0.5.0"
+    aelm_version: ">=0.4.2"
 }
 
 part OpAmpGeneric { ... }
