@@ -711,6 +711,66 @@ part PE {
 }
 ```
 
+### 接続ラベル（シグナルラベル）
+
+接続ラベルはネット上の信号方向を示します。ネットが電気型（`input`, `output`,
+`bidirectional`, `passive`）付きで宣言されると、対応するシグナルラベルシンボルが
+デフォルトのフラグ形状として自動的に使われます。`nets {}` ブロック内の `symbol:`
+やタップごとのオーバーライドで明示的に指定することもできます。
+
+`stdlib/parts/signal.alib` で提供されます。
+
+#### `signal_label_input`
+
+ピン方向に先端が向く五角形フラグ — 入力信号を示します。
+
+```
+nets {
+    Vin: input { symbol: signal_label_input }
+}
+```
+
+#### `signal_label_output`
+
+ピンと反対方向に先端が向く五角形フラグ — 出力信号を示します。
+
+```
+nets {
+    Vout: output { symbol: signal_label_output }
+}
+```
+
+#### `signal_label_bidir`
+
+六角形の双方向矢印形状 — 双方向信号を示します。
+
+```
+nets {
+    SDA: bidirectional { symbol: signal_label_bidir }
+}
+```
+
+#### `signal_label_tristate`
+
+ダイヤモンド形状 — トライステート信号を示します。`output` 電気型と明示的な
+`symbol:` オーバーライドで使用します。
+
+```
+nets {
+    DATA: output { symbol: signal_label_tristate }
+}
+```
+
+#### `signal_label_passive`
+
+矩形形状 — パッシブ/中継ラベルを示します。
+
+```
+nets {
+    MID: passive { symbol: signal_label_passive }
+}
+```
+
 ## 10. 設計規約
 
 ### グリッド配置
@@ -772,6 +832,11 @@ DIP（デュアルインラインパッケージ）番号付けは**反時計回
 | 34 | `gnd_triangle` | 電源/グランド | 1 | いいえ |
 | 35 | `gnd_earth` | 電源/グランド | 1 | いいえ |
 | 36 | `gnd_protective` | 電源/グランド | 1 | いいえ |
+| 37 | `signal_label_input` | 接続ラベル | 1 | いいえ |
+| 38 | `signal_label_output` | 接続ラベル | 1 | いいえ |
+| 39 | `signal_label_bidir` | 接続ラベル | 1 | いいえ |
+| 40 | `signal_label_tristate` | 接続ラベル | 1 | いいえ |
+| 41 | `signal_label_passive` | 接続ラベル | 1 | いいえ |
 
 ---
 

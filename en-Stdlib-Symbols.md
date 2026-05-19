@@ -717,6 +717,67 @@ part PE {
 }
 ```
 
+### Signal Labels
+
+Signal connection labels indicate signal direction on nets. When a net is
+declared with an electrical type (`input`, `output`, `bidirectional`,
+`passive`), the corresponding signal label symbol is used automatically
+as the default flag shape. You can also specify them explicitly via
+`symbol:` in a `nets {}` block or per-tap override.
+
+Available in `stdlib/parts/signal.alib`.
+
+#### `signal_label_input`
+
+Pentagonal flag with tip pointing toward the pin — marks an input signal.
+
+```
+nets {
+    Vin: input { symbol: signal_label_input }
+}
+```
+
+#### `signal_label_output`
+
+Pentagonal flag with tip pointing away from the pin — marks an output signal.
+
+```
+nets {
+    Vout: output { symbol: signal_label_output }
+}
+```
+
+#### `signal_label_bidir`
+
+Hexagonal double-arrow shape — marks a bidirectional signal.
+
+```
+nets {
+    SDA: bidirectional { symbol: signal_label_bidir }
+}
+```
+
+#### `signal_label_tristate`
+
+Diamond shape — marks a tri-state signal. Use with `output` electrical type
+and explicit `symbol:` override.
+
+```
+nets {
+    DATA: output { symbol: signal_label_tristate }
+}
+```
+
+#### `signal_label_passive`
+
+Rectangle shape — marks a passive / relay label.
+
+```
+nets {
+    MID: passive { symbol: signal_label_passive }
+}
+```
+
 ## 10. Design Conventions
 
 ### Grid Alignment
@@ -778,6 +839,11 @@ DIP (Dual In-line Package) numbering follows the **counter-clockwise** conventio
 | 34 | `gnd_triangle` | Power/Ground | 1 | No |
 | 35 | `gnd_earth` | Power/Ground | 1 | No |
 | 36 | `gnd_protective` | Power/Ground | 1 | No |
+| 37 | `signal_label_input` | Signal Label | 1 | No |
+| 38 | `signal_label_output` | Signal Label | 1 | No |
+| 39 | `signal_label_bidir` | Signal Label | 1 | No |
+| 40 | `signal_label_tristate` | Signal Label | 1 | No |
+| 41 | `signal_label_passive` | Signal Label | 1 | No |
 
 ---
 
