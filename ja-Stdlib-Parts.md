@@ -1906,6 +1906,45 @@ module power_example {
 
 ---
 
+## 接続ラベル (`signal.alib`)
+
+接続ラベルはネットの方向（入力 / 出力 / 双方向 / トライステート / パッシブ）を示す単一ピンパーツです。回路図上でモジュール境界の入出力点を視覚的にマーキングするのに使います。`PWR` / `GND` と違ってパーツ名と `net` 宣言をセットで使い、表示される文字列はインスタンス ID ではなくネット名になります — `nets {}` ブロックの記法は [`DSL 接続 — Net Taps`](ja-DSL-Connections#net-taps--shared-power--gnd-symbols) を参照してください。
+
+| パーツ           | インポートパス                  | ピン                      | シンボル                 | 説明                                  |
+|------------------|---------------------------------|---------------------------|--------------------------|---------------------------------------|
+| `SignalIn`       | `std::signal::SignalIn`         | `pin: input @1`           | `signal_label_input`     | ピン方向に先端が向く五角形 (入力)     |
+| `SignalOut`      | `std::signal::SignalOut`        | `pin: output @1`          | `signal_label_output`    | ピンと逆方向に先端が向く五角形 (出力) |
+| `SignalBidir`    | `std::signal::SignalBidir`      | `pin: bidirectional @1`   | `signal_label_bidir`     | 六角形の双方向矢印                    |
+| `SignalTristate` | `std::signal::SignalTristate`   | `pin: output @1`          | `signal_label_tristate`  | ダイヤモンド (トライステート出力)     |
+| `SignalPassive`  | `std::signal::SignalPassive`    | `pin: passive @1`         | `signal_label_passive`   | 矩形 (パッシブ / 中継ラベル)          |
+
+**使用例**
+
+```
+use std::passive::Resistor
+use std::signal::{SignalIn, SignalOut}
+
+module LPF {
+    nets {
+        Vin:  input  { symbol: signal_label_input }
+        Vout: output { symbol: signal_label_output }
+    }
+    instances {
+        R1:   Resistor place: (5, 0)
+        VIN:  net Vin  place: R1.p1(-3, 0)
+        VOUT: net Vout place: R1.p2(3, 0)
+    }
+    connections {
+        VIN.pin -> R1.p1
+        R1.p2   -> VOUT.pin
+    }
+}
+```
+
+注: `input` / `output` / `bidirectional` / `passive` の電気型を持つネットは、対応する `signal_label_*` シンボルを自動的にデフォルトとして選ぶため、上の例の明示的な `{ symbol: ... }` 指定は省略可能です。
+
+---
+
 ## クイックリファレンス表
 
 | パーツ       | インポートパス                 | パラメータ            | ピン数 | シンボル          |

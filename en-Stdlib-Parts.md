@@ -1937,6 +1937,45 @@ module power_example {
 
 ---
 
+## Signal Connection Labels (`signal.alib`)
+
+Signal labels are single-pin parts that annotate the direction of a net (input / output / bidirectional / tri-state / passive). Use them to mark module entry / exit points on a schematic. Unlike `PWR` / `GND`, the part name is paired with a `net` declaration so the displayed text is the net name, not the instance ID — see the `nets {}` block in the [`DSL Connections — Net Taps`](en-DSL-Connections#net-taps--shared-power--gnd-symbols) page.
+
+| Part             | Import Path                       | Pin                       | Symbol                   | Description                              |
+|------------------|-----------------------------------|---------------------------|--------------------------|------------------------------------------|
+| `SignalIn`       | `std::signal::SignalIn`           | `pin: input @1`           | `signal_label_input`     | Pentagonal flag, tip toward pin (input)  |
+| `SignalOut`      | `std::signal::SignalOut`          | `pin: output @1`          | `signal_label_output`    | Pentagonal flag, tip away from pin (output) |
+| `SignalBidir`    | `std::signal::SignalBidir`        | `pin: bidirectional @1`   | `signal_label_bidir`     | Hexagonal double-arrow (bidirectional)   |
+| `SignalTristate` | `std::signal::SignalTristate`     | `pin: output @1`          | `signal_label_tristate`  | Diamond (tri-state output)               |
+| `SignalPassive`  | `std::signal::SignalPassive`      | `pin: passive @1`         | `signal_label_passive`   | Rectangle (passive / relay label)        |
+
+**Usage Example**
+
+```
+use std::passive::Resistor
+use std::signal::{SignalIn, SignalOut}
+
+module LPF {
+    nets {
+        Vin:  input  { symbol: signal_label_input }
+        Vout: output { symbol: signal_label_output }
+    }
+    instances {
+        R1:   Resistor place: (5, 0)
+        VIN:  net Vin  place: R1.p1(-3, 0)
+        VOUT: net Vout place: R1.p2(3, 0)
+    }
+    connections {
+        VIN.pin -> R1.p1
+        R1.p2   -> VOUT.pin
+    }
+}
+```
+
+Note: nets declared with `input` / `output` / `bidirectional` / `passive` electrical type pick the matching `signal_label_*` symbol by default, so the explicit `{ symbol: ... }` clause shown above is optional.
+
+---
+
 ## Quick Reference Table
 
 | Part         | Import Path                    | Parameters           | Pins | Symbol            |
