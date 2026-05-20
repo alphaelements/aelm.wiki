@@ -2,7 +2,7 @@
 
 > :book: [日本語版はこちら](ja-DSL-Plot)
 
-Aelm renders data plots directly on the schematic via a `plots {}` block. Plots are pure decoration — DRC and routing skip them entirely. They live alongside `notes {}` and `figures {}` as the fourth annotation primitive (#192 Phase 4.0, available from `0.4.0`).
+Aelm renders data plots directly on the schematic via a `plots {}` block. Plots are pure decoration — DRC and routing skip them entirely. They live alongside `notes {}` and `figures {}` as the fourth annotation primitive (available from `0.4.0`).
 
 ## Quick example
 
@@ -142,6 +142,55 @@ y: { range: -1..1, grid: true }
 ```
 
 `grid: true` per axis emits dashed light-gray lines at every tick position.
+
+## Logarithmic axis
+
+Add `log: true` to any axis (x / y / y2) to switch sampling, coordinate
+mapping, and tick generation to a log10 scale. Useful for frequency
+response (Bode), impedance plots, thermal response, dynamic range, or
+any other domain that spans multiple decades.
+
+```
+x: { range: 1 .. 100000, label: "f [Hz]", log: true, grid: true }
+y: { range: -40 .. 5,    label: "|H(f)| [dB]",      grid: true }
+```
+
+Both `range:` endpoints must be positive (`log10(0)` and `log10(< 0)`
+are undefined). Data points with non-positive coordinates on a log axis
+are skipped instead of clipped onto the frame edge. Tick marks land on
+every visible decade (1, 10, 100, 1k, 10k, ...); when only one or two
+decades fall in range, sub-decade ticks at multiples 2× and 5× fill in.
+
+## Calc-driven traces
+
+When the module also defines a `calcs {}` block, trace expressions can
+reference any calc variable or formula result by name. Editing a
+variable in the WebView triggers a re-render of every dependent plot
+without re-parsing or re-laying out the schematic.
+
+```
+calcs {
+    R: var 10k type: Ohm
+    C: var 100n type: Farad
+    fc: formula "1 / (2 * pi * R * C)"
+}
+
+plots {
+    BODE_MAG: plot {
+        place: (0, 8)
+        size: (30, 15)
+        x: { range: 1 .. 100000, label: "f [Hz]", log: true, grid: true }
+        y: { range: -40 .. 5,    label: "Gain [dB]",       grid: true }
+        traces {
+            mag: y = 20*log(1 / sqrt(1 + (x/fc)^2)) label: "|H(f)|"
+        }
+    }
+}
+```
+
+The trace identifier `fc` resolves to the evaluated formula result; `R`
+and `C` resolve to base-SI numeric values (`10000.0`, `1.0e-7`). The
+sweep variable `x` always wins over any same-named calc identifier.
 
 ## Inline trace style
 

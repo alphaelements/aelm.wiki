@@ -2,7 +2,7 @@
 
 > **[English version / 英語版](en-Library-Publishing-Guide.md)**
 
-第三者が作成した parts ライブラリを AELM 回路から `use` で参照できるように配布する手順をまとめる（#134-P3 で導入）。
+第三者が作成した parts ライブラリを AELM 回路から `use` で参照できるように配布する手順をまとめる（`0.2.0` で導入）。
 
 ## 命名規則
 

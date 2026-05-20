@@ -4,8 +4,6 @@
 
 AELM は標準で 35 以上の組み込みシンボルテンプレートを備えており、一般的な回路図記号はほぼカバーしている。しかしベンダー固有のロゴ、独自形状のリレー、変形ブザーなど、組み込みに含まれない図形が必要な場合は、`.alib` / `.aelm` ファイル内に **`symbol {}` ブロック** を直接書くことで新しいシンボルを定義できる。記述したジオメトリは parse 時に検証され、組み込みシンボルと同じパイプラインで描画される。
 
-> 設計仕様の正本は [`BD-Symbol-Authoring`](https://gitlab.home:8888/apro/eda/aelm/-/blob/main/wiki/Specification/BD-Symbol-Authoring.md) を参照。
-
 ---
 
 ## §1 最短例
@@ -163,7 +161,7 @@ label_anchor: ( 0, -0.8 ) anchor: center
 
 配布可能なライブラリは `.alib` 群 + ライセンスを束ねたディレクトリ。各 `.alib`
 は consumer 側で semver チェックできるよう `library {}` メタデータを冒頭に
-置く（#134-P3）:
+置く:
 
 ```
 my-aelm-library/
@@ -180,7 +178,7 @@ my-aelm-library/
 
 命名規則・LICENSE / README テンプレ・GitHub 公開手順・consumer 側からの取り込みは [ライブラリ配布ガイド](ja-Library-Publishing-Guide.md) にまとめてある。
 
-本リポ内のサンプルは [`examples/custom-symbols-smoke/`](https://gitlab.home:8888/apro/eda/aelm/-/tree/main/examples/custom-symbols-smoke) にある。Option A DSL のみで一般的な 10 部品を再実装している。
+本リポ内のサンプルは [`examples/custom-symbols-smoke/`](https://github.com/alphaelements/aelm/tree/main/examples/custom-symbols-smoke) にある。Option A DSL のみで一般的な 10 部品を再実装している。
 
 ---
 
@@ -189,7 +187,7 @@ my-aelm-library/
 - 本体図形は **スタブの根元まで含めて描画する**（2端子部品なら `line (-0.5, 0) -> (0.5, 0)` を入れる）。意図が明示され、`W_SYM_001` も抑えられる。
 - `pin_length >= 0.5` を維持する。0 だと wire が本体を貫通し、SVG 上でショートに見える。
 - シンボル内の `text` は非対話の静的テキスト。op-amp の `+` / `−` 等の内部ラベルに最適。
-- ライブラリ `.alib` 編集の hot reload は `#134-P3` で実装済み。LSP は watched な `.aproj` / `.alib` 変更時に diagnostic を再発行するため、エディタを再起動せずに保存と同時に反映される。
+- ライブラリ `.alib` 編集の hot reload に対応済み。LSP は watched な `.aproj` / `.alib` 変更時に diagnostic を再発行するため、エディタを再起動せずに保存と同時に反映される。
 
 ---
 

@@ -4,9 +4,34 @@
 
 ## Overview
 
-Apply commands modify `.aelm` files programmatically. These are primarily debug tools used internally by the editor's reverse sync engine, but can be useful for scripting and automation. As of #133, these commands never touch `.astyle`.
+Apply commands modify `.aelm` files programmatically. These are primarily debug tools used internally by the editor's reverse sync engine, but can be useful for scripting and automation. These commands never touch `.astyle`.
 
-All apply commands modify files in-place. Use with version control.
+By default all apply commands modify files in-place. Use with version control.
+
+### Preview & structured output (`--dry-run` / `--json`)
+
+Every apply command accepts two global flags for non-destructive, machine-readable use:
+
+| Flag | Effect |
+|------|--------|
+| `--dry-run` | Write the modified source to **stdout** and leave the file untouched. Ideal for previewing an edit before committing it. |
+| `--json` | Emit a `{ success, data, diagnostics }` envelope to stdout (and do **not** write the file). `data.source` is the full modified source; `data.changes` is a per-line diff array of `{ line, old, new }`. |
+
+```jsonc
+// aelm apply-move circuit.aelm R1 12.7 20.32 --json
+{
+  "success": true,
+  "data": {
+    "source": "...full modified .aelm source...",
+    "changes": [
+      { "line": 3, "old": "        R1: Resistor", "new": "        R1: Resistor place: (5, 8)" }
+    ]
+  },
+  "diagnostics": []
+}
+```
+
+Without either flag, the legacy in-place write behavior is unchanged.
 
 ## Commands
 
@@ -25,7 +50,7 @@ aelm apply-move input.aelm instance_name x y
 | `x` | X coordinate in mm (auto-snapped to 2.54mm grid) |
 | `y` | Y coordinate in mm (auto-snapped to 2.54mm grid) |
 
-Modifies the `place:` inline hint in the `.aelm` file (#133). When the instance has no `place:` hint, a new one is inserted; otherwise the existing value is updated. Coordinates are automatically snapped to the 2.54mm grid. The co-located `.astyle` file is never modified.
+Modifies the `place:` inline hint in the `.aelm` file. When the instance has no `place:` hint, a new one is inserted; otherwise the existing value is updated. Coordinates are automatically snapped to the 2.54mm grid. The co-located `.astyle` file is never modified.
 
 ### `apply-lock`
 
@@ -50,7 +75,7 @@ Lock levels:
 | `route_locked` | Position and routing are locked |
 | `full_locked` | Fully locked (no modifications) |
 
-Modifies the `lock:` inline hint in the `.aelm` file (#133). `unlocked` removes the hint instead of writing a redundant annotation. The co-located `.astyle` file is never modified.
+Modifies the `lock:` inline hint in the `.aelm` file. `unlocked` removes the hint instead of writing a redundant annotation. The co-located `.astyle` file is never modified.
 
 ### `apply-rotate`
 
@@ -181,11 +206,17 @@ aelm apply-update-waypoints circuit.aelm R1.p2 Q1.b ""
 
 # Delete connection
 aelm apply-delete-connection circuit.aelm R1.p2 Q1.b
+
+# Preview a move without writing the file (modified source to stdout)
+aelm apply-move circuit.aelm R1 12.7 20.32 --dry-run
+
+# Get the edit as structured source + per-line diff
+aelm apply-move circuit.aelm R1 12.7 20.32 --json
 ```
 
 ## Notes
 
-- All apply commands modify files **in-place**. Always use version control to track changes.
+- By default all apply commands modify files **in-place**; use `--dry-run` or `--json` for a non-destructive preview. Always use version control to track changes.
 - These commands are primarily for debugging and testing the reverse sync engine.
 - Coordinates use millimeters and are automatically snapped to the 2.54mm grid.
 - Pin references use the `instance.pin` format (e.g., `R1.p1`, `Q1.b`, `U1.vcc`).

@@ -106,7 +106,7 @@ future addition or removal lands here as a row.
 | `aelm parse` | `0.1.0` | JSON parse dump. |
 | `aelm layout` | `0.1.0` | JSON layout dump. |
 | `aelm apply-*` | `0.2.0` | Reverse-sync mutations (move / lock / rotate / mirror / wire-reconnect / add-connection / update-waypoints / delete-connection). |
-| `aelm lib validate` / `lib compile` | `0.2.0` | Library authoring tools (#134-P3). |
+| `aelm lib validate` / `lib compile` | `0.2.0` | Library authoring tools. |
 | `aelm render` (unified backend, `--format svg/png`, `--embed-font`) | `0.2.1` | [BD-Render-Backend](BD-Render-Backend.md). |
 | `aelm migrate` | `0.2.1` | Adds `# aelm-version: <semver>` header. |
 

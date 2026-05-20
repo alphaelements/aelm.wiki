@@ -11,7 +11,7 @@
 ### ソースからビルド
 
 ```bash
-git clone https://gitlab.home/apro/eda/aelm.git
+git clone https://github.com/alphaelements/aelm.git
 cd aelm
 cargo install --path crates/aelm-cli
 ```
@@ -28,6 +28,37 @@ cargo install aelm
 |--------|------|
 | `-v` / `--verbose` | 出力の詳細度を上げる。重ね掛け可能: `-v` = Info, `-vv` = Debug, `-vvv` = Trace |
 | `-L` / `--library-dir <DIR>` | `use "..."` 解決用の追加ライブラリ検索ディレクトリを登録する。繰り返し可。`base_dir` の後、`.aproj` `libraries {}` エントリおよび `AELM_LIBRARY_PATH` の前に参照される。`~` および `${VAR}` が展開される |
+| `--ignore-version` | インポートしたライブラリの `library.aelm_version` 要件を満たさないときに出る `E_LIB_001` 診断を抑制する。要件自体が不正な場合 (`E_LIB_002`) は引き続き表示される |
+| `--json` | 人間向けテキストの代わりに構造化 JSON を出力する。`parse` / `check` / `fmt` / `layout` / `lib validate` および全 `apply-*` コマンドが対応（`pipeline` コマンドは常に JSON を出力）。[JSON 出力と MCP 連携](#json-出力と-mcp-連携) を参照 |
+| `--dry-run` | ファイルを変更せず、変更後のソースを標準出力に書き出す。`apply-*` と `fmt` で有効。他のコマンドでは無視される |
+
+## JSON 出力と MCP 連携
+
+CLI は一時ファイルや stderr のスクレイピングなしで自動エージェント（MCP サーバーなど）から駆動できるよう設計されています。これを支える 2 つの仕組みがあります。
+
+- **`--stdin`** — `parse` / `check` / `fmt` / `layout` はファイルパスの代わりに標準入力からソースを読み込みます。（`render` は同じ目的で `-` センチネルまたは位置引数の省略を使います。）
+- **`--json`** — 対応する各コマンドは結果を単一の統一エンベロープでラップします。
+
+```json
+{
+  "success": true,
+  "data": { "...コマンド固有..." },
+  "diagnostics": [
+    {
+      "code": "DRC-E001",
+      "severity": "error",
+      "message": "Unconnected pin: R1.p2",
+      "span": { "line": 15, "column": 5, "length": 5 }
+    }
+  ]
+}
+```
+
+- `success` は `error` 重大度の診断が 1 つでもあると `false` になります。
+- `data` は `null`／省略、またはコマンド固有の内容です（各コマンドの説明を参照）。
+- `diagnostics[].span` は `line` / `column`（いずれも 1 始まり）と `length`（バイト数）を使います。
+
+JSON は常に **標準出力** へ、（`--json` を使わない場合の）人間向け診断は **標準エラー出力** へ流れます。この分離により、コンシューマは標準出力を無条件に JSON としてパースできます。終了コードは従来通りで、JSON エンベロープを出力した後でもエラーがあれば非ゼロで終了します。
 
 ## 環境変数
 
@@ -115,23 +146,40 @@ aelm export-png input.aelm [-o output.png] [--dpi 300] [--grid] [-m module_name]
 
 ```bash
 aelm check input.aelm
+aelm check --stdin            # 標準入力からソースを読む
+aelm check input.aelm --json  # 構造化出力
 ```
 
-診断結果（エラー、警告）を標準エラー出力に出力します。終了コード: `0` = 問題なし、`1` = エラーあり。
+| フラグ | 説明 |
+|--------|------|
+| `input` | 入力 `.aelm` ファイル（`--stdin` 使用時は省略） |
+| `--stdin` | ファイルの代わりに標準入力からソースを読む |
+| `--json` | JSON エンベロープを出力。`data.summary` = `{ error_count, warning_count }`、すべてのパース／DRC／feature-version 診断は `diagnostics[]` に入る |
+| `--strict-feature-version` | 「ヘッダが使用機能より古い」警告をエラーに昇格させる |
+
+`--json` なしでは診断は標準エラー出力へ。終了コード: `0` = 問題なし（または警告のみ）、非ゼロ = エラーあり。`--json` 付きでもエンベロープを標準出力に出した上で終了コードはエラーを反映します。
 
 ### `fmt`
 
 `.aelm` ソースファイルをフォーマットします。
 
 ```bash
-aelm fmt input.aelm [--check]
+aelm fmt input.aelm                 # インプレース（デフォルト）
+aelm fmt input.aelm --check         # 検査のみ
+cat input.aelm | aelm fmt --stdin   # パイプ → 標準出力
+aelm fmt input.aelm -o -            # 標準出力へ整形、ファイルは変更しない
+aelm fmt input.aelm --json          # { formatted, changed }
 ```
 
 | フラグ | 説明 |
 |--------|------|
+| `input` | 入力 `.aelm` ファイル（`--stdin` 使用時は省略） |
+| `--stdin` | 標準入力からソースを読み、整形結果を標準出力に書く |
 | `--check` | フォーマット済みかチェック（未フォーマットなら終了コード 1、ファイルは変更しない） |
+| `-o, --output` | 出力ファイル。`-` を指定すると入力を変更せず標準出力に書く |
+| `--json` | `data.formatted`（整形後ソース）と `data.changed`（差分があったか）を持つ JSON エンベロープを出力 |
 
-`--check` なしの場合、ファイルをインプレースで整形します。
+`--check` / `--stdin` / `-o -` / `--json` のいずれも無い場合、`fmt` はファイルをインプレースで整形します（従来動作のまま）。
 
 ### `parse`
 
@@ -139,9 +187,15 @@ aelm fmt input.aelm [--check]
 
 ```bash
 aelm parse input.aelm
+aelm parse --stdin
+aelm parse input.aelm --json   # 統一エンベロープでラップ
 ```
 
-パースされた AST を JSON 形式で標準出力に出力します。パーサーの動作確認に便利です。
+| フラグ | 説明 |
+|--------|------|
+| `input` | 入力 `.aelm` ファイル（`--stdin` 使用時は省略） |
+| `--stdin` | ファイルの代わりに標準入力からソースを読む |
+| `--json` | パース結果（`parts`、`modules`、`bundles`、`library`）を統一 `{ success, data, diagnostics }` エンベロープでラップ。`--json` なしでは従来通り生の JSON オブジェクトを出力 |
 
 ### `layout`
 
@@ -149,13 +203,115 @@ aelm parse input.aelm
 
 ```bash
 aelm layout input.aelm [-m module_name]
+aelm layout --stdin
+aelm layout input.aelm --json
 ```
 
 | フラグ | 説明 |
 |--------|------|
+| `input` | 入力 `.aelm` ファイル（`--stdin` 使用時は省略） |
+| `--stdin` | ファイルの代わりに標準入力からソースを読む |
 | `-m, --module` | 対象モジュール（デフォルト: 最初のモジュール） |
+| `--json` | レイアウト結果（`layout`、`routing`、`diagnostics`）を統一エンベロープでラップ |
 
 計算済みレイアウト（コンポーネント位置、配線経路）を JSON 形式で標準出力に出力します。
+
+### `pipeline`
+
+複数のパイプラインステージを 1 プロセスで実行します。パース結果をステージ間で共有するため、`parse` / `check` / `render` を個別に呼ぶより大幅に高速です。出力は **常に** 統一 JSON エンベロープです。
+
+```bash
+aelm pipeline input.aelm --stages parse,check
+cat input.aelm | aelm pipeline --stdin --stages parse,check,render
+aelm pipeline input.aelm --stages render --render-format png --dpi 150
+```
+
+| フラグ | 説明 |
+|--------|------|
+| `input` | 入力 `.aelm` ファイル（`--stdin` 使用時は省略） |
+| `--stdin` | ファイルの代わりに標準入力からソースを読む |
+| `--stages` | カンマ区切りのステージ: `parse`、`check`、`render`（デフォルト: `parse,check`） |
+| `--render-format` | render ステージの形式: `svg`（デフォルト）または `png` |
+| `--dpi` | render ステージの PNG 解像度（デフォルト: `300`） |
+| `--theme` | render ステージのテーマ: `light`（デフォルト）または `dark` |
+| `-m, --module` | レンダリング／レイアウト対象モジュール |
+| `-s, --style` | render ステージの `.astyle` スタイルシート |
+
+`data` には要求した各ステージのキーが入ります。
+
+- `parse` → `{ module_count, part_count, modules, parts }`
+- `check` → `{ summary: { error_count, warning_count } }`
+- `render` → `{ format, image_base64, width_px, height_px }`。SVG の場合 `image_base64` は生の SVG XML を、PNG の場合は標準の base64 エンコード済み PNG バイト列を保持します。
+
+```json
+{
+  "success": true,
+  "data": {
+    "parse": { "module_count": 1, "part_count": 1, "modules": [], "parts": [] },
+    "check": { "summary": { "error_count": 0, "warning_count": 1 } },
+    "render": { "format": "svg", "image_base64": "<svg ...>", "width_px": 466, "height_px": 226 }
+  },
+  "diagnostics": []
+}
+```
+
+### `parts`
+
+標準ライブラリおよびユーザーライブラリのパーツカタログを閲覧する。ライブラリファイルを開かずに利用可能な部品を探すのに便利。
+
+```bash
+aelm parts list                              # 全パーツ（人間向け）
+aelm parts list --category passive --json    # カテゴリで絞り込み
+aelm parts info Resistor --json              # パーツ詳細
+aelm parts info Resistor --render-symbol --json   # シンボル SVG を埋め込む
+aelm parts search "cap" --limit 5 --json     # ファジー検索
+aelm parts info MyPart --from ./vendor.alib  # 特定の .alib から読み込む
+```
+
+| サブコマンド | 説明 |
+|------------|-------------|
+| `list [--category C]` | 全パーツ一覧（stdlib + `-L` ライブラリ） |
+| `info <name> [--render-symbol] [--from FILE]` | ピン・パラメータ・フットプリント・メタデータ・ソースを表示 |
+| `search <query> [--limit N]` | 名前・説明・カテゴリ・MPN をファジー検索 |
+
+各 JSON 結果には `source`（`stdlib` / `user`）と `source_file` が含まれる。`--render-symbol` はパーツのシンボルをインライン SVG 文字列として `symbol_svg` に埋め込む。
+
+### `symbols`
+
+シンボルテンプレートを列挙・レンダリングする。組み込みテンプレートと、スキャンしたライブラリ内のユーザー定義 `symbol {}` ブロックの両方が対象。
+
+```bash
+aelm symbols list --json                     # 組み込み + カスタム全て
+aelm symbols list --category passive         # カテゴリで絞り込み
+aelm symbols list --scan-project             # 隣接する .aproj のライブラリも含める
+aelm symbols info resistor --json            # ピン・bbox・描画コマンド・SVG
+aelm symbols info ic --params left=4 right=4 --json   # パラメトリックシンボル
+aelm symbols render resistor -o resistor.svg # ファイルへ出力（または stdout）
+```
+
+| サブコマンド | 説明 |
+|------------|-------------|
+| `list [--category C] [--scan-project]` | 組み込み + カスタムシンボルをカテゴリ別に一覧 |
+| `info <name> [--params K=V,...] [--from FILE]` | ピン・バウンディングボックス・描画コマンド数・レンダリング SVG |
+| `render <name> [-o FILE] [--params K=V,...]` | テンプレートを単体 SVG にレンダリング |
+
+パラメトリックシンボル（`ic` / `connector`）は `--params left=4 right=4` を受け付ける。`-o` を省略すると `render` は SVG を stdout に出力する。
+
+### `examples`
+
+ツールチェーンに同梱されたサンプル回路を閲覧する。
+
+```bash
+aelm examples list --json                    # 説明付きカタログ
+aelm examples list --category flow           # カテゴリで絞り込み
+aelm examples get hello --json               # ソーステキスト
+aelm examples get hello --render --json      # ソース + レンダリング SVG
+```
+
+| サブコマンド | 説明 |
+|------------|-------------|
+| `list [--category C]` | サンプル一覧（カテゴリ: `circuit`, `block`, `flow`, `gallery`, `math`, `calc`, `plot`, `figure`, `note`, `demo`） |
+| `get <name> [--render]` | ソースを返す。`--render` で `svg` に SVG を追加 |
 
 ## 使用例
 
@@ -199,20 +355,38 @@ aelm parse my_circuit.aelm
 
 # 特定モジュールのレイアウトをダンプ
 aelm layout my_circuit.aelm -m PowerSupply
+
+# --- MCP / スクリプト向け ---
+
+# パイプから検証、構造化出力
+cat my_circuit.aelm | aelm check --stdin --json
+
+# バッファをディスクに書かずに整形
+cat my_circuit.aelm | aelm fmt --stdin
+
+# ファイルを変更せず配置編集をプレビュー
+aelm apply-move my_circuit.aelm R1 5.08 10.16 --dry-run
+
+# 編集結果を構造化ソース＋差分として取得
+aelm apply-move my_circuit.aelm R1 5.08 10.16 --json
+
+# parse + check + render を 1 プロセスで実行
+cat my_circuit.aelm | aelm pipeline --stdin --stages parse,check,render
 ```
 
-### `lib validate` (#134-P3)
+### `lib validate`
 
 `.alib` ファイル 1 つまたはディレクトリをリントして配布可能品質を検査する。
 
 ```bash
-aelm lib validate <path> [--strict]
+aelm lib validate <path> [--strict] [--json]
 ```
 
 | フラグ | 説明 |
 |--------|------|
 | `<path>` | `.alib` ファイル、またはディレクトリ（再帰的に検索） |
 | `--strict` | メタデータ関連の警告 (L001, L002) をエラーに昇格させる |
+| `--json` | JSON エンベロープを出力。`data` = `{ files_checked, error_count, warning_count, findings[] }`、各 finding は `{ file, code, severity, message }` |
 
 Lint ルール:
 
@@ -225,7 +399,7 @@ Lint ルール:
 | L005   | part 名の重複                                  | エラー       |
 | L006   | 未知の symbol テンプレートを参照する part      | エラー       |
 
-### `lib compile` (#134-P3)
+### `lib compile`
 
 SVG サブセット・AELM DrawCommand JSON・`.alib` `symbol {}` ブロック間を変換する。
 
@@ -242,7 +416,7 @@ aelm lib compile <src> [-o <out>] [--to-json] [--to-aelm]
 
 受理する SVG サブセットは `<line>` / `<rect>` / `<circle>` / `<polyline>` / `<polygon>` / `<g>` と、`http://aelm.dev/ns` 名前空間の `<aelm:pin>` / `<aelm:label-anchor>` 要素。それ以外の要素が含まれると変換は中止される。
 
-## 組み込み stdlib (#134-P3)
+## 組み込み stdlib
 
 `aelm` バイナリは `include_dir!` により標準ライブラリを内蔵している。ファイルシステム上の stdlib が見つからない場合（`.aproj` 隣接に `stdlib/` が無い、`AELM_STDLIB_PATH` も未設定、バイナリ隣接にも無い）、初回実行時に `$TMPDIR/aelm-embedded-stdlib/` へ展開され、resolver の library paths に追加される。したがって `use "stdlib/parts/passive.alib"` はそのまま動作する。
 

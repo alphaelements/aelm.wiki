@@ -126,7 +126,7 @@ U1: OpAmp place: (12, 10) mirror: vertical
 
 ## 7a. Lock Level
 
-`lock:` controls how aggressively the layout engine can move an instance. Lock state is structural (it constrains placement), so it lives in the `.aelm` source — not in `.astyle`, which is reserved for visual properties (#133).
+`lock:` controls how aggressively the layout engine can move an instance. Lock state is structural (it constrains placement), so it lives in the `.aelm` source — not in `.astyle`, which is reserved for visual properties.
 
 ```
 R1: Resistor place: (5, 3) lock: layout_locked

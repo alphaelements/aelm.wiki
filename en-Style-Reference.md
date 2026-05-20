@@ -166,12 +166,12 @@ These properties apply to component selectors (`*`, type, and ID):
 | `font_color` | color | Text color for component labels |
 | `visible` | boolean | Toggle component visibility |
 | `rotation` | integer | Rotation in degrees (0, 90, 180, 270) |
-| `pin_labels` | boolean | Override the symbol's per-pin `show_label` default (#146). `false` hides every pin name on the matched component; `true` restores them even when the symbol was authored with `show_label: false`. |
-| `pin_numbers` | boolean | Override the symbol's per-pin `show_pin_number` default (#146). `true` surfaces pad numbers (`@N`) on the matched component. |
+| `pin_labels` | boolean | Override the symbol's per-pin `show_label` default. `false` hides every pin name on the matched component; `true` restores them even when the symbol was authored with `show_label: false`. |
+| `pin_numbers` | boolean | Override the symbol's per-pin `show_pin_number` default. `true` surfaces pad numbers (`@N`) on the matched component. |
 
-> **Deprecated (#133)**: `position:` and `lock_level:` used to be accepted on `#Id` selectors for reverse sync. They are now replaced by the `.aelm` inline hints `place:` and `lock:` respectively. Writing them in `.astyle` emits warnings W051 / W052 and has no effect on layout.
+> **Deprecated**: `position:` and `lock_level:` used to be accepted on `#Id` selectors for reverse sync. They are now replaced by the `.aelm` inline hints `place:` and `lock:` respectively. Writing them in `.astyle` emits warnings W051 / W052 and has no effect on layout.
 
-### Pin visibility cascade (#146)
+### Pin visibility cascade
 
 Custom symbols can choose whether each pin should show its name
 (`show_label:`) or pad number (`show_pin_number:`) at *authoring

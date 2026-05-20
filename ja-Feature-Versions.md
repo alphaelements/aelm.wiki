@@ -90,7 +90,7 @@ toolchain リリース（および該当する場合は廃止予告 / 削除さ�
 | `aelm parse` | `0.1.0` | JSON パース結果ダンプ |
 | `aelm layout` | `0.1.0` | JSON レイアウト結果ダンプ |
 | `aelm apply-*` | `0.2.0` | リバース sync 系（move / lock / rotate / mirror / wire-reconnect / add-connection / update-waypoints / delete-connection） |
-| `aelm lib validate` / `lib compile` | `0.2.0` | ライブラリオーサリングツール（#134-P3） |
+| `aelm lib validate` / `lib compile` | `0.2.0` | ライブラリオーサリングツール |
 | `aelm render` (統一バックエンド、`--format svg/png`、`--embed-font`) | `0.2.1` | [BD-Render-Backend](BD-Render-Backend.md) |
 | `aelm migrate` | `0.2.1` | `# aelm-version: <semver>` ヘッダー追加 |
 

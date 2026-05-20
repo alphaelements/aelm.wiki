@@ -2,7 +2,7 @@
 
 > **[Japanese version / 日本語版](ja-Library-Publishing-Guide.md)**
 
-This guide describes how to publish a parts library so that third parties can install and `use` it in their AELM circuits. Introduced in #134-P3.
+This guide describes how to publish a parts library so that third parties can install and `use` it in their AELM circuits. Introduced in `0.2.0`.
 
 ## Naming Convention
 

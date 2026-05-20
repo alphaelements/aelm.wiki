@@ -11,7 +11,7 @@
 ### From Source
 
 ```bash
-git clone https://gitlab.home/apro/eda/aelm.git
+git clone https://github.com/alphaelements/aelm.git
 cd aelm
 cargo install --path crates/aelm-cli
 ```
@@ -28,7 +28,37 @@ cargo install aelm
 |------|-------------|
 | `-v` / `--verbose` | Increase verbosity. Stackable: `-v` = Info, `-vv` = Debug, `-vvv` = Trace |
 | `-L` / `--library-dir <DIR>` | Register an extra library search directory for `use "..."` resolution. Repeatable. Consulted after `base_dir` but before `.aproj` `libraries {}` entries and `AELM_LIBRARY_PATH`. Accepts `~` and `${VAR}` references |
-| `--ignore-version` | Suppress `E_LIB_001` diagnostics emitted when an imported library's `library.aelm_version` requirement is not satisfied by the running AELM (#134-P3). Malformed requirements (`E_LIB_002`) are still surfaced |
+| `--ignore-version` | Suppress `E_LIB_001` diagnostics emitted when an imported library's `library.aelm_version` requirement is not satisfied by the running AELM. Malformed requirements (`E_LIB_002`) are still surfaced |
+| `--json` | Emit structured JSON instead of human-readable text. Supported by `parse`, `check`, `fmt`, `layout`, `lib validate`, and all `apply-*` commands (the `pipeline` command always emits JSON). See [JSON Output & MCP Integration](#json-output--mcp-integration) |
+| `--dry-run` | Write the modified source to stdout without touching the file. Meaningful for `apply-*` and `fmt`; ignored by other commands |
+
+## JSON Output & MCP Integration
+
+The CLI is designed to be driven by automated agents (e.g. an MCP server) without temp files or stderr scraping. Two facilities make this possible:
+
+- **`--stdin`** — `parse`, `check`, `fmt`, and `layout` read the source from stdin instead of a file path. (`render` uses the `-` sentinel or an omitted positional for the same purpose.)
+- **`--json`** — every supporting command wraps its result in a single, uniform envelope:
+
+```json
+{
+  "success": true,
+  "data": { "...command-specific..." },
+  "diagnostics": [
+    {
+      "code": "DRC-E001",
+      "severity": "error",
+      "message": "Unconnected pin: R1.p2",
+      "span": { "line": 15, "column": 5, "length": 5 }
+    }
+  ]
+}
+```
+
+- `success` is `false` when any `error`-severity diagnostic is present.
+- `data` is `null`/absent or command-specific (see each command below).
+- `diagnostics[].span` uses `line` / `column` (both 1-based) and `length` (in bytes).
+
+JSON always goes to **stdout**; human-readable diagnostics (when `--json` is *not* used) go to **stderr**. This separation lets a consumer parse stdout as JSON unconditionally. Exit codes are unchanged: a command that finds errors still exits non-zero even when it emitted a JSON envelope first.
 
 ## Environment Variables
 
@@ -116,23 +146,40 @@ Run parse and DRC validation.
 
 ```bash
 aelm check input.aelm
+aelm check --stdin            # read source from stdin
+aelm check input.aelm --json  # structured output
 ```
 
-Outputs diagnostics (errors, warnings) to stderr. Exit code: `0` = clean, `1` = errors found.
+| Flag | Description |
+|------|-------------|
+| `input` | Input `.aelm` file (omit when using `--stdin`) |
+| `--stdin` | Read source from stdin instead of a file |
+| `--json` | Emit a JSON envelope. `data.summary` = `{ error_count, warning_count }`; every parse/DRC/feature-version diagnostic is in `diagnostics[]` |
+| `--strict-feature-version` | Promote the "header older than features used" warning to an error |
+
+Without `--json`, diagnostics go to stderr. Exit code: `0` = clean (or warnings only), non-zero = errors found. With `--json`, the envelope is printed to stdout *and* the exit code still reflects errors.
 
 ### `fmt`
 
 Format `.aelm` source file.
 
 ```bash
-aelm fmt input.aelm [--check]
+aelm fmt input.aelm                 # in-place (default)
+aelm fmt input.aelm --check         # verify only
+cat input.aelm | aelm fmt --stdin   # pipe → stdout
+aelm fmt input.aelm -o -            # format to stdout, file untouched
+aelm fmt input.aelm --json          # { formatted, changed }
 ```
 
 | Flag | Description |
 |------|-------------|
+| `input` | Input `.aelm` file (omit when using `--stdin`) |
+| `--stdin` | Read source from stdin and write formatted output to stdout |
 | `--check` | Check if file is formatted (exit 1 if not, don't modify) |
+| `-o, --output` | Output file. Use `-` to write to stdout without modifying the input |
+| `--json` | Emit a JSON envelope with `data.formatted` (the formatted source) and `data.changed` (whether it differed) |
 
-Without `--check`, reformats the file in-place.
+Without `--check`, `--stdin`, `-o -`, or `--json`, `fmt` reformats the file in-place (unchanged legacy behavior).
 
 ### `parse`
 
@@ -140,9 +187,15 @@ Dump parse result as JSON (debug/inspection).
 
 ```bash
 aelm parse input.aelm
+aelm parse --stdin
+aelm parse input.aelm --json   # wrap in the unified envelope
 ```
 
-Outputs the parsed AST as JSON to stdout. Useful for debugging parser behavior.
+| Flag | Description |
+|------|-------------|
+| `input` | Input `.aelm` file (omit when using `--stdin`) |
+| `--stdin` | Read source from stdin instead of a file |
+| `--json` | Wrap the parse result (`parts`, `modules`, `bundles`, `library`) in the unified `{ success, data, diagnostics }` envelope. Without `--json`, the raw JSON object is printed as before |
 
 ### `layout`
 
@@ -150,13 +203,115 @@ Dump layout result as JSON (debug/inspection).
 
 ```bash
 aelm layout input.aelm [-m module_name]
+aelm layout --stdin
+aelm layout input.aelm --json
 ```
 
 | Flag | Description |
 |------|-------------|
+| `input` | Input `.aelm` file (omit when using `--stdin`) |
+| `--stdin` | Read source from stdin instead of a file |
 | `-m, --module` | Target module (default: first module) |
+| `--json` | Wrap the layout result (`layout`, `routing`, `diagnostics`) in the unified envelope |
 
 Outputs the computed layout (component positions, wire routes) as JSON to stdout.
+
+### `pipeline`
+
+Run multiple pipeline stages in a single process. The parse result is shared across stages, so `pipeline` is markedly faster than invoking `parse`, `check`, and `render` separately. Output is **always** the unified JSON envelope.
+
+```bash
+aelm pipeline input.aelm --stages parse,check
+cat input.aelm | aelm pipeline --stdin --stages parse,check,render
+aelm pipeline input.aelm --stages render --render-format png --dpi 150
+```
+
+| Flag | Description |
+|------|-------------|
+| `input` | Input `.aelm` file (omit when using `--stdin`) |
+| `--stdin` | Read source from stdin instead of a file |
+| `--stages` | Comma-separated stages: `parse`, `check`, `render` (default: `parse,check`) |
+| `--render-format` | `svg` (default) or `png` for the render stage |
+| `--dpi` | PNG resolution for the render stage (default: `300`) |
+| `--theme` | `light` (default) or `dark` for the render stage |
+| `-m, --module` | Module to render/lay out |
+| `-s, --style` | `.astyle` stylesheet for the render stage |
+
+`data` contains one key per requested stage:
+
+- `parse` → `{ module_count, part_count, modules, parts }`
+- `check` → `{ summary: { error_count, warning_count } }`
+- `render` → `{ format, image_base64, width_px, height_px }`. For SVG, `image_base64` holds the raw SVG XML; for PNG, it holds standard base64-encoded PNG bytes.
+
+```json
+{
+  "success": true,
+  "data": {
+    "parse": { "module_count": 1, "part_count": 1, "modules": [], "parts": [] },
+    "check": { "summary": { "error_count": 0, "warning_count": 1 } },
+    "render": { "format": "svg", "image_base64": "<svg ...>", "width_px": 466, "height_px": 226 }
+  },
+  "diagnostics": []
+}
+```
+
+### `parts`
+
+Browse the part catalog from the standard library and any user libraries. Useful for discovering available components without opening a library file.
+
+```bash
+aelm parts list                              # all parts, human-readable
+aelm parts list --category passive --json    # filter by category
+aelm parts info Resistor --json              # full part details
+aelm parts info Resistor --render-symbol --json   # include inline symbol SVG
+aelm parts search "cap" --limit 5 --json     # fuzzy search
+aelm parts info MyPart --from ./vendor.alib  # load from a specific .alib
+```
+
+| Subcommand | Description |
+|------------|-------------|
+| `list [--category C]` | List all parts (stdlib + `-L` libraries) |
+| `info <name> [--render-symbol] [--from FILE]` | Show pins, params, footprints, metadata, source |
+| `search <query> [--limit N]` | Fuzzy match on name, description, categories, MPN |
+
+Each JSON result carries a `source` (`stdlib` / `user`) and `source_file`. `--render-symbol` embeds the part's symbol as an inline SVG string under `symbol_svg`.
+
+### `symbols`
+
+Enumerate and render symbol templates — both the built-in templates and user-defined `symbol {}` blocks from scanned libraries.
+
+```bash
+aelm symbols list --json                     # all builtins + scanned customs
+aelm symbols list --category passive         # filter by category
+aelm symbols list --scan-project             # include adjacent .aproj libraries
+aelm symbols info resistor --json            # pins, bbox, draw commands, SVG
+aelm symbols info ic --params left=4 right=4 --json   # parametric symbol
+aelm symbols render resistor -o resistor.svg # render to file (or stdout)
+```
+
+| Subcommand | Description |
+|------------|-------------|
+| `list [--category C] [--scan-project]` | List builtin + custom symbols, grouped by category |
+| `info <name> [--params K=V,...] [--from FILE]` | Pins, bounding box, draw-command count, rendered SVG |
+| `render <name> [-o FILE] [--params K=V,...]` | Render a template to standalone SVG |
+
+Parametric symbols (`ic`, `connector`) accept `--params left=4 right=4`. Without `-o`, `render` writes SVG to stdout.
+
+### `examples`
+
+Browse the example circuits bundled with the toolchain.
+
+```bash
+aelm examples list --json                    # catalog with descriptions
+aelm examples list --category flow           # filter by category
+aelm examples get hello --json               # source text
+aelm examples get hello --render --json      # source + rendered SVG
+```
+
+| Subcommand | Description |
+|------------|-------------|
+| `list [--category C]` | List examples (categories: `circuit`, `block`, `flow`, `gallery`, `math`, `calc`, `plot`, `figure`, `note`, `demo`) |
+| `get <name> [--render]` | Return source; `--render` adds an SVG under `svg` |
 
 ## Usage Examples
 
@@ -199,20 +354,38 @@ aelm parse my_circuit.aelm
 
 # Dump layout for a specific module
 aelm layout my_circuit.aelm -m PowerSupply
+
+# --- MCP / scripting-friendly ---
+
+# Validate from a pipe, structured output
+cat my_circuit.aelm | aelm check --stdin --json
+
+# Format a buffer without writing to disk
+cat my_circuit.aelm | aelm fmt --stdin
+
+# Preview a placement edit without modifying the file
+aelm apply-move my_circuit.aelm R1 5.08 10.16 --dry-run
+
+# Get the edit as structured source + diff
+aelm apply-move my_circuit.aelm R1 5.08 10.16 --json
+
+# Parse + check + render in a single process
+cat my_circuit.aelm | aelm pipeline --stdin --stages parse,check,render
 ```
 
-### `lib validate` (#134-P3)
+### `lib validate`
 
 Lint one or more `.alib` files for publishable-library quality.
 
 ```bash
-aelm lib validate <path> [--strict]
+aelm lib validate <path> [--strict] [--json]
 ```
 
 | Flag | Description |
 |------|-------------|
 | `<path>` | `.alib` file, or a directory to search recursively |
 | `--strict` | Promote metadata warnings (L001, L002) to errors |
+| `--json` | Emit a JSON envelope. `data` = `{ files_checked, error_count, warning_count, findings[] }`, where each finding is `{ file, code, severity, message }` |
 
 Lint rules:
 
@@ -225,7 +398,7 @@ Lint rules:
 | L005  | duplicate part name                                   | error            |
 | L006  | part references an unknown symbol template            | error            |
 
-### `lib compile` (#134-P3)
+### `lib compile`
 
 Convert between SVG subset, AELM DrawCommand JSON, and `.alib` `symbol {}` blocks.
 
@@ -242,7 +415,7 @@ aelm lib compile <src> [-o <out>] [--to-json] [--to-aelm]
 
 The SVG subset accepts `<line>`, `<rect>`, `<circle>`, `<polyline>`, `<polygon>`, and `<g>` elements plus `<aelm:pin>` / `<aelm:label-anchor>` under the `http://aelm.dev/ns` namespace. Unsupported elements abort the conversion.
 
-## Embedded Stdlib (#134-P3)
+## Embedded Stdlib
 
 The `aelm` binary ships with the standard library baked in via `include_dir!`. When no filesystem stdlib is reachable (no `stdlib/` next to `.aproj`, no `AELM_STDLIB_PATH`, no `stdlib/` adjacent to the binary), the embedded copy is materialized into `$TMPDIR/aelm-embedded-stdlib/` on first use and appended to the resolver's library paths — so bare `use "stdlib/parts/passive.alib"` imports keep working out of the box.
 

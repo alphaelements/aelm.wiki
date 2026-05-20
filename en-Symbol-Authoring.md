@@ -4,8 +4,6 @@
 
 AELM ships with 35+ built-in symbol templates covering the common schematic shapes. When you need a shape that isn't built in — a vendor-specific logo, a unique relay body, a stylised buzzer — you can declare it inline with a `symbol {}` block in any `.alib` or `.aelm` file. The geometry you author is validated at parse time and then rendered through the same pipeline as the built-ins.
 
-> See the design spec [`BD-Symbol-Authoring`](https://gitlab.home:8888/apro/eda/aelm/-/blob/main/wiki/Specification/BD-Symbol-Authoring.md) for the full formal grammar and validation rule set.
-
 ---
 
 ## §1 Quick Example
@@ -163,7 +161,7 @@ The fixes are usually local: shift the stub by adjusting `pin_length`, rename th
 
 A shareable library is a folder of `.alib` files plus a license. Each `.alib`
 starts with a `library {}` metadata header so AELM can enforce semver on the
-consumer side (#134-P3):
+consumer side:
 
 ```
 my-aelm-library/
@@ -189,7 +187,7 @@ consumption patterns): see the
 [Library Publishing Guide](en-Library-Publishing-Guide.md).
 
 An in-repo example lives under
-[`examples/custom-symbols-smoke/`](https://gitlab.home:8888/apro/eda/aelm/-/tree/main/examples/custom-symbols-smoke) —
+[`examples/custom-symbols-smoke/`](https://github.com/alphaelements/aelm/tree/main/examples/custom-symbols-smoke) —
 it re-implements ten common parts using only the Option-A DSL.
 
 ---
@@ -199,7 +197,7 @@ it re-implements ten common parts using only the Option-A DSL.
 - Draw the body **including** the stub attach points (`line (-0.5, 0) -> (0.5, 0)` on two-terminal shapes). That both documents the intent and suppresses `W_SYM_001`.
 - Keep `pin_length >= 0.5`. A zero-length stub routes wires through the body and looks like a short in the rendered SVG.
 - `text` inside a symbol renders as non-interactive static text. Use it for inside labels like `+` / `−` on op-amps.
-- Hot-reload of library `.alib` edits lands in `#134-P3`: the LSP re-publishes
+- Hot-reload of library `.alib` edits is supported: the LSP re-publishes
   diagnostics when a watched `.aproj` or `.alib` changes, so library edits
   propagate on save without restarting the editor.
 
