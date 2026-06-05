@@ -1357,3 +1357,29 @@ Closed circular conductor with two feed terminals at the bottom — loop antenna
 | `p1` | Bottom-left | Feed terminal |
 | `p2` | Bottom-right | Feed terminal |
 
+### 13.9 Block Connectors (BD-SYM-016)
+
+#### `connector_edge`
+
+Simplified edge-connector mark drawn on a block boundary. It is the *external*
+(block-boundary) representation of a physical connector: instead of every signal
+pin it shows only a small half-circle bump plus a short tab, together with the
+connector `tag`/`label` inside the block. The bump always points **outward** from
+the edge it sits on; the single connection pin points **inward** (toward the block
+body) so a `<=>` mate line can attach on the outside.
+
+The symbol rotates with the edge it is exposed on, selected by the integer `edge`
+parameter (`0`=left, `1`=right, `2`=top, `3`=bottom; out-of-range falls back to
+`right`):
+
+| `edge` | Exposed edge | Bump direction | Pin direction |
+|--------|--------------|----------------|---------------|
+| `0` | Left | −X (outward) | Right (inward) |
+| `1` | Right | +X (outward) | Left (inward) |
+| `2` | Top | −Y (outward) | Down (inward) |
+| `3` | Bottom | +Y (outward) | Up (inward) |
+
+| Pin | Position | Description |
+|-----|----------|-------------|
+| `pin` | Inward (per `edge`) | Single inward connection pin for the mate line |
+
