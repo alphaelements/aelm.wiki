@@ -51,7 +51,7 @@ All blocks except `instances` are optional -- a pure flow-chart module has no `c
 
 ## Stereotype Hint
 
-`stereotype:` is an optional one-liner placed at the top of a module that tells the renderer which diagram style to prefer. Allowed values are `circuit` (the default, for electrical schematics), `block_diagram`, and `flow_chart`. The hint never changes parse / IR / layout semantics -- it only biases visual defaults. See [DSL Block & Flow Diagrams](DSL-Block-Diagram) for the full surface, the `block()` / `flow_node()` primitives, and diagnostics `E_BD_001` – `E_BD_004`.
+`stereotype:` is an optional one-liner placed at the top of a module that tells the renderer which diagram style to prefer. Allowed values are `circuit` (the default, for electrical schematics), `block_diagram`, and `flow_chart`. The hint never changes parse / IR / layout semantics -- it only biases visual defaults. See [DSL Block & Flow Diagrams](DSL-Block-Diagram) for the full surface, the `block()` / `flow_node()` primitives, and diagnostics `E_BD_001` – `E_BD_007`.
 
 ```
 module PowerOnFlow {

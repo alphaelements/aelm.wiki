@@ -247,6 +247,87 @@ module Good {
 
 この設計により、V− を GND に接続するスプリットレールのオペアンプなど、柔軟な電源構成を DRC の極性制約なしに扱えます。
 
+## ブロック図ルール
+
+ブロック図固有の DRC ルールは `block(...)` インスタンスとコネクタの構造的な妥当性を検証します。デフォルトで有効であり、DRC 設定の `check_block_diagram` と `check_connectors` で個別に無効化できます。
+
+### E_BD_005: display ネスト子の接続参照
+
+**重要度**: エラー
+
+`display {}` 内の便宜表示ネスト子を `connections {}` や `bundles {}` のエンドポイントとして使用することはできません。display ネストは表示専用であり、実接続には型参照によるドリルダウンが必要です。
+
+```
+// NG: INNER は display 子
+SYS: block(shape: rect) {
+    display {
+        INNER: block(shape: rect) place: (1, 1)
+    }
+} place: (0, 0)
+
+connections {
+    INNER.data -> EXT.data   // E_BD_005!
+}
+```
+
+### E_BD_006: ブロック / フローノードの回転・ミラー
+
+**重要度**: エラー
+
+`block(...)` と `flow_node(...)` プリミティブはブロック図の抽象化において方向固定です。`rot:` と `mirror:` は視覚的効果がなく、パース時にリジェクトされます。レイアウトには `place:` を使用してください。
+
+### W_BD_104: ブロックポート未接続
+
+**重要度**: 警告
+
+`ports {}` で宣言されたブロックポートが `connections {}` や `bundles {}` で参照されていない場合に警告します。ブロック図は設計途中の俯瞰図としても使われるため、エラーではなく警告です。
+
+```
+// W_BD_104: uart と i2c が未接続
+MCU: block(shape: rect) {
+    ports {
+        spi: bidirectional inout
+        uart: bidirectional inout
+        i2c: bidirectional inout
+    }
+} place: (0, 0)
+
+connections {
+    MCU.spi -> FLASH.spi  // spi のみ接続
+}
+```
+
+## コネクタルール
+
+| コード | 重要度 | 説明 |
+|------|----------|-------------|
+| E_CN_002 | エラー | 階層横断でのコネクタ tag 重複 |
+| E_CN_003 | エラー | 既にメイト済み（1 コネクタ = 1 メイト） |
+| E_CN_004 | エラー | `<=>` 対象の tag が未定義または未 expose |
+| W_CN_101 | 警告 | メイトコネクタ間の信号名不一致 |
+| W_CN_102 | 警告 | メイトコネクタ間の信号方向不整合 |
+| W_CN_104 | 警告 | 宙ぶらりんコネクタ（expose も mate もなし） |
+
+### W_CN_104: 宙ぶらりんコネクタ
+
+**重要度**: 警告
+
+`expose {}` も `<=>` メイトもないコネクタはモジュール外部から到達不可能です。純粋に内部用であれば、宣言の削除を検討してください。
+
+## DRC 設定（拡張）
+
+```
+drc {
+    check_unconnected: true      // DRC-E001
+    check_power: true            // DRC-E002, W002
+    check_type_mismatch: true    // DRC-E004, E005, E006
+    check_naming: true           // DRC-E007, DRC-W005
+    check_params: true           // DRC-W006
+    check_block_diagram: true    // E_BD_005, W_BD_104
+    check_connectors: true       // E_CN_002..004, W_CN_101..104
+}
+```
+
 ---
 
 ## 関連項目

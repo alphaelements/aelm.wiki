@@ -51,7 +51,7 @@ module ModuleName {
 
 ## ステレオタイプヒント
 
-`stereotype:` はモジュール冒頭に書くオプションの 1 行で、レンダラに「どの図面スタイルを優先するか」を伝えます。値は `circuit`（既定、電気回路図用）、`block_diagram`、`flow_chart` の 3 種類。パース／IR／レイアウトの意味論は変わらず、あくまで視覚的な既定値の切り替えです。詳細と `block()` / `flow_node()` プリミティブ、診断 `E_BD_001` – `E_BD_004` は [DSL ブロック図・フロー図](DSL-Block-Diagram) を参照してください。
+`stereotype:` はモジュール冒頭に書くオプションの 1 行で、レンダラに「どの図面スタイルを優先するか」を伝えます。値は `circuit`（既定、電気回路図用）、`block_diagram`、`flow_chart` の 3 種類。パース／IR／レイアウトの意味論は変わらず、あくまで視覚的な既定値の切り替えです。詳細と `block()` / `flow_node()` プリミティブ、診断 `E_BD_001` – `E_BD_007` は [DSL ブロック図・フロー図](DSL-Block-Diagram) を参照してください。
 
 ```
 module PowerOnFlow {

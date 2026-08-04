@@ -68,6 +68,7 @@ The columns:
 | Parametric curve figure (`parametric` keyword) | `0.4.2` | — | — | [DSL Figure — Parametric](en-DSL-Figure#parametric) |
 | Pattern / mirror figure (`pattern` / `mirror` keyword) | `0.4.2` | — | — | [DSL Figure — Pattern & Mirror](en-DSL-Figure#pattern--mirror) |
 | Calc block (`calcs {}` with `var` / `formula` entries, interactive evaluation) | `0.5.0` | — | — | [DSL Calc](en-DSL-Calc) |
+| Net tap auto-bind (`bind` / `bind(radius: N)` keyword on net taps) | `0.7.0` | — | — | [DSL Connections — Net Taps](en-DSL-Connections#net-taps--shared-power--gnd-symbols) |
 
 The plot block includes several sub-features, all introduced in `0.4.0`: [samples raw form](en-DSL-Plot#inline-samples) (bare `x, y` rows), [external `.astyle` cascade](en-Style-Reference#plot) (`plot { ... }` pseudo-element), and [canvas interactivity](en-DSL-Plot#interactivity) (drag + lock).
 

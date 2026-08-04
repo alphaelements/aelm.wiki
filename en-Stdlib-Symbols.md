@@ -889,6 +889,40 @@ module Shapes {
 }
 ```
 
+#### 12.1.1-ter Frameless Variant (`block_none`)
+
+`block_none` (`shape: none`) draws no border and no label frame — it is a
+purely visual grouping wrapper for `block() { instances { ... } }` nesting
+(§6.2.1 of [BD-Block-Diagram](en-DSL-Block-Diagram)), used when a set of
+instances should be visually clustered (e.g. a decoupling-capacitor bank)
+without being a drilldown target. It participates in `BLOCK_SHAPE_VOCABULARY`
+like any other shape, but skips both border and label rendering; a
+`shape: none` block with no `label:` given draws nothing extra at all.
+
+| Symbol name  | `shape:` value | Rendered body                          |
+|--------------|----------------|-----------------------------------------|
+| `block_none` | `none`         | No border, no label — children only     |
+
+```aelm
+CLUSTER: block(shape: none) {
+    instances {
+        C1: Capacitor(value: 100n) place: (0, 0)
+        C2: Capacitor(value: 100n) place: (10, 0)
+    }
+}
+```
+
+#### 12.1.1-bis Edge Connector (`connector_edge`)
+
+`connector_edge` is the simplified glyph drawn for a connector exposed on a block boundary (see [DSL Block & Flow Diagrams §2.7](en-DSL-Block-Diagram#27-exposed-connectors-connectors-)). You do **not** instantiate it directly with `block(shape: ...)`; it is emitted automatically for each `connector(...)` that carries an `expose { edge:, pos: }` inside a `block() { connectors { } }`.
+
+| Symbol name      | Rendered body                                                  |
+|------------------|----------------------------------------------------------------|
+| `connector_edge` | Half-circle bump (outward) + short inward tab; no signal pins  |
+
+- The bump points **outward** from the exposed edge; the connector `tag`/`label` is drawn **inside** the block.
+- The glyph rotates with the edge it sits on (`left` / `right` / `top` / `bottom`); a single connection pin points inward.
+
 #### 12.1.2 Stereotyped Shapes
 
 Nine shapes carry a conventional meaning from UML / network / hardware diagrams.

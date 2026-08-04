@@ -1873,8 +1873,17 @@ on the right — common for IDC ribbon headers, ISP/SWD connectors).
 | `Connector2x4Alt`  | 8  | `connector(left: 4, right: 4, numbering: 1)` | `PinHeader_2x04_P2.54mm` |
 | `Connector2x5Alt`  | 10 | `connector(left: 5, right: 5, numbering: 1)` | `PinHeader_2x05_P2.54mm` |
 | `Connector2x10Alt` | 20 | `connector(left: 10, right: 10, numbering: 1)` | `PinHeader_2x10_P2.54mm` |
+| `Connector27Dio`   | 27 | `connector(left: 14, right: 13)`     | `PinHeader_1x27_P2.54mm` (alt: `PinHeader_2x14_P2.54mm`) |
 
 All pins are named `pin_1`…`pin_N` with `passive` direction.
+
+`Connector27Dio` is an asymmetric dual-row header (14 pins left, 13 pins
+right — DIP numbering: pins 1–14 top→bottom on the left, 15–27 top→bottom on
+the right) used as a 23-signal DIO header with GND/VCC guard pins on both
+ends. No standard 2xNN KiCad footprint exists for an unequal split, so the
+default footprint is a 1x27 single-row header; a symmetric 2x14 header
+(13 pads left unpopulated) is offered as an alternative for boards that
+prefer it.
 
 **Usage Example**
 

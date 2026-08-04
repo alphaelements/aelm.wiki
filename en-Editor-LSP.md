@@ -81,6 +81,20 @@ Press `F12` or `Ctrl+Click` on an identifier to jump to its definition:
 
 Go to Definition works **across files** for imported parts. When a part is brought in via a `use` statement, `F12` opens the source file and positions the cursor at the part definition.
 
+### Block-diagram drill-down
+
+In the block-diagram layer, `F12` / `Ctrl+Click` drills down from a **type-referencing block** (a module reference of the form `FOO: SubModule`) into its implementation (the lower-layer `.aelm`).
+
+| Cursor target | Behaviour |
+|------|----------------|
+| **Resolved module reference** (`AMP1: Amplifier`) | Jumps to the child module definition. The block renders a `≡` icon at its bottom-right |
+| **`block()` primitive** (concept block, no type reference) | No drill-down target. Notifies via the status bar |
+| **`flow_node()` primitive** | No drill-down target. Notifies via the status bar |
+| **Convenience-display nested** `display {}` child | Not drillable (already shown expanded inline) |
+| **Unresolved reference** | Renders with a dashed border and a `!` warning icon |
+
+The hierarchy depth limit has been removed — arbitrary drill-down depth is allowed (only circular references are caught, via `E_HIR_001`).
+
 ### `.aproj` anchoring (#147)
 
 The LSP anchors every lookup — stdlib, external libraries, `use` resolution — to the `.aproj` **in the same directory as the source file**. Ancestor directories are no longer walked. If a file contains `use` statements without an adjacent `.aproj`, the server publishes `E_PROJ_001` as a diagnostic right on the first `use` line. Builtin-only circuits keep working without a `.aproj`.
@@ -94,6 +108,8 @@ Press `Ctrl+Shift+O` or use the **Outline** panel in the sidebar to see the docu
 | `part` | `Struct` | Top-level entry |
 | `module` | `Module` | Top-level entry |
 | Instance | `Field` | Child of its containing module |
+| `block()` primitive | `Field` | Child of its containing module |
+| `flow_node()` primitive | `Field` | Child of its containing module |
 | Net | `Variable` | Child of its containing module |
 
 The symbol list supports fuzzy search -- type a name in the Outline panel to filter.

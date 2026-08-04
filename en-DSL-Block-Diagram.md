@@ -7,11 +7,11 @@ AELM's DSL is not limited to electrical schematics. Starting with Phase 4.5 you 
 This page covers the DSL surface:
 
 - The `stereotype:` module hint that switches render defaults
-- The `block()` and `flow_node()` primitives
-- The `flow { ... }` edge block and the `->` / `->{label}` operators
+- The `block()` and `flow_node()` primitives, plus block `items { }`
+- The `flow { ... }` edge block, the `->` / `->{label}` operators, and `Block.Item` sub-item endpoints
 - Mixed-hierarchy models (circuit + block + flow in one module)
 - Implementation-less blocks (interface stubs)
-- Diagnostics `E_BD_001` – `E_BD_004`
+- Diagnostics `E_BD_001` – `E_BD_007`
 
 See also: [Port Bundles](en-DSL-Port-Bundle) for the `==` bundle operator, [Symbol Templates](en-Stdlib-Symbols) for the 29 block / flow symbols, and [Circuit Patterns](en-Circuit-Patterns) for runnable examples.
 
@@ -85,6 +85,187 @@ module SystemBlockDiagram {
 
 Because `block()` produces no pins, you typically connect blocks via bundle ports (see §4 and [Port Bundles](en-DSL-Port-Bundle)) or via pin-less block-to-block flows drawn from a `flow {}` block.
 
+### 2.3 Inner Items (`items { }`)
+
+A `block()` body may declare an `items { }` list of inner sub-components. Each item is rendered as a text row inside the block body, below a horizontal separator under the label — the same shape used by UML class diagrams. The block automatically grows (taller for more rows, wider for longer item names) so all items fit.
+
+```aelm
+IR: block(shape: rect, label: "aelm-ir") {
+    items {
+        ModuleDef
+        InstanceDef
+        ConnectionDef
+        PinDef
+    }
+}
+```
+
+- Each item is a bare identifier (PascalCase or snake_case) **or** a quoted string literal, one per line.
+- `items { }` and `ports { }` can both appear in the same block body, in any order.
+- Items are render-only metadata. They do not create pins and do not participate in DRC. Their sole purpose is to make a block's internal structure visible and to serve as flow-edge endpoints (see §3.4).
+- Only the rectangular shapes (`rect`, `rounded_rect`) are designed to host item rows; on other shapes the rows are drawn but may not align with the outline.
+
+### 2.4 Background and Corner Radius
+
+A `block()` may carry a `background:` colour (CSS hex) and a `corner_radius:` (grid units). The background fill is drawn behind the block outline, and the corner radius rounds the rectangle's corners:
+
+```aelm
+ANALOG: block(shape: rect, label: "Analog", background: "#cfe2f3", corner_radius: 1) {
+    items {
+        "ADC 12-bit"
+        "DAC"
+    }
+}
+```
+
+- `background:` accepts a 3- or 6-digit hex string (`"#cfe"` or `"#cfe2f3"`). The leading `#` is required.
+- `corner_radius:` is a grid-unit value applied to all four corners.
+- The title is drawn inside the top of the block body (not above it), so the background fill spans the whole block including the title band.
+
+### 2.5 Convenience-Display Nesting (`display { }`)
+
+A `block()` body may declare a `display { }` block containing nested `block()` children. These children are drawn **inside** the parent block at their `place:` offset — but they carry **no electrical meaning**: no connection lines are drawn between a display child and anything else, and the children do not participate in nets or DRC.
+
+```aelm
+ANALOG: block(shape: rect, label: "Analog", background: "#cfe2f3") {
+    display {
+        ADC1: block(shape: rect, label: "ADC") place: (2, 3)
+        DAC1: block(shape: rect, label: "DAC") place: (9, 3)
+    }
+} place: (16, 0)
+```
+
+- A display child's `place:` offset is **parent-origin-relative** — the offset is measured from the top-left of the parent block body, not from the diagram origin.
+- The parent block **auto-scales** to contain all display children (see §1 auto-scale). Children placed at negative offsets push the parent's bounds outward and raise `W_BD_103`.
+- Display nesting is **visual only**. To express a real electrical relationship between a parent and its sub-components, give the parent a *type reference* (`FOO: SubModule(...)`) and define the connections in the drilled-down child diagram — never via `display { }`. Wiring a display child's port raises `E_BD_005`.
+- Nesting may recurse to any depth (`display { }` children may themselves have `display { }`).
+
+### 2.6 Making a Block a Backdrop (`interactive: false`)
+
+In the editor, a parent block sits *on top of* its display children, so a click on the parent body lands on the parent rather than the child inside it. Add `interactive: false` to the parent so it becomes a **click-through backdrop**: it still draws normally, but it is removed from canvas hit testing, and clicks pass through to the display children inside it.
+
+```aelm
+ANALOG: block(shape: rect, label: "Analog", background: "#cfe2f3") {
+    display {
+        ADC1: block(shape: rect, label: "ADC") place: (2, 3)
+        DAC1: block(shape: rect, label: "DAC") place: (9, 3)
+    }
+} place: (16, 0) interactive: false
+```
+
+- `interactive:` defaults to `true`; omit it for a normally-selectable block. Only `interactive: false` has an effect.
+- The hint goes in the instance-hint slot, **after** the `{ ... }` body (alongside `place:` / `lock:`).
+- In the WebView you can toggle it from the block's right-click menu (**Toggle Interactive**) — the same gesture figures already use.
+- This is the same opt-out figures use; a non-interactive block, like a non-interactive figure, can only be re-enabled by editing the source (it has no hit target to right-click once it is click-through).
+- Display children remain fully interactive regardless of the parent's setting — they can also be selected and dragged directly even when the parent is interactive, since nested elements take hit-test priority.
+
+### 2.7 Exposed Connectors (`connectors { }`)
+
+A `block()` body may declare a `connectors { }` block holding one or more `connector(...)` primitives. A connector represents a **physical connector** that crosses a block boundary (a board-to-board harness, an external plug). Instead of listing every signal pin on the block edge, the connector is drawn as one small simplified mark (a half-circle "edge connector" glyph) with its `tag`/`label`, so the diagram stays readable.
+
+```aelm
+BOARD: block(shape: rect, label: "Main Board") {
+    items {
+        "STM32 MCU"
+    }
+    connectors {
+        J1: connector(tag: "J1", label: "UART") {
+            signals {
+                tx:  out
+                rx:  in
+                gnd: inout
+            }
+            expose { edge: right  pos: 5 }
+        }
+        J2: connector(tag: "J2", label: "PWR") {
+            signals { vin: in  gnd: inout }
+            expose { edge: left  pos: 8 }
+        }
+    }
+} place: (4, 4)
+```
+
+**`connector(...)` arguments**
+
+- `tag:` — required string. The physical connector's unique identifier (e.g. `"J1"`). Tags must be unique across the whole project (see [§2.8](#28-connector-mates-and-propagation) for the mate/propagation rules).
+- `label:` — optional string. The text drawn beside the glyph; defaults to the `tag` when omitted.
+
+**`connector` body**
+
+- `signals { name: direction  [pin: <n>] }` — required, at least one signal. `direction` is `in` / `out` / `inout`. The optional `pin: <number>` records the physical pin assignment on the connector housing; it is used by DRC to verify that mated connectors agree on which signal goes to which pin. The signal set is carried in the IR for later signal-name matching; the individual signals are **not** drawn on the boundary — only the connector's `label` (or `tag`) appears at the upper layer. Per-signal text belongs in the drill-down view (BD-Connector §8).
+- `expose { edge: <e>  pos: <n> }` — optional. Declares where on the parent block's boundary the simplified glyph appears.
+  - `edge:` is one of `left` / `right` / `top` / `bottom`.
+  - `pos:` is the position **along that edge**, measured in grid units from the block origin (its top-left corner), one axis only: `left`/`right` use `pos` as the vertical offset, `top`/`bottom` as the horizontal offset.
+  - When `expose` is omitted the connector is local to the diagram and draws nothing on the boundary.
+
+**Rendering & sizing**
+
+- The half-circle bump points **outward** from the edge; the `tag`/`label` reads **inside** the block.
+- The parent block **auto-scales** so every exposed connector's `pos` fits within the edge, plus a small margin for the glyph and label. A label-only block that owns a connector is sized for the connector even if it has no items / display children.
+
+**Diagnostics**
+
+- `E_CN_001` — `connector(...)` is missing its `tag:` or its `signals { }` block is empty.
+- `E_CN_005` — `expose { edge: ... }` names an edge outside `left` / `right` / `top` / `bottom` (the bad `expose` is dropped so the renderer never sees an invalid edge).
+- `W_CN_105` — a connector signal has no `pin:` number assigned; the connector can still be drawn and mated, but DRC cannot validate pin agreement.
+- `E_CN_007` — two signals within the same connector declare the same `pin:` number.
+- `E_CN_008` — two mated connectors agree on signal names but disagree on which physical pin each signal lands on. The diagnostic spans the conflicting `<=>` statement.
+
+### 2.8 Connector Mates and Propagation (`connectors { J1 <=> J2 }`)
+
+A module may declare a module-level `connectors { }` block that **mates** two exposed connectors with the `<=>` operator. A mate represents the physical link (a harness / cable) between two connectors and is drawn as one thick line joining their boundary glyphs.
+
+```aelm
+module Unit {
+    stereotype: electrical_block
+    instances {
+        BOARD_A: BoardA place: (0, 0)    // contains J1 (expose: right)
+        BOARD_B: BoardB place: (40, 0)   // contains J2 (expose: left)
+    }
+    connectors {
+        J1 <=> J2        // physical harness between J1 and J2
+    }
+}
+```
+
+The module-level `connectors { }` block may hold both `<=>` mate statements and inline `connector(...)` definitions.
+
+**Propagation model.** Exposed connectors **propagate upward** through the hierarchy: a connector exposed in a child module appears on that child's block boundary at every layer above it — **until it is mated**. Mating a connector with `<=>` *terminates* its propagation: a mated connector does not rise to the next layer. This mirrors physical reality — once a connector is plugged into its counterpart, it is an internal wire and is no longer exposed externally.
+
+Propagation only follows **type-reference drill-down** (an instance whose type is another module). Convenience-display nesting (`display { }`) never participates, because display children carry no real connections.
+
+**Rules**
+
+- A connector tag is **unique across the entire hierarchy** — defining the same tag twice (even in different nested modules) is an error.
+- One connector mates **at most once** — `J1 <=> J2` then `J1 <=> J3` is an error.
+- `<=>` may only reference tags that are exposed at the current layer.
+- The signal sets of the two mated connectors are checked for name and direction compatibility (signals are not drawn, but the integrity is verified).
+
+**Diagnostics**
+
+- `E_CN_002` — duplicate connector tag across the hierarchy.
+- `E_CN_003` — connector already mated (one connector = one mate).
+- `E_CN_004` — `<=>` references a tag that is not defined or not exposed at this layer.
+- `W_CN_101` — the two mated connectors' signal-name sets differ (the diff is reported).
+- `W_CN_102` — a shared signal name has conflicting directions (e.g. `out` ↔ `out`).
+
+### 2.9 Drill-down and Visual Differentiation
+
+Block diagrams strictly separate "display-only nesting" from "references with an implementation." The drawing makes the kind of each block obvious at a glance.
+
+| State | DSL | Rendering | Drill-down |
+|------|-----|------|------|
+| **Implementation reference (resolved)** | `AMP1: Amplifier` (type is a module) | Solid border + `≡` icon at bottom-right | Yes (`F12` / `Ctrl+Click` opens the child diagram) |
+| **Concept block (leaf)** | `block(shape:, label:)` (no type reference) | Solid border, label only | No |
+| **Convenience-display nesting** | `block() { display { ... } }` | Children drawn inside; no real connection lines | No (already shown expanded) |
+| **Unresolved reference** | `FOO: Missing` (type undefined) | Dashed border + `!` warning icon | No |
+
+- An **implementation reference** (with `≡`) carries real electrical connections; its interior is defined in the lower-layer `.aelm` you drill into. The `≡` icon signals "you can descend into this."
+- **Convenience-display nesting** (`display { }`) is purely a visual overview and does not participate in electrical nets. Real connections are always written in the drill-down target (see [§6 Convenience-display nesting vs real connection](#)).
+- The hierarchy **depth limit has been removed** — arbitrary drill-down depth is allowed. Only circular references are caught, via `E_HIR_001`.
+
+For the full drill-down UX (go-to-def, status-bar notifications, outline view) see [Editor LSP §4](en-Editor-LSP#4-go-to-definition).
+
 ## 3. The `flow_node()` Primitive and `flow { }` Block
 
 `flow_node(...)` is the flow-chart counterpart of `block()`. It is kept deliberately distinct so the IR can tell "I am a flow symbol" from "I am a block symbol" without guessing from the shape name.
@@ -139,7 +320,23 @@ module PowerOnFlow {
 - `A ->{label} B` — attach a label to the single arrow that immediately follows `A`. The label is the `yes` / `no` / text drawn next to the arrow tip.
 - Labels can be either a bare identifier (`->{yes}`) or a string literal (`->{"5 ms"}`).
 
-Pin-dotted endpoints (`A.pin -> B`) are **not** allowed inside `flow { }` — diagnostic `E_BD_002` will fire (see §6).
+Pin-dotted endpoints (`A.pin -> B`) on a non-block instance are **not** allowed inside `flow { }` — diagnostic `E_BD_002` will fire (see §6).
+
+### 3.4 Sub-item Endpoints (`Block.Item`)
+
+A flow edge can target an individual item inside a block using dotted notation. The endpoint resolves to the matching row declared in that block's `items { }`, and the arrow anchors at the item's vertical position on the block's left or right edge:
+
+```aelm
+flow {
+    IR.ModuleDef     -> EST.NetlistBuilder
+    IR.ConnectionDef -> EST.NetlistBuilder
+    IR.PinDef        -> EST.Stamper
+}
+```
+
+- `Block.Item` is valid only when `Block` is a `block()` instance **and** `Item` is one of its declared `items`. Referencing an item the block does not declare raises `E_BD_007` (see §6).
+- A dotted reference whose left side is *not* a block (e.g. a part instance pin, `R1.p1`) is treated as an electrical pin and still raises `E_BD_002`.
+- Bare endpoints (`IR -> EST`) continue to anchor at the block edge / center as before; mixing bare and sub-item endpoints in one diagram is fine.
 
 ## 4. Mixed Hierarchy
 
@@ -229,16 +426,17 @@ module Top {
 
 See [Port Bundles §5](en-DSL-Port-Bundle#5-bundles---keep-the-bundle-as-one-line) for the full comparison table.
 
-## 6. Diagnostics (`E_BD_001` – `E_BD_004`)
+## 6. Diagnostics (`E_BD_001` – `E_BD_007`)
 
 | Code       | Severity | Trigger                                                                                                               |
 |------------|----------|-----------------------------------------------------------------------------------------------------------------------|
 | `E_BD_001` | Error    | `stereotype:` value is not one of `circuit` / `block_diagram` / `flow_chart`.                                         |
-| `E_BD_002` | Error    | A pin-dotted endpoint (`A.pin -> B`) appears inside a `flow { }` block. Flow edges must be instance-to-instance.      |
+| `E_BD_002` | Error    | A pin-dotted endpoint (`A.pin -> B`) on a non-block instance appears inside a `flow { }` block. Flow edges must be instance-to-instance (or `Block.Item`). |
 | `E_BD_003` | Error    | `block()` / `flow_node()` omits the required `shape:` argument, or the argument value is empty.                       |
 | `E_BD_004` | Error    | `shape:` names an unknown template, or mixes the two vocabularies (block shape on `flow_node()`, flow shape on `block()`). |
+| `E_BD_007` | Error    | A sub-item endpoint (`Block.Item`) names an item that is not declared in that block's `items { }` list.               |
 
-All four diagnostics are raised during IR construction and surface in the Problems panel / CLI `aelm check`. Fix the DSL at the source; the renderer skips any instance that still has an `E_BD_*` error.
+These diagnostics are raised during IR construction and surface in the Problems panel / CLI `aelm check`. Fix the DSL at the source; the renderer skips any instance that still has an `E_BD_*` error.
 
 ## 7. Current Limitations
 

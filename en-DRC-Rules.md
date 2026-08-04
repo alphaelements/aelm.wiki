@@ -247,6 +247,87 @@ Pins declared with `power` or `ground` type in a `.alib` part definition are col
 
 This design allows flexible supply schemes (e.g., split-rail op-amps where V− connects to GND) without forcing artificial polarity constraints in the DRC.
 
+## Block Diagram Rules
+
+Block-diagram-specific DRC rules check the structural validity of `block(...)` instances and connectors. These rules are enabled by default and can be disabled independently via `check_block_diagram` and `check_connectors` in the DRC configuration.
+
+### E_BD_005: Display-Nested Child in Connections
+
+**Severity**: Error
+
+A `display {}` convenience-nesting child cannot be used as an endpoint in `connections {}` or `bundles {}`. Display nesting is visual only — real connections require type-reference drill-down into a child module.
+
+```
+// BAD: INNER is a display child
+SYS: block(shape: rect) {
+    display {
+        INNER: block(shape: rect) place: (1, 1)
+    }
+} place: (0, 0)
+
+connections {
+    INNER.data -> EXT.data   // E_BD_005!
+}
+```
+
+### E_BD_006: Rotation / Mirror on Block or Flow Node
+
+**Severity**: Error
+
+`block(...)` and `flow_node(...)` primitives are orientation-fixed at the block-diagram abstraction. `rot:` and `mirror:` have no visual effect and are rejected at parse time. Use `place:` for layout.
+
+### W_BD_104: Unconnected Block Port
+
+**Severity**: Warning
+
+A block port declared in `ports {}` is not referenced in any `connections {}` or `bundles {}` entry. This is a warning (not an error) because block diagrams are often high-level views of work in progress.
+
+```
+// W_BD_104: uart and i2c are unconnected
+MCU: block(shape: rect) {
+    ports {
+        spi: bidirectional inout
+        uart: bidirectional inout
+        i2c: bidirectional inout
+    }
+} place: (0, 0)
+
+connections {
+    MCU.spi -> FLASH.spi  // only spi connected
+}
+```
+
+## Connector Rules
+
+| Code | Severity | Description |
+|------|----------|-------------|
+| E_CN_002 | Error | Duplicate connector tag across hierarchy |
+| E_CN_003 | Error | Connector already mated (one connector = one mate) |
+| E_CN_004 | Error | `<=>` target tag undefined or not exposed |
+| W_CN_101 | Warning | Signal name mismatch between mated connectors |
+| W_CN_102 | Warning | Signal direction conflict between mated connectors |
+| W_CN_104 | Warning | Orphaned connector (no `expose`, no `<=>` mate) |
+
+### W_CN_104: Orphaned Connector
+
+**Severity**: Warning
+
+A connector that has neither an `expose {}` clause nor a `<=>` mate is unreachable from outside the module. If the connector is purely internal, consider removing the declaration.
+
+## DRC Configuration (extended)
+
+```
+drc {
+    check_unconnected: true      // DRC-E001
+    check_power: true            // DRC-E002, W002
+    check_type_mismatch: true    // DRC-E004, E005, E006
+    check_naming: true           // DRC-E007, DRC-W005
+    check_params: true           // DRC-W006
+    check_block_diagram: true    // E_BD_005, W_BD_104
+    check_connectors: true       // E_CN_002..004, W_CN_101..104
+}
+```
+
 ---
 
 ## See Also
