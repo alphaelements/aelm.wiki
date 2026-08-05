@@ -67,6 +67,7 @@ routing {
     gnd_nets: Auto
     bus_auto_detect: true
     bus_min_width: 3
+    label_group_auto_detect: false
     rip_reroute_passes: 1
 }
 ```
@@ -80,7 +81,8 @@ routing {
 | `power_nets` | キーワード | `Auto` | 電源ネットの描画戦略：`Auto`、`Wire`、`Label`、`Bus` |
 | `gnd_nets` | キーワード | `Auto` | グランドネットの描画戦略：`Auto`、`Wire`、`Label`、`Bus` |
 | `bus_auto_detect` | 真偽値 | `true` | 有効にすると、ルータが連続する信号ピンを自動的にバスにグループ化 |
-| `bus_min_width` | 整数 | `3` | `bus_auto_detect` 有効時にバスを形成するのに必要な連続ピンの最小数 |
+| `bus_min_width` | 整数 | `3` | `bus_auto_detect` 有効時にバスを形成するのに必要な連続ピンの最小数。ラベルグループの最小メンバー数も兼ねる |
+| `label_group_auto_detect` | 真偽値 | `false` | オプトイン。有効にすると、ネットラベルとして描画された同一スコープの連番ネット（例：`D0`..`D7`）を、N 本の独立したラベルではなく 1 本のトランク線＋信号ごとのタップに集約する。電源／グランドに分類されたネットは決して集約されないため、`VCC_1`/`VCC_2`/`VCC_3` のような別々のレールは個別の識別ラベルを保持する。`bus_auto_detect` とは独立した設定 |
 | `rip_reroute_passes` | 整数 | `1` | 混雑解消のためのリップアップ・再配線パス数。値を大きくすると配線は整理されるが処理時間が増加 |
 
 ### 配線モードの詳細

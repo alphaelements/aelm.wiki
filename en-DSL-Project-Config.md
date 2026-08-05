@@ -67,6 +67,7 @@ routing {
     gnd_nets: Auto
     bus_auto_detect: true
     bus_min_width: 3
+    label_group_auto_detect: false
     rip_reroute_passes: 1
 }
 ```
@@ -80,7 +81,8 @@ routing {
 | `power_nets` | keyword | `Auto` | Rendering strategy for power nets: `Auto`, `Wire`, `Label`, or `Bus` |
 | `gnd_nets` | keyword | `Auto` | Rendering strategy for ground nets: `Auto`, `Wire`, `Label`, or `Bus` |
 | `bus_auto_detect` | boolean | `true` | When enabled, the router automatically groups sequential signal pins into buses |
-| `bus_min_width` | integer | `3` | Minimum number of sequential pins required to form a bus when `bus_auto_detect` is enabled |
+| `bus_min_width` | integer | `3` | Minimum number of sequential pins required to form a bus when `bus_auto_detect` is enabled. Also the minimum member count for a label group |
+| `label_group_auto_detect` | boolean | `false` | Opt-in. When enabled, sequentially-named, same-scope nets that rendered as net labels (e.g. `D0`..`D7`) are consolidated into one trunk line with per-signal taps instead of N separate floating labels. Power- and ground-classified nets are never consolidated, so distinct rails such as `VCC_1`/`VCC_2`/`VCC_3` keep their individual identity labels. Independent of `bus_auto_detect` |
 | `rip_reroute_passes` | integer | `1` | Number of rip-up and reroute passes for congestion resolution. Higher values produce cleaner routing at the cost of longer processing time |
 
 ### Routing Mode Details
