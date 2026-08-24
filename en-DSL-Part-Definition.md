@@ -321,7 +321,7 @@ Common metadata keys:
 | `part_number`   | String        | Manufacturer part number         |
 | `datasheet`     | String        | URL to datasheet                 |
 
-The metadata block is free-form -- you can add any key-value pairs relevant to your project.
+The metadata block is free-form -- you can add any key-value pairs relevant to your project. Any key beyond the common ones above is automatically usable as a **custom field** for display on the schematic -- see [Field Display](en-DSL-Fields).
 
 ## 8. Units Block
 
@@ -584,6 +584,7 @@ part LM358 {
 - [DSL Overview](DSL-Overview) -- Full language reference
 - [DSL Module Definition](DSL-Module-Definition) -- Instantiate parts into circuits
 - [DSL Connections](DSL-Connections) -- Wire instances together
+- [DSL Field Display](en-DSL-Fields) -- Control which fields are drawn on the schematic and how
 - [Symbol Templates](Stdlib-Symbols) -- Full catalog of 35 built-in symbols
 - [Parts Catalog](Stdlib-Parts) -- Standard library parts
 - [DRC Rules](DRC-Rules) -- Design rule checks and pin type validation
