@@ -266,6 +266,30 @@ Block diagrams strictly separate "display-only nesting" from "references with an
 
 For the full drill-down UX (go-to-def, status-bar notifications, outline view) see [Editor LSP §4](en-Editor-LSP#4-go-to-definition).
 
+### 2.10 Block Frame Style Cascade (`border-style`, `stroke_width`)
+
+A block's frame line width and line style are set in the module's `style { }` block and resolve **per key** through four layers, highest priority first:
+
+1. **individual** — the `#NAME { ... }` rule of the block itself
+2. **group** — the `#NAME { ... }` rule of a block that *contains* it (via `instances { }` or `display { }`); with nested containers the innermost group wins
+3. **global** — the universal `* { ... }` rule
+4. **default** — the historical frame (`0.25` mm, solid)
+
+| Key            | Values                                          |
+|----------------|-------------------------------------------------|
+| `stroke_width` | a number greater than `0` (mm), e.g. `0.5mm`    |
+| `border-style` | `solid` or `dashed`                             |
+
+```aelm
+style {
+    * { stroke_width: 0.4mm; }
+    #POWER_DOMAIN { border-style: dashed; }   // group: dashed frame, inherited by its blocks
+    #LDO { stroke_width: 1mm; }               // individual: keeps the group's dashed line
+}
+```
+
+Only the innermost 8 enclosing groups are consulted. An invalid value reports `E_BST_002` at the offending declaration and the next layer applies; an unknown hyphenated key reports `E_BST_001`; a block nested in more than 8 groups reports `W_BST_003` once per chain. Frame styles never change connectivity or DRC results.
+
 ## 3. The `flow_node()` Primitive and `flow { }` Block
 
 `flow_node(...)` is the flow-chart counterpart of `block()`. It is kept deliberately distinct so the IR can tell "I am a flow symbol" from "I am a block symbol" without guessing from the shape name.
@@ -426,7 +450,7 @@ module Top {
 
 See [Port Bundles §5](en-DSL-Port-Bundle#5-bundles---keep-the-bundle-as-one-line) for the full comparison table.
 
-## 6. Diagnostics (`E_BD_001` – `E_BD_007`)
+## 6. Diagnostics (`E_BD_001` – `E_BD_007`, `E_BST_*`)
 
 | Code       | Severity | Trigger                                                                                                               |
 |------------|----------|-----------------------------------------------------------------------------------------------------------------------|
@@ -435,6 +459,9 @@ See [Port Bundles §5](en-DSL-Port-Bundle#5-bundles---keep-the-bundle-as-one-lin
 | `E_BD_003` | Error    | `block()` / `flow_node()` omits the required `shape:` argument, or the argument value is empty.                       |
 | `E_BD_004` | Error    | `shape:` names an unknown template, or mixes the two vocabularies (block shape on `flow_node()`, flow shape on `block()`). |
 | `E_BD_007` | Error    | A sub-item endpoint (`Block.Item`) names an item that is not declared in that block's `items { }` list.               |
+| `E_BST_001` | Error   | A hyphenated style key other than `border-style` (e.g. `border-colour`).                                              |
+| `E_BST_002` | Error   | `border-style` is not `solid`/`dashed`, or `stroke_width` is not a number greater than `0`. Reported at the declaration. |
+| `W_BST_003` | Warning | A block is nested in more than 8 groups; the outer groups are ignored for its frame style.                            |
 
 These diagnostics are raised during IR construction and surface in the Problems panel / CLI `aelm check`. Fix the DSL at the source; the renderer skips any instance that still has an `E_BD_*` error.
 
