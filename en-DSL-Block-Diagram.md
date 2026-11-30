@@ -290,6 +290,56 @@ style {
 
 Only the innermost 8 enclosing groups are consulted. An invalid value reports `E_BST_002` at the offending declaration and the next layer applies; an unknown hyphenated key reports `E_BST_001`; a block nested in more than 8 groups reports `W_BST_003` once per chain. Frame styles never change connectivity or DRC results.
 
+### 2.11 Monochrome Default and `.astyle` Colors
+
+A module declared `stereotype: block_diagram` (`electrical_block` is the same stereotype) is drawn in **grey scale**: frames, connections, arrows, text and block bodies are black on white (light-grey ink on a dark-grey canvas with `--theme dark`), and every colour has R = G = B. The colour theme `default.astyle` (green wires and so on) does not apply to it. Other stereotypes — and a module that merely contains blocks without declaring `stereotype: block_diagram` — are drawn as before.
+
+Add colour in a `.astyle` next to the `.aelm` (same file stem, or the CLI's `--style <file>`; MCP `render_svg` / `render_png` take `astyle_source`). Only what the stylesheet names leaves the grey scale:
+
+```astyle
+#POWER { fill_color: #ffe0b2; stroke_color: #e65100; }   // one block, instance or group
+wire   { color: #cc0000; }                                // every connection and arrowhead
+```
+
+| Rule                               | Colours                                                          |
+|------------------------------------|------------------------------------------------------------------|
+| `#NAME { fill_color: #rrggbb; }`   | the body of block `NAME` (not the blocks nested inside it)       |
+| `#NAME { stroke_color: #rrggbb; }` | the frame of block `NAME` (not the blocks nested inside it)      |
+| `wire { color: #rrggbb; }`         | every connection line and arrowhead                              |
+| `background { color: #rrggbb; }`   | the canvas                                                       |
+
+`NAME` is a block, instance or group of the diagram at any nesting depth. A colour is `#RRGGBB` or `#RRGGBBAA`. Stylesheet mistakes are always reported with the stylesheet's file name and line, and the diagram is still drawn:
+
+| Code        | Severity | Trigger                                                                                                   |
+|-------------|----------|-----------------------------------------------------------------------------------------------------------|
+| `E050`      | Error    | The stylesheet has a syntax error. The whole stylesheet is discarded and the diagram is drawn in grey scale. |
+| `E051`      | Error    | A colour value is not `#RRGGBB` / `#RRGGBBAA` (`red`, `#12345`). That declaration is skipped; the valid ones apply. |
+| `E_MON_001` | Error    | A `#NAME` selector names no block, instance or group of the `block_diagram`. That rule is skipped; the valid ones apply. |
+
+`aelm render` prints these on stderr and exits 0; `aelm pipeline` puts them in the JSON `diagnostics`, sets `success: false` and exits 1; the WASM `get_group_diagnostics_with_style` export, the LSP and the MCP render tools report the same codes.
+
+The grey-scale palette:
+
+| Element                                | Light                             | Dark                              |
+|----------------------------------------|-----------------------------------|-----------------------------------|
+| Frames, connections, arrows, pin stubs | `#000000`                         | `#d8d8d8`                         |
+| Text                                   | `#000000`                         | `#e6e6e6`                         |
+| Block body                             | `#ffffff`                         | `#ffffff`                         |
+| Canvas / grid / sub-grid               | `#ffffff` / `#dcdcdc` / `#f0f0f0` | `#1e1e1e` / `#444444` / `#333333` |
+
+### 2.12 Drill-down SVG Export (`aelm export-drilldown`)
+
+A hierarchical block diagram — blocks that are module references (`ALPHA_INST: Alpha`, or `UART: board.UartLogic` across files) — can be exported as one SVG per module level:
+
+```bash
+aelm export-drilldown system.aelm --out-dir out/
+```
+
+- The root module is level 1 and is written to `out/<Root>.svg`; every module reached through module references is written to `out/<Module>.svg`. A module referenced from several blocks is one level and one file.
+- Each module-reference block in a parent SVG is wrapped in `<a id="blk-<BLOCK>" href="<Child>.svg">`. The `href` is a bare file name, so the directory can be moved or served as is. Other blocks, and references that could not be followed, get no link.
+- The depth limit is the fixed constant 16 (the root is depth 1). An unresolved reference (`E_DDN_001`), a cycle (`E_DDN_002`, with the `A -> B -> A` path) and a reference deeper than 16 (`E_DDN_003`) are each reported once as a warning with its `line:column`; the remaining levels are still exported.
+- Output is deterministic: the same input gives the same file names and bytes. `--json` returns the file list, the parent/child hierarchy and the diagnostics; the MCP tool `export_drilldown` returns the same result with each level's SVG attached.
+
 ## 3. The `flow_node()` Primitive and `flow { }` Block
 
 `flow_node(...)` is the flow-chart counterpart of `block()`. It is kept deliberately distinct so the IR can tell "I am a flow symbol" from "I am a block symbol" without guessing from the shape name.

@@ -313,6 +313,23 @@ aelm examples get hello --render --json      # ソース + レンダリング SV
 | `list [--category C]` | サンプル一覧（カテゴリ: `circuit`, `block`, `flow`, `gallery`, `math`, `calc`, `plot`, `figure`, `note`, `demo`） |
 | `get <name> [--render]` | ソースを返す。`--render` で `svg` に SVG を追加 |
 
+### `export-drilldown`
+
+階層ブロック図をモジュール階層ごとのSVGに出力し、モジュール参照ブロックから下位階層のファイルへリンクを張ります。
+
+```bash
+aelm export-drilldown input.aelm --out-dir out/ [-m root_module] [-s style.astyle] [--json]
+```
+
+| フラグ | 説明 |
+|--------|------|
+| `input` | 最上位の `.aelm` ファイル |
+| `--out-dir` | 出力ディレクトリ（なければ作成） |
+| `-m, --module` | ルートモジュール（既定はファイルの最上位モジュール） |
+| `-s, --style` | 全階層に `.astyle` スタイルシートを適用 |
+
+ルートと、モジュール参照でたどれる全モジュールについて `<Module>.svg` を出力します。深度上限は 16 固定（ルートが深さ1）で、深度オプションはなく `--max-depth` は拒否されます。参照先不明（`E_DDN_001`）・循環（`E_DDN_002`）・深さ16超（`E_DDN_003`）は標準エラーに警告として出力され、残りの階層は出力され、該当ブロックにはリンクが付きません。`--json` 指定時は標準出力に `{ success, data: { input, out_dir, root, files, levels[] }, diagnostics }` を返します。[[ja-DSL-Block-Diagram]] §2.12 も参照してください。
+
 ## 使用例
 
 ```bash

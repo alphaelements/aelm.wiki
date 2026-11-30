@@ -313,6 +313,23 @@ aelm examples get hello --render --json      # source + rendered SVG
 | `list [--category C]` | List examples (categories: `circuit`, `block`, `flow`, `gallery`, `math`, `calc`, `plot`, `figure`, `note`, `demo`) |
 | `get <name> [--render]` | Return source; `--render` adds an SVG under `svg` |
 
+### `export-drilldown`
+
+Export a hierarchical block diagram as one SVG per module level, with each module-reference block linked to its child level's file.
+
+```bash
+aelm export-drilldown input.aelm --out-dir out/ [-m root_module] [-s style.astyle] [--json]
+```
+
+| Flag | Description |
+|------|-------------|
+| `input` | Top-level `.aelm` file |
+| `--out-dir` | Output directory (created if missing) |
+| `-m, --module` | Root module (default: the file's top module) |
+| `-s, --style` | Apply custom `.astyle` stylesheet to every level |
+
+Writes `<Module>.svg` for the root and every module reached through module references. The depth limit is fixed at 16 (the root is depth 1); there is no depth option and `--max-depth` is rejected. Unresolved references (`E_DDN_001`), cycles (`E_DDN_002`) and chains deeper than 16 (`E_DDN_003`) are reported as warnings on stderr, the remaining levels are still written, and the affected blocks get no link. With `--json`, stdout carries `{ success, data: { input, out_dir, root, files, levels[] }, diagnostics }`. See [[en-DSL-Block-Diagram]] §2.12.
+
 ## Usage Examples
 
 ```bash

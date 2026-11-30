@@ -600,6 +600,42 @@ connections {
 
 Full reference: [DSL Port Bundles](DSL-Port-Bundle) covers `bundle { }` declarations, `.signal` access, multi-drop, the `bundle.{TypeName}` astyle selector, and diagnostics `E_BUNDLE_001` – `E_BUNDLE_004`.
 
+## Edge Style (`[...]`)
+
+Append a trailing `[key: value, ...]` block to a connection -- after `via:` and before `note:` -- to change how that one connection is **drawn**. The block is presentation only: the netlist, DRC results and routing topology are identical with or without it, and editing just the block does not trigger a re-route.
+
+```aelm
+connections {
+    SRC.out -> AMP.in
+    AMP.out -> SRC.fb [line_style: dashed, arrowhead: triangle, label: "FB"]
+    AMP.out -> LOAD.in via: (20, 4) [endcap: dot, line_width: 2]
+}
+```
+
+| Key | Values | Effect |
+|-----|--------|--------|
+| `arrowhead` | `triangle`, `open`, `diamond`, `circle`, `none` | Marker at the end (`to`) of the connection |
+| `arrowtail` | `triangle`, `open`, `diamond`, `circle`, `none` | Marker at the start (`from`) of the connection |
+| `endcap` | `none`, `dot`, `tick`, `arrow` | Cap at the end of the wire |
+| `line_style` | `solid`, `dashed`, `dotted` | Stroke pattern, applied to every segment of a bent route |
+| `line_width` | number greater than 0 | Stroke width |
+| `label` | string (`"\n"` for several lines) | Text near the route; `""` draws nothing |
+
+The same keys work in the `[...]` block of a `flow { }` edge. A chain such as `A.x -> B.y -> C.z [line_style: dashed]` applies the block to every connection it expands to. A connection without a block renders exactly as before.
+
+Mistakes are reported with `line:column` and a fix hint, and the block is then ignored (the connection is drawn as a plain wire):
+
+| Code | Severity | Cause |
+|------|----------|-------|
+| `E_EDG_001` | error | Empty block `[]` |
+| `E_EDG_002` | error | Unknown key (the hint lists the valid keys) |
+| `E_EDG_003` | error | Unknown value for a known key (the hint lists the valid values) |
+| `W_EDG_004` | warning | Key given twice (the last one wins) |
+| `E_EDG_005` | error | `line_width` is zero or negative |
+| `W_EDG_006` | warning | Style block on a `==` bundle connection; bundle wires use a fixed style, so the block has no effect |
+
+The CLI, the VS Code extension (WASM), the language server and the MCP tools report and draw edge styles identically.
+
 ## Flow Edges vs. Electrical `->`
 
 Inside `connections { }`, the `->` operator is always **electrical** -- it draws a wire between two electrical pins or ports. The same `->` glyph inside a `flow { }` block means a **flow edge** in a flow chart; it never expands to a wire. The two contexts are strictly separated, so AELM can enforce a pin-dotted endpoint inside `flow { }` is an error (`E_BD_002`).
