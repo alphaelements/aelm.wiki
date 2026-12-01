@@ -944,7 +944,54 @@ module AnalogFrontEnd {
 }
 ```
 
-19 種のブロックシンボルを一望できるサンプルとして `examples/block_symbol_gallery.aelm` がリポジトリに同梱されています。
+ブロックシンボルを一望できるサンプルとして `examples/block_symbol_gallery.aelm` がリポジトリに同梱されています。
+
+#### 12.1.4 機能シェイプ
+
+アナログ／制御系ブロック図向けの暗黙ピン付きシェイプ 2 種。
+
+| シンボル名       | `shape:` 値       | 暗黙ピン                                 | 外観                                      |
+|------------------|--------------------|------------------------------------------|-------------------------------------------|
+| `opamp`          | `opamp`            | `in_pos`, `in_neg`, `out`                | 右向き三角形（オペアンプ記号）             |
+| `sum_junction`   | `sum_junction`     | `in_left`, `in_top`, `in_bottom`, `out`  | Σ グリフ付き小円（加算点）                 |
+
+`opamp` は右向き三角形のボディ（4×4 グリッド単位）を描画します。3 本の暗黙ピンが自動配置されます: 左辺に `in_pos`・`in_neg`、右頂点に `out`。`ports {}` 宣言なしで `connections {}` から直接接続できます。
+
+`sum_junction` は Σ グリフ付きの円（半径 1 グリッド単位）を描画し、四方に暗黙ピンを配置します: `in_left`・`in_top`・`in_bottom`（入力）と `out`（右、出力）。
+
+```aelm
+module FeedbackLoop {
+    stereotype: block_diagram
+
+    instances {
+        SUM:  block(shape: sum_junction, label: "Σ")  place: (10, 20)
+        AMP:  block(shape: opamp,        label: "G")  place: (20, 20)
+        FILT: block(shape: rect,         label: "H")  place: (20, 30)
+    }
+
+    connections {
+        SUM.out       -- AMP.in_pos
+        AMP.out       -- FILT.in
+        FILT.out      -- SUM.in_bottom
+    }
+}
+```
+
+#### 12.1.5 電源シェイプ
+
+ブロック図の電源・グランドレール用の固定サイズシェイプ 2 種。各 1 本の暗黙ピンを持ちます。
+
+| シンボル名 | `shape:` 値 | 暗黙ピン  | 外観                                   |
+|-----------|-------------|----------|----------------------------------------|
+| `gnd`     | `gnd`       | `top`    | 3 本の短縮水平バー付きステム（接地記号） |
+| `power`   | `power`     | `bottom` | 上向きステム＋水平バー（電源記号）       |
+
+```aelm
+instances {
+    VCC: block(shape: power, label: "3V3") place: (10, 5)
+    GND: block(shape: gnd,   label: "GND") place: (10, 35)
+}
+```
 
 ### 12.2 フローチャート記号
 

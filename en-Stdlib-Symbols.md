@@ -974,7 +974,54 @@ module AnalogFrontEnd {
 }
 ```
 
-All 19 block symbols are also exhibited together in `examples/block_symbol_gallery.aelm` in the repository.
+All block symbols are also exhibited together in `examples/block_symbol_gallery.aelm` in the repository.
+
+#### 12.1.4 Functional Shapes
+
+Two shapes with built-in implicit pins for analog/control block diagrams.
+
+| Symbol name     | `shape:` value   | Implicit pins                           | Visual cue                                       |
+|-----------------|------------------|-----------------------------------------|--------------------------------------------------|
+| `opamp`         | `opamp`          | `in_pos`, `in_neg`, `out`               | Right-pointing triangle (op-amp symbol)           |
+| `sum_junction`  | `sum_junction`   | `in_left`, `in_top`, `in_bottom`, `out` | Small circle with a sigma (Σ) glyph              |
+
+`opamp` draws a right-pointing triangle body (4 × 4 grid units). The three implicit pins are placed automatically: `in_pos` and `in_neg` on the left edge, `out` on the right vertex. Connect them from `connections {}` without declaring `ports {}`.
+
+`sum_junction` draws a circle (radius 1 grid unit) with a Σ glyph and four implicit pins on the cardinal directions: `in_left`, `in_top`, `in_bottom` (inputs) and `out` (right, output).
+
+```aelm
+module FeedbackLoop {
+    stereotype: block_diagram
+
+    instances {
+        SUM:  block(shape: sum_junction, label: "Σ")  place: (10, 20)
+        AMP:  block(shape: opamp,        label: "G")  place: (20, 20)
+        FILT: block(shape: rect,         label: "H")  place: (20, 30)
+    }
+
+    connections {
+        SUM.out       -- AMP.in_pos
+        AMP.out       -- FILT.in
+        FILT.out      -- SUM.in_bottom
+    }
+}
+```
+
+#### 12.1.5 Supply Shapes
+
+Two fixed-size shapes for power and ground rails in block diagrams. Each carries a single implicit pin.
+
+| Symbol name | `shape:` value | Implicit pin | Visual cue                                |
+|-------------|----------------|--------------|-------------------------------------------|
+| `gnd`       | `gnd`          | `top`        | Stem with three shortening horizontal bars |
+| `power`     | `power`        | `bottom`     | Upward stem topped by a horizontal bar     |
+
+```aelm
+instances {
+    VCC: block(shape: power, label: "3V3") place: (10, 5)
+    GND: block(shape: gnd,   label: "GND") place: (10, 35)
+}
+```
 
 ### 12.2 Flow-Chart Symbols
 
