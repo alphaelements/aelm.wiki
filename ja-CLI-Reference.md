@@ -66,6 +66,8 @@ JSON は常に **標準出力** へ、（`--json` を使わない場合の）人
 |------|------|
 | `AELM_LIBRARY_PATH` | PATH 形式の追加ライブラリ検索ディレクトリ一覧（OS ネイティブ区切り文字: Unix は `:`、Windows は `;`）。CLI `-L` と `.aproj libraries` の後に参照される。パスには `~` と `${VAR}` が使用可能 |
 | `AELM_STDLIB_PATH` | 標準ライブラリの場所を上書きする |
+| `AELM_TYPST_BIN` | `aelm doc build` / `doc export` が使う外部 Typst CLI（`--typst-bin` が優先） |
+| `AELM_FONT_PATHS` | `aelm doc` の追加フォントディレクトリ（`:` 区切り。`--font-path` とマージされる） |
 
 ## ライブラリパス解決
 
@@ -329,6 +331,32 @@ aelm export-drilldown input.aelm --out-dir out/ [-m root_module] [-s style.astyl
 | `-s, --style` | 全階層に `.astyle` スタイルシートを適用 |
 
 ルートと、モジュール参照でたどれる全モジュールについて `<Module>.svg` を出力します。深度上限は 16 固定（ルートが深さ1）で、深度オプションはなく `--max-depth` は拒否されます。参照先不明（`E_DDN_001`）・循環（`E_DDN_002`）・深さ16超（`E_DDN_003`）は標準エラーに警告として出力され、残りの階層は出力され、該当ブロックにはリンクが付きません。`--json` 指定時は標準出力に `{ success, data: { input, out_dir, root, files, levels[] }, diagnostics }` を返します。[[ja-DSL-Block-Diagram]] §2.12 も参照してください。
+
+### `doc`
+
+埋め込み回路を含む Markdown を PDF（`doc build`）、または Typst ソースと SVG（`doc export`）に変換します。`![alt](file.aelm)` と `![alt](file.aproj)` の参照は SVG に描画されて埋め込まれます。
+
+```bash
+aelm doc build input.md [-o out.pdf] [-t template] [--out-dir dir] [--no-cache] [--json]
+aelm doc export input.md [-t template] [--out-dir dir] [--no-cache] [--json]
+```
+
+どちらのサブコマンドも、コンパイラとフォントのオプションを受け付けます。
+
+| フラグ | 説明 |
+|--------|------|
+| `--typst-bin <PATH>` | 内蔵コンパイラの代わりに外部 Typst CLI（0.12.0 以上）でコンパイルする。`AELM_TYPST_BIN` より優先 |
+| `--font-path <DIR>` | 追加フォントディレクトリ（複数指定可。`AELM_FONT_PATHS` とマージ） |
+| `--no-bundled-cjk-fonts` | 同梱の Noto Sans JP を使わない（欧文・数式フォントは維持） |
+
+フロントマターの `font`（`font_sans` の別名）・`font_sans`・`font_serif` で本文フォントを指定できます。Noto Sans JP のサブセットを同梱しているため、フォント未インストールでも日本語が描画されます。
+
+| コード | 意味 |
+|--------|------|
+| `E_DOC_008` | PDF ビルドに使える Typst コンパイラがない |
+| `W_DOC_004` | 外部 Typst CLI が 0.12.0 未満、または実行できない。内蔵コンパイラを使用 |
+| `W_DOC_005` | 指定したフォントディレクトリが存在しない／読めない。スキップされる |
+| `W_DOC_006` | フロントマター指定のフォントが未インストール、または日本語対応フォントがない |
 
 ## 使用例
 

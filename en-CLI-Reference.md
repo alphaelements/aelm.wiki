@@ -66,6 +66,8 @@ JSON always goes to **stdout**; human-readable diagnostics (when `--json` is *no
 |----------|-------------|
 | `AELM_LIBRARY_PATH` | PATH-formatted list of extra library search directories (OS-native separator: `:` on Unix, `;` on Windows). Consulted after CLI `-L` flags and `.aproj` libraries. Paths may contain `~` and `${VAR}` |
 | `AELM_STDLIB_PATH` | Override the standard library location |
+| `AELM_TYPST_BIN` | External Typst CLI used by `aelm doc build` / `doc export` (overridden by `--typst-bin`) |
+| `AELM_FONT_PATHS` | `:`-separated extra font directories for `aelm doc` (merged with `--font-path`) |
 
 ## Library Path Resolution
 
@@ -329,6 +331,32 @@ aelm export-drilldown input.aelm --out-dir out/ [-m root_module] [-s style.astyl
 | `-s, --style` | Apply custom `.astyle` stylesheet to every level |
 
 Writes `<Module>.svg` for the root and every module reached through module references. The depth limit is fixed at 16 (the root is depth 1); there is no depth option and `--max-depth` is rejected. Unresolved references (`E_DDN_001`), cycles (`E_DDN_002`) and chains deeper than 16 (`E_DDN_003`) are reported as warnings on stderr, the remaining levels are still written, and the affected blocks get no link. With `--json`, stdout carries `{ success, data: { input, out_dir, root, files, levels[] }, diagnostics }`. See [[en-DSL-Block-Diagram]] §2.12.
+
+### `doc`
+
+Turn a Markdown document with embedded circuits into a PDF (`doc build`) or into Typst source plus SVG files (`doc export`). `![alt](file.aelm)` and `![alt](file.aproj)` references are rendered to SVG and embedded.
+
+```bash
+aelm doc build input.md [-o out.pdf] [-t template] [--out-dir dir] [--no-cache] [--json]
+aelm doc export input.md [-t template] [--out-dir dir] [--no-cache] [--json]
+```
+
+Both subcommands also accept the compiler and font options:
+
+| Flag | Description |
+|------|-------------|
+| `--typst-bin <PATH>` | Compile with an external Typst CLI (0.12.0 or newer) instead of the built-in compiler. Overrides `AELM_TYPST_BIN` |
+| `--font-path <DIR>` | Extra font directory; repeatable and merged with `AELM_FONT_PATHS` |
+| `--no-bundled-cjk-fonts` | Do not use the bundled Noto Sans JP; Latin and math fonts are kept |
+
+The frontmatter keys `font` (alias of `font_sans`), `font_sans` and `font_serif` set the body font families. Japanese text renders without installed fonts because a Noto Sans JP subset is bundled.
+
+| Code | Meaning |
+|------|---------|
+| `E_DOC_008` | No usable Typst compiler for a PDF build |
+| `W_DOC_004` | The external Typst CLI is older than 0.12.0 or cannot be run; the built-in compiler is used |
+| `W_DOC_005` | A requested font directory does not exist or cannot be read; it is skipped |
+| `W_DOC_006` | A frontmatter font family is not installed, or no Japanese-capable font is available |
 
 ## Usage Examples
 
