@@ -160,3 +160,4 @@ module Example {
 - [Notes](en-DSL-Notes) -- Phase 1 annotation layer (text)
 - [Math](en-DSL-Math) -- Phase 3 annotation layer (LaTeX typesetting)
 - [Plot](en-DSL-Plot) -- Phase 4 annotation layer (data plots / function traces)
+- [Timing](en-DSL-Timing) -- Digital timing charts (`timing {}`: waveforms, edges, SPI/I2C/UART protocol encoding)

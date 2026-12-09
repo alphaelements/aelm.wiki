@@ -160,3 +160,4 @@ module Example {
 - [Notes](ja-DSL-Notes) -- Phase 1 アノテーション層（テキスト）
 - [Math](ja-DSL-Math) -- Phase 3 アノテーション層（LaTeX 数式組版）
 - [Plot](ja-DSL-Plot) -- Phase 4 アノテーション層（データプロット・関数トレース）
+- [Timing](ja-DSL-Timing) -- デジタルタイミングチャート（`timing {}`: 波形・edges・SPI/I2C/UART プロトコルエンコード）

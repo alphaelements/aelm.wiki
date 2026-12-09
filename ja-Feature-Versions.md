@@ -70,6 +70,7 @@ toolchain リリース（および該当する場合は廃止予告 / 削除さ�
 | Calc ブロック（`calcs {}` の `var` / `formula` エントリ、対話的計算） | `0.5.0` | — | — | [DSL Calc](ja-DSL-Calc) |
 | ネットタップ自動バインド（ネットタップの `bind` / `bind(radius: N)` キーワード） | `0.7.0` | — | — | [DSL Connections — ネットタップ](ja-DSL-Connections#ネットタップ--電源gnd記号の共有) |
 | フィールド表示オーバーライド（`fields { <field_id>: { visible: ..., offset: ..., ... } }`） | `0.7.0` | — | — | [DSL Fields](ja-DSL-Fields) |
+| タイミングブロック（`timing {}` の `timing_chart` によるデジタル波形図） | `0.7.0` | — | — | [DSL Timing](ja-DSL-Timing) |
 
 プロットブロックには複数のサブ機能が含まれ、すべて `0.4.0` で導入: [samples raw 形式](ja-DSL-Plot#インラインサンプル)（bare `x, y` 行）、[外部 `.astyle` カスケード](ja-Style-Reference#plot)（`plot { ... }` 擬似要素）、[キャンバスインタラクティブ](ja-DSL-Plot#インタラクティブ操作)（ドラッグ + ロック）。
 

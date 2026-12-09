@@ -19,6 +19,7 @@
   * [Field Display](en-DSL-Fields)
   * [Figure](en-DSL-Figure)
   * [Plot](en-DSL-Plot)
+  * [Timing Chart](en-DSL-Timing)
   * [Math (LaTeX subset)](en-DSL-Math)
   * [Project Config](en-DSL-Project-Config)
 * Style Reference
@@ -71,6 +72,7 @@
   * [フィールド表示](ja-DSL-Fields)
   * [Figure](ja-DSL-Figure)
   * [Plot](ja-DSL-Plot)
+  * [タイミングチャート](ja-DSL-Timing)
   * [数式（LaTeX サブセット）](ja-DSL-Math)
   * [プロジェクト設定](ja-DSL-Project-Config)
 * スタイルリファレンス
